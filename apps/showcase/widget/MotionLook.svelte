@@ -195,6 +195,7 @@
 	}
 
 	.chip {
+		box-sizing: border-box;
 		display: grid;
 		place-items: center;
 		min-inline-size: 3rem;
