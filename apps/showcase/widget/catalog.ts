@@ -215,7 +215,7 @@ const parts: readonly CatalogPart[] = [
 		id: 'toast',
 		name: 'Toast',
 		group: 'Status and feedback',
-		summary: 'Adapter-owned notifications with optional actions and explicit outcomes.',
+		summary: 'Notifications with optional actions and clear outcomes.',
 		states: ['pending', 'confirmed', 'failed']
 	},
 	{

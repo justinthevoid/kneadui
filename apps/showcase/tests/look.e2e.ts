@@ -18,6 +18,9 @@ const evidence = path.resolve(
 	'../evidence/house-look'
 );
 
+// The pixels are read in CSS pixels, and Playwright's Safari draws two for each.
+test.use({ deviceScaleFactor: 1 });
+
 let outside: string[] = [];
 let pageErrors: string[] = [];
 
@@ -550,13 +553,19 @@ test('the phone: the Look tab stacks its cards and nothing overflows sideways', 
 				frame: { width: html.clientWidth, height: html.clientHeight },
 				pageOverflow: html.scrollWidth > html.clientWidth,
 				viewOverflow: view.scrollWidth > view.clientWidth,
+				// What sticks out, so a failure names it.
+				wide: [...view.querySelectorAll<HTMLElement>('*')]
+					.filter((each) => each.getBoundingClientRect().right > html.clientWidth + 0.5)
+					.map(
+						(each) => `${each.tagName} ${each.className} ${each.textContent!.trim().slice(0, 40)}`
+					),
 				rightmost: Math.max(...cards.map((card) => card.right)),
 				stacked: cards.every((card, i) => i === 0 || card.top >= cards[i - 1].bottom)
 			};
 		});
 		expect(shown.frame).toEqual({ width: 440, height: 842 });
 		expect(shown.pageOverflow).toBe(false);
-		expect(shown.viewOverflow).toBe(false);
+		expect(shown.viewOverflow, shown.wide.join('; ')).toBe(false);
 		expect(shown.rightmost).toBeLessThanOrEqual(440);
 		expect(shown.stacked).toBe(true);
 	}).toPass({ timeout: 20_000 });

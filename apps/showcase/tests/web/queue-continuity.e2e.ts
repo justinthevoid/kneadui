@@ -31,9 +31,12 @@ async function stressControls(page: Page) {
 	}
 }
 
-async function delay(page: Page, milliseconds: 0 | 900) {
+/** 4000 outlasts what a test does while a move is pending, in a slow browser too. */
+async function delay(page: Page, milliseconds: 0 | 4000) {
 	await stressControls(page);
-	await page.getByLabel('Response delay', { exact: true }).selectOption(String(milliseconds));
+	const field = page.getByLabel('Response delay', { exact: true });
+	if (milliseconds) await field.evaluate((select) => select.append(new Option('4 s', '4000')));
+	await field.selectOption(String(milliseconds));
 }
 
 async function order(scope: Locator) {
@@ -43,7 +46,7 @@ async function order(scope: Locator) {
 }
 
 async function expectOrder(scope: Locator, ids: string[]) {
-	await expect.poll(() => order(scope)).toEqual(ids);
+	await expect.poll(() => order(scope), { timeout: 15_000 }).toEqual(ids);
 }
 
 async function lastIntent(page: Page) {
@@ -113,7 +116,8 @@ async function holdNextQueueMovement(target: Locator) {
 						reject(new Error('No queue movement was observed after the acknowledged move'));
 						return;
 					}
-					requestAnimationFrame(inspect);
+					// Not by the frame: a slow browser can take longer over one than the movement lasts.
+					setTimeout(inspect);
 				}
 				inspect();
 			})
@@ -124,7 +128,7 @@ test('a move stays pending in the confirmed order and emits an occurrence-based 
 	page
 }) => {
 	await gotoApp(page);
-	await delay(page, 900);
+	await delay(page, 4000);
 	const queue = player(page);
 	await expectOrder(queue, initialOrder);
 	await move(queue, 'entry-window', 'down').click();
@@ -154,7 +158,7 @@ test('a move stays pending in the confirmed order and emits an occurrence-based 
 		'entry-afterglow',
 		'entry-dusk-reprise'
 	]);
-	await expect(status(queue)).toHaveAttribute('data-pending', 'false');
+	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 15_000 });
 	await expect(receipt(queue)).toHaveText('Moved Open window to position 3 of 5.');
 	await expect(boundary).toBeFocused();
 });
@@ -163,7 +167,7 @@ test('newer move intent supersedes a pending destination without displaying the 
 	page
 }) => {
 	await gotoApp(page);
-	await delay(page, 900);
+	await delay(page, 4000);
 	const queue = player(page);
 	const history = await rows(queue)
 		.first()
@@ -197,7 +201,7 @@ test('newer move intent supersedes a pending destination without displaying the 
 		'entry-dusk-reprise'
 	];
 	await expectOrder(queue, expected);
-	await expect(status(queue)).toHaveAttribute('data-pending', 'false');
+	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 15_000 });
 	await expect(receipt(queue)).toHaveText('Moved Open window to position 1 of 5.');
 	expect(await history.evaluate((record) => record.orders)).toEqual([initialOrder, expected]);
 	await history.evaluate((record) => record.observer?.disconnect());
@@ -424,14 +428,14 @@ test('a source reset invalidates a pending move before the new source accepts an
 	page
 }) => {
 	await gotoApp(page);
-	await delay(page, 900);
+	await delay(page, 4000);
 	const queue = player(page);
 	await move(queue, 'entry-dusk', 'down').click();
 	await expect(status(queue)).toHaveAttribute('data-pending', 'true');
 	const oldIntent = await lastIntent(page);
 	await page.getByRole('button', { name: 'Reset this scene', exact: true }).click();
 	await expectOrder(queue, initialOrder);
-	await expect(status(queue)).toHaveAttribute('data-pending', 'false');
+	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 15_000 });
 	await expect(receipt(queue)).toHaveText('');
 	await move(queue, 'entry-afterglow', 'up').click();
 	const newIntent = await lastIntent(page);
@@ -443,7 +447,7 @@ test('a source reset invalidates a pending move before the new source accepts an
 		'entry-orbit',
 		'entry-dusk-reprise'
 	]);
-	await expect(status(queue)).toHaveAttribute('data-pending', 'false');
+	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 15_000 });
 	await expect(receipt(queue)).toHaveText('Moved Afterglow, again to position 3 of 5.');
 	await expect(queue.getByRole('alert')).toHaveCount(0);
 });
@@ -452,7 +456,7 @@ test('external removal cannot resurrect a pending occurrence and transfers focus
 	page
 }) => {
 	await gotoApp(page);
-	await delay(page, 900);
+	await delay(page, 4000);
 	const queue = player(page);
 	const down = move(queue, 'entry-dusk', 'down');
 	await down.focus();
@@ -465,7 +469,7 @@ test('external removal cannot resurrect a pending occurrence and transfers focus
 	await expect(row(queue, 'entry-dusk')).toHaveCount(0);
 	await expect(move(queue, 'entry-window', 'down')).toBeFocused();
 	await expectOrder(queue, initialOrder.slice(1));
-	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 3000 });
+	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 15_000 });
 	await expect(queue.getByRole('alert')).toBeVisible();
 	await expect(queue.getByRole('button', { name: 'Try again', exact: true })).toHaveCount(0);
 	await expect(row(queue, 'entry-dusk')).toHaveCount(0);
@@ -504,7 +508,7 @@ test('resetting a source with the same current occurrence discards an active see
 		input.dispatchEvent(new Event('change', { bubbles: true }));
 		input.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 1 }));
 	});
-	await expect(status(queue)).toHaveAttribute('data-pending', 'false');
+	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 15_000 });
 	await expect(queue.locator('[data-knead="confirmed-position"]')).toHaveText('0:42');
 	await expect(page.locator('.intent-inspector pre')).toHaveText(
 		'Use a player control to inspect its intent.'
@@ -516,12 +520,7 @@ test('loss of movement capability rejects pending work and exposes an operable r
 	page
 }) => {
 	await gotoApp(page);
-	// Long enough to take movement away before the answer, in a slow browser too.
-	await delay(page, 900);
-	await page.getByLabel('Response delay', { exact: true }).evaluate((select) => {
-		select.append(new Option('4 s', '4000'));
-	});
-	await page.getByLabel('Response delay', { exact: true }).selectOption('4000');
+	await delay(page, 4000);
 	const queue = player(page);
 	await move(queue, 'entry-window', 'down').click();
 	await expect(status(queue)).toHaveAttribute('data-pending', 'true');
@@ -529,7 +528,7 @@ test('loss of movement capability rejects pending work and exposes an operable r
 	await expect(queue.locator('[data-action="move-up"], [data-action="move-down"]')).toHaveCount(0);
 	await expect(select(queue, 'entry-window')).toBeEnabled();
 	await expectOrder(queue, initialOrder);
-	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 8000 });
+	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 15_000 });
 	await expect(queue.getByRole('alert')).toBeVisible();
 	await expect(receipt(queue)).toHaveText('');
 	await expectOrder(queue, initialOrder);

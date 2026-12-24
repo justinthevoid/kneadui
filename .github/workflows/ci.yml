@@ -5,6 +5,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      browser:
+        description: Which browser to test in
+        type: choice
+        options: [all, chromium, firefox, webkit]
+        default: all
+      tests:
+        description: Only these browser tests (paths from apps/showcase), instead of everything
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -16,6 +26,7 @@ concurrency:
 jobs:
   check:
     name: Build, types, lint and unit tests
+    if: ${{ !inputs.tests }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -41,15 +52,15 @@ jobs:
           node --test scripts/*.test.mjs
 
   browser:
-    name: ${{ matrix.browser }} tests (${{ matrix.shard }} of 4)
+    name: ${{ matrix.browser }} tests (${{ matrix.shard }} of ${{ inputs.tests && 1 || 4 }})
     # A private repository pays for its minutes, so there Safari's engine and Firefox run only by hand.
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        browser: ${{ fromJSON((github.event.repository.private && github.event_name != 'workflow_dispatch') && '["chromium"]' || '["chromium", "firefox", "webkit"]') }}
-        shard: [1, 2, 3, 4]
+        browser: ${{ fromJSON(inputs.browser && inputs.browser != 'all' && format('["{0}"]', inputs.browser) || (github.event.repository.private && github.event_name != 'workflow_dispatch') && '["chromium"]' || '["chromium", "firefox", "webkit"]') }}
+        shard: ${{ fromJSON(inputs.tests && '[1]' || '[1, 2, 3, 4]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -64,10 +75,11 @@ jobs:
       - run: bun run build
       - run: bun run build:harness
         working-directory: apps/showcase
-      - run: bun x playwright test --shard=${{ matrix.shard }}/4
+      - run: bun x playwright test $TESTS --shard=${{ matrix.shard }}/${{ inputs.tests && 1 || 4 }}
         working-directory: apps/showcase
         env:
           KNEAD_BROWSER: ${{ matrix.browser }}
+          TESTS: ${{ inputs.tests }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

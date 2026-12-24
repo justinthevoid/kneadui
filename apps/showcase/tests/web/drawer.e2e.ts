@@ -199,7 +199,8 @@ test('system: a short drag springs back open, leaving nothing inline', async ({ 
 	await dragBy(page, drawer, { y: 30 });
 	await page.waitForTimeout(150);
 	await page.mouse.up();
-	await expect.poll(() => inlineStyle(surfaceOf(drawer))).toEqual(atRest);
+	// Longer than the spring needs, for browsers that take seconds over a redraw.
+	await expect.poll(() => inlineStyle(surfaceOf(drawer)), { timeout: 20_000 }).toEqual(atRest);
 	await expect(drawer).toBeVisible();
 	await expect(closes(page)).toHaveCount(0);
 });
@@ -295,8 +296,10 @@ for (const motion of ['reduced', 'none'] as const) {
 				const animations: string[] = [];
 				const started = performance.now();
 				let closedAt = -1;
-				for (let frame = 0; frame < 40; frame++) {
-					await new Promise(requestAnimationFrame);
+				let faded = false;
+				// Not by the frame: a slow browser can take longer over one than the fade lasts.
+				while (performance.now() - started < 5000) {
+					await new Promise((next) => setTimeout(next, 4));
 					if (!panel.isConnected) {
 						closedAt = performance.now() - started;
 						break;
@@ -316,22 +319,31 @@ for (const motion of ['reduced', 'none'] as const) {
 										)
 									);
 						const fade = duration <= 120 && properties.every((name) => name === 'opacity');
-						if (!fade) animations.push(`${properties.join(',')} ${duration}ms`);
+						if (fade) faded = true;
+						else animations.push(`${properties.join(',')} ${duration}ms`);
 					}
 				}
-				return { opacities, animations, closedAt };
+				return { opacities, animations, closedAt, faded };
 			})();
 		});
 		await page.mouse.up();
 		const seen = (await page.evaluate(
 			() => (window as unknown as { watching: Promise<unknown> }).watching
-		)) as { opacities: number[]; animations: string[]; closedAt: number };
+		)) as {
+			opacities: number[];
+			animations: string[];
+			closedAt: number;
+			faded: boolean;
+		};
 		expect(seen.animations).toEqual([]);
 		expect(seen.closedAt).toBeGreaterThanOrEqual(0);
 		if (motion === 'reduced') {
-			expect(seen.opacities.some((value) => value > 0 && value < 1)).toBe(true);
-			// Time on the clock, so only where the test browser draws at full speed.
-			if (browserName === 'chromium') expect(seen.closedAt).toBeLessThan(120 + 250);
+			expect(seen.faded).toBe(true);
+			// Drawn part-way and quick on the clock, so only where the test browser draws at full speed.
+			if (browserName === 'chromium') {
+				expect(seen.opacities.some((value) => value > 0 && value < 1)).toBe(true);
+				expect(seen.closedAt).toBeLessThan(120 + 250);
+			}
 		} else {
 			expect(seen.opacities.every((value) => value === 1)).toBe(true);
 		}
