@@ -1,0 +1,38 @@
+---
+title: WeatherIcon
+description: The weather at a glance, in a drawing that moves and then rests.
+group: Content and data
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import WeatherIconExample from '../../../components/WeatherIconExample.svelte';
+import source from '../../../components/WeatherIconExample.svelte?raw';
+
+Use a `WeatherIcon` beside a forecast. For small signs in a button or a list, use [Icon](/parts/icon/).
+
+## Example
+
+<Live source={source} title="WeatherIconExample.svelte" layout="row">
+	<WeatherIconExample client:load />
+</Live>
+
+Import each condition on its own, by name: `@kneadui/core/weather/icons/partly-cloudy-day-rain`. There are 186, listed in `weatherConditions`, and your app carries only the ones it imports. Match your forecast's own codes to these names yourself.
+
+It plays three rounds when it appears, when the condition changes, and when its button is pointed at or reached with the keyboard. Then it rests. It draws at 48px or more, since the detail is lost below that.
+
+Give it a `label`, unless words beside it say the same.
+
+The drawings are [Meteocons](https://github.com/basmilius/meteocons), under the MIT licence.
+
+## Keyboard
+
+It takes no focus. Reaching its button with Tab plays it once more.
+
+## In a host
+
+It works the same in every host, because nothing is fetched. Under reduced motion it shows a still drawing.
+
+## Reference
+
+<Reference of="WeatherIcon" />

@@ -1,0 +1,5 @@
+---
+'@kneadui/core': minor
+---
+
+**Menu: a list of actions behind a button, by keyboard and screen reader.** `Menu`, `MenuItem` and `MenuSeparator` (root entry, or `@kneadui/core/menu` with `MenuProps`, `MenuItemProps` and `MenuSeparatorProps`) are ported from shadcn-svelte's dropdown-menu (MIT, `licenses/shadcn-svelte-LICENSE`) onto Bits UI's `DropdownMenu`, in the house look at floating elevation. Items emit `onSelect` intents; the menu owns only whether it is open. Enter, Space or ArrowDown opens it on the first item; the arrows move and skip disabled items, Home and End jump, typing finds an item, and Escape closes it with focus back on the trigger. It floats in the Knead root's portal target, clear of the host's bottom inset, where the host allows floating panels, and sits inline after its trigger where it doesn't. Its entrance runs through the motion module: a 120ms fade under `reduced`, nothing under `none`. `structure.css` gains one stacking order for floating parts, `--knead-layer-menu` (100) to `--knead-layer-dialog` (160) in steps of ten, and Popover now takes `--knead-layer-popover`.

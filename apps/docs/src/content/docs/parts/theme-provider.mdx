@@ -1,0 +1,61 @@
+---
+title: ThemeProvider
+description: Gives everything inside it the theme, the density and the motion setting.
+group: Set up
+notes:
+  children: 'Your app.'
+  brand: 'The accent. `linen` is the house default and `iris` is a violet one.'
+  character: 'How lively movement is. `tactile` is the house default.'
+  density: 'How much room controls take. `touch` makes every target at least 44px.'
+  host: "Which host's colours to follow. `chatgpt` uses ChatGPT's own."
+  hostColorMode: 'Light or dark as the host reports it, for `mode="host"` without a host port.'
+  mode: "`light` or `dark`, `system` for the person's own setting, or `host` for the host's."
+  motion: "`system` follows the person's setting. `reduced` keeps short fades and `none` holds still."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import ThemeProviderExample from '../../../components/ThemeProviderExample.svelte';
+import source from '../../../components/ThemeProviderExample.svelte?raw';
+
+Put one `ThemeProvider` around your app. Every part inside reads its theme, density and motion from it, and panels that float open inside it. You can nest another to change part of a screen, as the example does.
+
+## Example
+
+<Live source={source} title="ThemeProviderExample.svelte" layout="stack">
+	<ThemeProviderExample client:load />
+</Live>
+
+## Setting it up
+
+```svelte
+<script lang="ts">
+	import { ThemeProvider } from '@kneadui/core';
+	import '@kneadui/core/structure.css';
+	import '@kneadui/theme-knead/theme.css';
+
+	let { children } = $props();
+</script>
+
+<ThemeProvider mode="system">{@render children()}</ThemeProvider>
+```
+
+`desk` paints the house desk and its grain behind a whole page. Use it on the outermost provider only.
+
+The [theming guide](/guides/theming/) covers colours, project hues and what your app may change. Outside Svelte, as in an Astro page, put the same settings on `<html>` as attributes. That guide shows how.
+
+## Reading the theme
+
+`useKneadTheme()` returns the resolved settings inside a component. `resolvedMode` is always `light` or `dark`.
+
+## Keyboard
+
+It takes no focus and adds no keys.
+
+## In a host
+
+With `mode="host"` it follows the host's light or dark setting and takes the colours the host reports. Where a host reports nothing, it falls back to the person's system setting. Shape, depth and motion stay Knead's own. See the [hosts guide](/guides/hosts/).
+
+## Reference
+
+<Reference of="ThemeProvider" />

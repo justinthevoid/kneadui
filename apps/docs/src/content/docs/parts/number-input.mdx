@@ -1,0 +1,52 @@
+---
+title: NumberInput
+description: A number people type or step, kept as a draft until they finish.
+group: Choosing and input
+notes:
+  decreaseLabel: "The minus button's name."
+  increaseLabel: "The plus button's name."
+  max: 'The highest value allowed.'
+  min: 'The lowest value allowed.'
+  onblur: "The input's own event."
+  onchange: "The input's own event. Use `oncommit` for the finished value."
+  oncommit: 'Called once when an edit is finished, with the draft and what finished it.'
+  ondraft: 'Called on each change while someone is typing.'
+  oninput: "The input's own event."
+  onkeydown: "The input's own event."
+  step: 'The size of one step, or `any`, which also hides the buttons.'
+  stepButtons: 'Whether to show the plus and minus buttons.'
+  unit: 'A unit shown after the number, and read with it.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import NumberInputExample from '../../../components/NumberInputExample.svelte';
+import source from '../../../components/NumberInputExample.svelte?raw';
+
+Use a `NumberInput` for an exact number. For a rough one, use a [Slider](/parts/slider/).
+
+## Example
+
+<Live source={source} title="NumberInputExample.svelte" layout="stack">
+	<NumberInputExample client:load />
+</Live>
+
+`value` is text, so `4.50` stays as someone wrote it. Typing makes a draft. When they press Enter, leave the field or use a step button, `oncommit` gives you the draft, whether the browser finds it `valid`, and what is wrong if not. Nothing is rounded or pulled into range behind their back.
+
+While someone is typing, a new `value` from your app waits. Change `resetKey` to replace the draft at once.
+
+## Keyboard
+
+| Key      | What it does                                                  |
+| -------- | ------------------------------------------------------------- |
+| Tab      | Moves to the number, then to the step buttons                 |
+| Up, Down | Goes one step up or down                                      |
+| Enter    | Finishes the edit. With nothing changed, it submits the form. |
+
+## In a host
+
+It works the same in every host. A phone shows its number keyboard.
+
+## Reference
+
+<Reference of="NumberInput" />

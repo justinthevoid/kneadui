@@ -1,0 +1,57 @@
+---
+// Every import path and what it exports, each name linked to its page.
+import { pages, reference } from 'virtual:knead-reference';
+
+const other: Record<string, string> = {
+	'host-port': '/reference/host-port/',
+	'host-adapters': '/reference/host-adapters/',
+	motion: '/reference/motion/',
+	types: '/reference/types/'
+};
+const styles: Record<string, string> = {
+	'@kneadui/core/structure.css': 'Core’s stylesheet: structure, motion policy and fonts. Import it once.',
+	'@kneadui/core/theme.css': 'Old name of structure.css, kept until 1.0.',
+	'@kneadui/core/weather/icons/*': 'One weather icon each, by condition.',
+	'@kneadui/theme-knead': 'The house theme’s stylesheet.',
+	'@kneadui/theme-knead/theme.css': 'The same stylesheet, by its file name.'
+};
+const entries = reference.subpaths.map(({ specifier }) => ({
+	specifier,
+	names: [
+		...Object.values(reference.components)
+			.filter((part) => part.from.includes(specifier))
+			.map((part) => ({ name: part.name, href: pages.components[part.name] ?? '/reference/motion/' })),
+		...reference.exports
+			.filter((one) => one.from.includes(specifier))
+			.map((one) => ({
+				name: one.name,
+				href: other[one.page]
+					? `${other[one.page]}#${one.name.toLowerCase()}`
+					: pages.components[one.page]
+			}))
+	]
+}));
+for (const { specifier, names } of entries)
+	if (!names.length && !styles[specifier]) throw new Error(`${specifier} has no words.`);
+---
+
+<ul class="knead-reference entries">
+	{
+		entries.map(({ specifier, names }) => (
+			<li data-public={`entry ${specifier}`}>
+				<p class="name">
+					<code>{specifier}</code>
+				</p>
+				<p>
+					{styles[specifier]}
+					{names.map(({ name, href }, index) => (
+						<>
+							{index > 0 && ', '}
+							<a href={href}>{name}</a>
+						</>
+					))}
+				</p>
+			</li>
+		))
+	}
+</ul>

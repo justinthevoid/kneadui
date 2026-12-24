@@ -1,0 +1,52 @@
+---
+title: Table
+description: Rows and columns, with sorting your app does.
+group: Content and data
+notes:
+  caption: "The table's name. It is spoken, and shown above the table."
+  cell: 'Draws one cell, given its row and column.'
+  columns: 'The columns, in order.'
+  emptyActions: 'Your buttons when there are no rows.'
+  emptyDescription: 'What it says with no rows.'
+  emptyTitle: 'The heading with no rows.'
+  loadingLabel: 'What is announced while it loads.'
+  maxHeight: 'The most height it takes before the rows scroll, as a CSS length.'
+  onSortChange: 'Called with the sort someone asked for. Sort the rows and pass it back as `sort`.'
+  rowKey: "Returns a row's own id. It must not change or repeat."
+  sort: 'The sort your rows are in now, or `null`.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import TableExample from '../../../components/TableExample.svelte';
+import source from '../../../components/TableExample.svelte?raw';
+
+Use a `Table` when people compare rows. For facts about one thing, use a [MetadataList](/parts/metadata-list/).
+
+## Example
+
+<Live source={source} title="TableExample.svelte" layout="stack">
+	<TableExample client:load />
+</Live>
+
+Draw each cell in the `cell` snippet, with parts or plain text. Mark the column that names the row with `rowHeader`.
+
+Pressing a `sortable` heading asks for a sort. The arrow and the order change when your app passes the new `sort` and rows. Leave out `onSortChange` to show a sort nobody can change.
+
+With `loading`, rows you already have stay. With none, it draws placeholders. When nothing is loading and there are no rows, it shows your empty words.
+
+## Keyboard
+
+| Key            | What it does                                                         |
+| -------------- | -------------------------------------------------------------------- |
+| Tab            | Moves to the table when it can scroll, then to each sortable heading |
+| Enter or Space | Asks for a sort by that heading                                      |
+| Arrow keys     | Scrolls the rows while the table has focus                           |
+
+## In a host
+
+It works the same in every host. A narrow one scrolls the table sideways inside its own area. Don't put one that scrolls in a `WidgetBoard` tile.
+
+## Reference
+
+<Reference of="Table" />

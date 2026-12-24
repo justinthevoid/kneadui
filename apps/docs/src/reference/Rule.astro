@@ -1,0 +1,12 @@
+---
+// The rule a guide explains, linked to its text.
+import { rules } from 'virtual:knead-reference';
+
+const { id } = Astro.props as { id: string };
+const rule = rules[id];
+if (!rule?.rule) throw new Error(`No text for ${id} in rules.md.`);
+---
+
+<p class="knead-rule">
+	The rule behind this: <a href={`/reference/rules/#${id.toLowerCase()}`}>{id}, {rule.title}</a>.
+</p>

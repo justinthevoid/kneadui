@@ -1,0 +1,43 @@
+---
+title: Toast
+description: Short messages about what an action did.
+group: Status and feedback
+notes:
+  onAction: "Called when someone presses a message's action. The message stays until you remove it."
+  onDismiss: 'Called when a message should go, because someone closed it or its time ran out. Remove it from `records`.'
+  records: 'The messages. Your app keeps them.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import ToastExample from '../../../components/ToastExample.svelte';
+import source from '../../../components/ToastExample.svelte?raw';
+
+Use a `Toast` for a result people don't have to act on. If they do, use an [ActionNotice](/parts/action-notice/) where the problem is.
+
+## Example
+
+<Live source={source} title="ToastExample.svelte" layout="stack">
+	<ToastExample client:load />
+</Live>
+
+Put one `Toast` in your app and pass it `records`, each with its own `id`. A `pending` one never goes away by itself. A `confirmed` one leaves after 5 seconds and a `failed` one stays. One with no `outcome` only says that something happened on screen, and leaves after 5 seconds. `durationMs` changes that, and `null` keeps it. Time stops while the pointer or focus is on it.
+
+New messages are read out, and focus never jumps to them. Set `announce={false}` when your app already says the same thing.
+
+## Keyboard
+
+| Key            | What it does                                          |
+| -------------- | ----------------------------------------------------- |
+| Tab            | Moves to a message's action, then to its close button |
+| Enter or Space | Presses it                                            |
+
+After a message is closed, focus goes to the next one, or back to where it was.
+
+## In a host
+
+It floats at the bottom of the screen, above whatever the host covers. Without floating panels, inside a dialog, or in a frame with less than 120px of room, it shows where you put it. `inline` always does that.
+
+## Reference
+
+<Reference of="Toast" />

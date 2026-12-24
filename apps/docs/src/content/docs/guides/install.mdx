@@ -1,0 +1,98 @@
+---
+title: Install Knead
+description: Add the packages to an app and put one part on the page.
+order: 1
+---
+
+import Rule from '../../../reference/Rule.astro';
+
+You need Node or [Bun](https://bun.sh), and a Svelte 5 app. The commands use npm; pnpm and Bun work the same way.
+
+## 1. Start an app
+
+Skip this if you have one.
+
+```sh
+npm create vite@latest my-app -- --template svelte-ts --no-interactive
+cd my-app
+npm install
+```
+
+## 2. Add the packages
+
+```sh
+npm install @kneadui/core @kneadui/theme-knead bits-ui
+```
+
+Give every `@kneadui` package the same version. `bits-ui` is what core builds its menus and dialogs on, and your app has to hold the one copy.
+
+Add `@kneadui/host` only when your app runs inside ChatGPT, Claude, Codex or Telegram. The [hosts guide](/guides/hosts/) takes it from there.
+
+## 3. Set the order of your styles
+
+A starter's own styles would restyle the parts, so replace all of `src/app.css` with this:
+
+```css title="src/app.css"
+@layer reset, knead;
+
+body {
+	margin: 0;
+}
+```
+
+The first line has to come before any other stylesheet. The [layers guide](/guides/layers/) says why, and what the line is with Tailwind.
+
+## 4. Wrap the app and use a part
+
+```svelte title="src/App.svelte"
+<script lang="ts">
+	import '@kneadui/core/structure.css';
+	import '@kneadui/theme-knead/theme.css';
+	import { ThemeProvider } from '@kneadui/core';
+	import { Button } from '@kneadui/core/button';
+
+	let presses = $state(0);
+</script>
+
+<ThemeProvider desk mode="system">
+	<main>
+		<h1>Hello from Knead</h1>
+		<Button variant="primary" onclick={() => presses++}>Pressed {presses} times</Button>
+	</main>
+</ThemeProvider>
+
+<style>
+	main {
+		display: grid;
+		place-content: start;
+		justify-items: start;
+		gap: var(--knead-space-4);
+		box-sizing: border-box;
+		min-height: 100dvh;
+		padding: var(--knead-space-6);
+	}
+</style>
+```
+
+`desk` paints the page's background as far down as your content goes, so `main` is made as tall as the window. Leave `desk` off when your app is a card inside something else.
+
+## 5. Look at it
+
+```sh
+npm run dev
+```
+
+You should see a heading and a dark button that counts your presses.
+
+## If it doesn't work
+
+| What you see                         | What to check                                                   |
+| ------------------------------------ | --------------------------------------------------------------- |
+| Parts with no colour or shape        | Both stylesheet imports, and the `ThemeProvider` around the app |
+| Buttons that look like the starter's | The `@layer` line, and leftover starter styles                  |
+
+## Upgrading
+
+Move every `@kneadui` package to the same version in one step. Each package's `CHANGELOG.md` says what changed. Names marked "old name" on these pages work until 1.0.
+
+<Rule id="AD-1" />

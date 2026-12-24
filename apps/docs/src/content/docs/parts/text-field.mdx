@@ -1,0 +1,52 @@
+---
+title: TextField
+description: A labelled line of text, with a search look.
+group: Choosing and input
+notes:
+  clearLabel: "The clear button's name in the search look."
+  value: 'The text. Bind it, or set it and listen to `oninput`.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import TextFieldExample from '../../../components/TextFieldExample.svelte';
+import source from '../../../components/TextFieldExample.svelte?raw';
+
+Use a `TextField` for one line of text. It is a real `input`, so it takes every native attribute and event.
+
+## Example
+
+<Live source={source} title="TextFieldExample.svelte" layout="stack">
+	<TextFieldExample client:load />
+</Live>
+
+Your app checks the value. Pass the problem as `error` and the field turns its border, shows the words and announces them once.
+
+`variant="search"` adds a search mark and a Clear button. For numbers people type, use [NumberInput](/parts/number-input/).
+
+## Your own label
+
+When your app already shows a label, pass its id as `labelledBy`. The field then draws none of its own. Keep `label` as well: it is used if the id isn't found.
+
+```svelte
+<label id="title-label" for="title">Title</label>
+<TextField id="title" label="Title" labelledBy="title-label" bind:value={title} />
+```
+
+Every other field takes `labelledBy` the same way.
+
+## Keyboard
+
+| Key            | What it does                                    |
+| -------------- | ----------------------------------------------- |
+| Tab            | Moves to the field, then to Clear               |
+| Escape         | In the search look, the browser clears the text |
+| Enter or Space | On Clear, empties the field and goes back to it |
+
+## In a host
+
+It works the same in every host. On a touch screen the Clear button has a 44px target.
+
+## Reference
+
+<Reference of="TextField" />

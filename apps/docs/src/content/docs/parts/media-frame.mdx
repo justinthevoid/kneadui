@@ -1,0 +1,34 @@
+---
+title: MediaFrame
+description: Holds a picture or a video at a set shape, without cropping it.
+group: Media
+notes:
+  children: 'One image, video, drawing or element of your own.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import MediaFrameExample from '../../../components/MediaFrameExample.svelte';
+import source from '../../../components/MediaFrameExample.svelte?raw';
+
+Use a `MediaFrame` when the whole picture has to be seen. The space around it is a neutral grey, so it doesn't change how colours look.
+
+## Example
+
+<Live source={source} title="MediaFrameExample.svelte" layout="stack">
+	<MediaFrameExample client:load />
+</Live>
+
+`ratio` is width divided by height, from 1/8 to 8. The media fits inside and is never cropped. Give the media its own `alt` or label. Playing, zooming and loading are yours.
+
+## Keyboard
+
+It takes no focus. A video's own controls work as usual.
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="MediaFrame" />

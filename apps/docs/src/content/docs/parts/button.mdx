@@ -1,0 +1,45 @@
+---
+title: Button
+description: Starts one action, with quiet, danger and icon-only looks.
+group: Actions and overlays
+notes:
+  busy: "Shows that work is under way. The label stays in place for screen readers. It doesn't stop another press, so set `disabled` too when a second one is wrong."
+  children: 'The label. Leave it out for an icon-only button.'
+  iconOnly: 'Draws a square button. It needs `icon` and a `label`.'
+  label: 'The name, for a button without `children`.'
+  size: 'Its height and padding.'
+  type: '`button` unless you ask for `submit` or `reset`.'
+  variant: 'How much it stands out. Use one `primary` in a view, and `danger` for something that destroys.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import ButtonExample from '../../../components/ButtonExample.svelte';
+import source from '../../../components/ButtonExample.svelte?raw';
+
+Use a `Button` for an action. For a link to another page, use a real link.
+
+## Example
+
+<Live source={source} title="ButtonExample.svelte" layout="row">
+	<ButtonExample client:load />
+</Live>
+
+## Selected
+
+Set `aria-pressed` for a toggle, or `aria-current` for the page or step someone is on. The button then takes a muted fill and an accent edge, the same as a selected chip. Its size and weight don't change.
+
+## Keyboard
+
+| Key            | What it does |
+| -------------- | ------------ |
+| Tab            | Moves to it  |
+| Enter or Space | Presses it   |
+
+## In a host
+
+It works the same in every host. The spinning ring of `busy` holds still under reduced motion.
+
+## Reference
+
+<Reference of="Button" />

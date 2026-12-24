@@ -1,0 +1,50 @@
+---
+title: RadioGroup
+description: Picks one labelled choice, such as an answer or a rating.
+group: Choosing and input
+notes:
+  item: 'Your own drawing of one choice, given the choice and whether it is chosen.'
+  onchange: 'Called with the new value.'
+  options: 'What to choose from.'
+  orientation: 'Whether the choices run down or across.'
+  value: 'The chosen option. Leave it out for none.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import RadioGroupExample from '../../../components/RadioGroupExample.svelte';
+import source from '../../../components/RadioGroupExample.svelte?raw';
+
+Use a `RadioGroup` when people should see every choice before they pick one. Nothing is chosen until you say so.
+
+## Example
+
+<Live source={source} title="RadioGroupExample.svelte" layout="stack">
+	<RadioGroupExample client:load />
+</Live>
+
+## Rating scales
+
+The example uses three settings together. `hideIndicator` leaves out the circles, `layout="stacked"` puts an option's `number` above its label, and `orientation="horizontal"` shares the width between the choices. An option can also have a `short` text to show while its full `label` is spoken.
+
+## Choosing with the keyboard
+
+By default the arrow keys choose as they move, as in any radio group. If your app saves each change, it would save every choice the arrows pass. `activation="manual"` makes the arrows move only, and Space or Enter choose. People expect the first way, so use the second only when a choice acts at once, and say so in your help.
+
+## Keyboard
+
+| Key        | What it does                                                                 |
+| ---------- | ---------------------------------------------------------------------------- |
+| Tab        | Moves to the chosen option, or the first one                                 |
+| Arrow keys | Moves to the next option and chooses it. With manual activation, only moves. |
+| Home, End  | With manual activation, moves to the first or last option                    |
+| Space      | Chooses the option in focus                                                  |
+| Enter      | With manual activation, chooses the option in focus                          |
+
+## In a host
+
+It works the same in every host, and wraps when its words no longer fit.
+
+## Reference
+
+<Reference of="RadioGroup" />

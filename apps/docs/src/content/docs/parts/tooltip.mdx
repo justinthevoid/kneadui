@@ -1,0 +1,45 @@
+---
+title: Tooltip
+description: A short hint for a button, on hover or keyboard focus.
+group: Actions and overlays
+notes:
+  class: 'A class for the element around the button. `buttonClass` is for the button.'
+  disabled: 'Turns the button off. Its hint then shows as text beside it.'
+  iconOnly: 'Draws a square button. Put the icon in `trigger`.'
+  onclick: 'What the button does.'
+  size: "The button's size."
+  variant: "The button's look, as on `Button`."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import TooltipExample from '../../../components/TooltipExample.svelte';
+import source from '../../../components/TooltipExample.svelte?raw';
+
+`Tooltip` is a button with a hint. The hint is extra: never put something in it that a person needs to finish the job, since touch has no hover.
+
+## Example
+
+<Live source={source} title="TooltipExample.svelte" layout="row">
+	<TooltipExample client:load />
+</Live>
+
+`label` names the button and `text` is the hint. When the two say the same thing, a screen reader hears it once.
+
+A disabled button shows its hint as text beside it, so the reason is never hidden. In a tight row, `hideDisabledHint` keeps it out of sight and still in the reading order.
+
+## Keyboard
+
+| Key            | What it does                           |
+| -------------- | -------------------------------------- |
+| Tab            | Moves to the button and shows the hint |
+| Enter or Space | Presses the button and hides the hint  |
+| Escape         | Hides the hint                         |
+
+## In a host
+
+Where a host allows no floating panels, the hint is always visible as text beside the button.
+
+## Reference
+
+<Reference of="Tooltip" />

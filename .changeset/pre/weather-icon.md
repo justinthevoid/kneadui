@@ -1,0 +1,5 @@
+---
+'@kneadui/core': minor
+---
+
+**WeatherIcon: weather that plays three cycles, then rests.** Core bundles 186 of [Meteocons](https://github.com/basmilius/meteocons)' line weather icons (MIT), one module per condition at `@kneadui/core/weather/icons/<condition>`, and draws them with `WeatherIcon` (`@kneadui/core/weather` and the root entry; also `weatherConditions`, `WeatherCondition`, `WeatherIconDefinition`, `WeatherIconProps`). An icon plays three cycles of its slowest loop on arrival, on its control's hover or keyboard focus and when its `icon` changes, then rests on Meteocons' still icon; a trigger during a play doesn't restart it. Meteocons' endless SMIL loops are bounded at build time, so no icon ever loops. Under `reduced` or `none` it shows the still icon only. Without a `label` it is hidden from assistive technology; with one it is a single image named by it. It draws at 48px or more. On a light ground the line style's pale clouds take `--knead-weather-cloud` (default `#64748b`). Core ships Meteocons' license in `licenses/meteocons-LICENSE`.

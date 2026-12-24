@@ -1,0 +1,40 @@
+---
+title: LiveActivity
+description: Shows work that is still going, and how it ended.
+group: Status and feedback
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import LiveActivityExample from '../../../components/LiveActivityExample.svelte';
+import source from '../../../components/LiveActivityExample.svelte?raw';
+
+Use `LiveActivity` for one or two long jobs a person wants to keep an eye on, such as a print run or an export. For a list of past results, use a [Table](/parts/table/).
+
+## Example
+
+<Live source={source} title="LiveActivityExample.svelte" layout="stack">
+	<LiveActivityExample client:load />
+</Live>
+
+Your app passes `records`, one for each job, with an `id` and a `startedAt` that stay the same. The newest comes first. Leave `progress` out when you don't know it. A number that can't be right counts as unknown too.
+
+The pill shows who, what, and the measured count or percentage. A job without one shows who and what beside a dotted ring, and no number. Waiting for confirmation, done and failed take the second line, and what moves up beside who. Long names are shortened, never the count, and the details have them whole. At phone width what is left out, unless there is no count to show instead.
+
+A full bar isn't success. At 100% and still `pending` it says "Awaiting confirmation". Only a `confirmed` [outcome](/guides/outcomes/) shows the check, for four seconds. A failed one stays, with its reason, until you take the record away.
+
+## Keyboard
+
+| Key            | What it does                        |
+| -------------- | ----------------------------------- |
+| Tab            | Moves to the activity               |
+| Enter or Space | Opens or closes the details         |
+| Escape         | Closes the details where they float |
+
+## In a host
+
+It floats its details only on a full screen in a host that allows floating panels. In an inline card, inside a dialog or with `inline`, it is a row in the page. A record's `link` opens through the host, and its button is off where the host can't open links.
+
+## Reference
+
+<Reference of="LiveActivity" />

@@ -1,0 +1,136 @@
+---
+title: Review desk
+description: A whole screen for judging pictures and videos, one at a time.
+tableOfContents: false
+notes:
+  canNext: 'Turns the Next button off when `false`.'
+  canUndo: 'Turns the Undo button off when `false`.'
+  current: 'The id of the item on show.'
+  details: 'More about the item, beside it or in a sheet.'
+  filter: 'The id of the chosen filter.'
+  filters: 'Chips above the list, with optional counts. Your app does the filtering.'
+  notice: 'One message above the list, with an optional button.'
+  onfilter: 'Called with the filter someone chose.'
+  onitem: 'Called with the thumbnail someone chose.'
+  onnext: 'Shows a Next button, and is called when it is pressed.'
+  onnotice: "Called when someone presses the notice's button."
+  onopen: 'Called with the row someone opened.'
+  onplace: 'Called with the tab someone chose.'
+  onprevious: 'Shows a Previous button, and is called when it is pressed.'
+  onselect: 'Called when someone ticks or unticks a row.'
+  onshortcuts: 'Shows a switch for your single-key shortcuts, and is called with its new state.'
+  onundo: 'Shows an Undo button, and is called when it is pressed.'
+  onview: 'Called with the view someone asked for. Nothing moves until `view` changes.'
+  phase: 'Whether the current view is ready, loading, empty or failed.'
+  place: 'The id of the chosen tab.'
+  save: 'What your app knows about the last save. "Saved" shows only for `saved`.'
+  selected: 'The ids of the ticked rows.'
+  text: "The template's own words, for another language or voice."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import ReviewDeskExample from '../../../components/ReviewDeskExample.svelte';
+import source from '../../../components/ReviewDeskExample.svelte?raw';
+
+Use `ReviewDesk` when a screen's job is to look at one thing after another and answer questions about each. It has a list, an item, a gallery and a finished view, which replace each other in place. You bring the media, the questions and the saving.
+
+## Example
+
+<Live source={source} title="PictureReview.svelte" layout="fill">
+	<ReviewDeskExample client:load height={640} headingLevel={2} />
+</Live>
+
+The example is live, on the built package. Its pictures are drawn, and its save is a half-second wait.
+
+To start from it, save it as a component and replace the sample data. Import `@kneadui/core/structure.css` and `@kneadui/theme-knead/theme.css` once in the app, and put the screen in the app's `ThemeProvider`. The [install guide](/guides/install/) shows how.
+
+## What you own
+
+| Yours            | How the template takes it                                                                                        |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Which view shows | `view`. The template asks through `onview` and moves only when `view` changes.                                   |
+| The media        | The `stage` snippet, and `thumb` for the small pictures. Zoom, playback and drawing tools are yours, in `tools`. |
+| The questions    | The `answers` snippet. It is told when it sits under the picture, so its rows can be short.                      |
+| The outcome      | `save`. The desk says "Saved" only while you pass `{ state: 'saved' }`.                                          |
+| The keys         | You bind them. `shortcuts` only lists them for people and shows them on the matching buttons.                    |
+
+## Room
+
+| The container    | The item view                                                                                                                     |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| From 1240px wide | The picture, with a 360px panel beside it for the answers, details and actions.                                                   |
+| 960 to 1239px    | The same, with a 330px panel.                                                                                                     |
+| Under 960px      | One column: picture, thumbnails, answers, actions. Details open in a sheet, or in a tab where the host allows no floating panels. |
+| Very short       | One column, and the page scrolls.                                                                                                 |
+
+Otherwise only the list, the answers and the details scroll, each in its own area, and everything stays above the host's bottom inset. `height` takes `host` (default), `content`, `fill` or a number of pixels. `columnBelow` moves the 960px line.
+
+The stage follows the theme. To put your media on its own backdrop, set `--knead-review-stage`, for example to `#161617`.
+
+## A desk that fills a window
+
+When your app has its own bar and the desk takes the rest of the window, put the template in an element with a height and set:
+
+```svelte
+<main>
+	<ReviewDesk
+		height="fill"
+		edges="flush"
+		columnBelow={800}
+		hide={focused ? ['header', 'panel'] : ['header']}
+		panelSize={{ width, min: 292, max: 480 }}
+		onpanelsize={(next, settled) => {
+			width = next;
+			if (settled) remember(next);
+		}}
+		{...rest}
+	/>
+</main>
+```
+
+| You want                             | Use                                                                                                 |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| No page scroll, however short        | `height="fill"`. A very short column scrolls inside its own frame.                                  |
+| No cards or margins                  | `edges="flush"`. The list and the finished view keep their margins.                                 |
+| Your own bar, buttons or save line   | `hide`, with any of `header`, `panel`, `strip`, `galleryButton`, `actions`, `save` and `doneMarks`. |
+| A focus mode or a contact sheet      | Change `hide` as you go. A hidden panel stays mounted, so a half-written note is kept.              |
+| A panel people can resize            | `panelSize` with `onpanelsize`. Arrows, Home and End work on the divider too.                       |
+| A heading or tabs that stay put      | `panelTop`.                                                                                         |
+| Your own menu opening past the panel | `scrollAnswers={false}`, and scroll your answers yourself. Knead's own menus never need it.         |
+| More tools                           | `toolsAfter` for the far side of the thumbnails, and `toolsInColumn` to keep both on a phone.       |
+| Links and buttons in the list        | `href` on a row, `rowActions`, `search` and `backHref`.                                             |
+
+Measures and colours are variables, set on the template's parent:
+
+| Variable                                                                                                             | Sets                                                        |
+| -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `--knead-review-stage`, `--knead-review-strip`, `--knead-review-panel`                                               | The colour behind the picture, the thumbnails and the panel |
+| `--knead-review-pad-block`, `--knead-review-pad-inline`, `--knead-review-pad-end`                                    | The room around everything                                  |
+| `--knead-review-strip-pad`, `--knead-review-panel-pad`, `--knead-review-panel-top-pad`, `--knead-review-actions-pad` | The room inside each piece                                  |
+| `--knead-review-thumb-width`, `--knead-review-thumb-height`, `--knead-review-thumb-radius`                           | A thumbnail's size and corners                              |
+| `--knead-review-thumb-current`                                                                                       | The current thumbnail's outline, such as `2px solid orange` |
+| `--knead-review-answers-max`                                                                                         | The most height the answers take under the picture          |
+
+## Your own keys
+
+Bind your keys to the same functions you pass in, with the guard on [SegmentedControl's page](/parts/segmented-control/#your-apps-own-shortcuts). `shortcuts` only lists them. The ids `back`, `previous`, `next`, `undo` and `gallery` also show their key on those buttons.
+
+## Keyboard
+
+| Key               | What it does                                                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Tab               | Moves through the header, the list or item, the answers and the buttons                                            |
+| Enter or Space    | Opens a row, chooses a thumbnail or presses a button                                                               |
+| Arrows, Home, End | On a thumbnail, choose another item. On the panel's divider, resize it. These never also reach your own shortcuts. |
+| Escape            | Closes the shortcut list, leaves the gallery or stops choosing rows. Never from a text field.                      |
+
+The thumbnails are one Tab stop, and focus moves along them when `current` changes. Focus follows the view: into the item when it opens, and back to its row in the list.
+
+## In a host
+
+It fills the host's container and ends above whatever the host covers at the bottom. Without floating panels, details open in a tab, the shortcut list opens under the header, and the buttons use the browser's own hints. Under reduced motion the gallery fades instead of growing.
+
+## Reference
+
+<Reference of="ReviewDesk" />

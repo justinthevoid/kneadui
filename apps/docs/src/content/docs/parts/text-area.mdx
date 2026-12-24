@@ -1,0 +1,41 @@
+---
+title: TextArea
+description: Several lines of text that grow to a limit.
+group: Choosing and input
+notes:
+  maxRows: 'The most lines it grows to before it scrolls.'
+  minRows: 'The fewest lines it shows.'
+  value: 'The text. Bind it, or set it and listen to `oninput`.'
+  variant: "`mono` uses the theme's fixed-width font, for JSON or logs."
+  wrap: 'How the browser wraps long lines.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import TextAreaExample from '../../../components/TextAreaExample.svelte';
+import source from '../../../components/TextAreaExample.svelte?raw';
+
+Use a `TextArea` for more than a line. It grows with what people write, from `minRows` to `maxRows`, and scrolls after that. Nothing is cut off.
+
+## Example
+
+<Live source={source} title="TextAreaExample.svelte" layout="stack">
+	<TextAreaExample client:load />
+</Live>
+
+`grow={false}` keeps it at `rows` tall, and people can then drag it taller unless `resize` is `none`. For text people only read, use [CodeBlock](/parts/code-block/).
+
+## Keyboard
+
+| Key   | What it does              |
+| ----- | ------------------------- |
+| Tab   | Moves to it and out again |
+| Enter | Starts a new line         |
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="TextArea" />

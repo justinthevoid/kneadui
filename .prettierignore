@@ -1,0 +1,19 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
+# Generated output
+packages/*/dist
+packages/*/.svelte-kit
+apps/*/.svelte-kit
+apps/*/build
+test-results
+
+# Written by packages/core/scripts/public-surface.mjs
+packages/core/public-surface.json
+
+# Miscellaneous
+apps/*/static/

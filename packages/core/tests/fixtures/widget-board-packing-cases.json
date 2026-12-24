@@ -1,0 +1,138 @@
+{
+	"schema": "research-fixtures-v1",
+	"purpose": "Synthetic acceptance candidates, not live measurements, API, or implementation",
+	"units": "2 physical columns by half physical row; x,y,w,h zero based, widget area excludes pinned lead",
+	"shapes": {
+		"S": [1, 2],
+		"M": [2, 2],
+		"L": [2, 4],
+		"H": [1, 1]
+	},
+	"cases": [
+		{
+			"id": "P01",
+			"grid": [4, 8],
+			"preferred": ["L", "L", "L", "M", "M"],
+			"expected": {
+				"sizes": ["L", "L", "L", "M", "M"],
+				"rectangles": [
+					[0, 0, 2, 4],
+					[2, 0, 2, 4],
+					[0, 4, 2, 4],
+					[2, 4, 2, 2],
+					[2, 6, 2, 2]
+				]
+			}
+		},
+		{
+			"id": "P02",
+			"grid": [2, 4],
+			"preferred": ["S", "M"],
+			"expected": {
+				"preferredFits": false,
+				"validSizes": ["S", "S"],
+				"rectangles": [
+					[0, 0, 1, 2],
+					[1, 0, 1, 2]
+				]
+			}
+		},
+		{
+			"id": "P03",
+			"grid": [2, 4],
+			"preferred": ["S", "S", "L"],
+			"shrinkOrder": [0, 1, 2],
+			"greedy": {
+				"sizes": ["H", "H", "M"],
+				"rectangles": [
+					[0, 0, 1, 1],
+					[1, 0, 1, 1],
+					[0, 1, 2, 2]
+				],
+				"singleGrowthAttempts": [
+					{
+						"sizes": ["S", "H", "M"],
+						"fits": false
+					},
+					{
+						"sizes": ["H", "S", "M"],
+						"fits": false
+					}
+				]
+			},
+			"proposedRestoration": {
+				"sizes": ["S", "S", "M"],
+				"rectangles": [
+					[0, 0, 1, 2],
+					[1, 0, 1, 2],
+					[0, 2, 2, 2]
+				],
+				"requiresApproval": true
+			}
+		},
+		{
+			"id": "P04",
+			"grid": [2, 6],
+			"preferred": ["S", "M", "M", "M"],
+			"protected": {
+				"index": 3,
+				"size": "M"
+			},
+			"shrinkOrder": [2, 1, 0],
+			"floor": "S",
+			"greedyAttempts": [
+				{
+					"sizes": ["S", "M", "M", "M"],
+					"fits": false
+				},
+				{
+					"sizes": ["S", "M", "S", "M"],
+					"fits": false
+				},
+				{
+					"sizes": ["S", "S", "S", "M"],
+					"fits": false
+				}
+			],
+			"expectedFeasible": {
+				"sizes": ["S", "S", "M", "M"],
+				"rectangles": [
+					[0, 0, 1, 2],
+					[1, 0, 1, 2],
+					[0, 2, 2, 2],
+					[0, 4, 2, 2]
+				]
+			}
+		},
+		{
+			"id": "P05",
+			"formFactor": "narrow",
+			"preferred": ["S", "M"],
+			"expectedProposed": {
+				"rectangles": [
+					[0, 0, 1, 2],
+					[0, 2, 2, 2]
+				],
+				"intentionalUnused": [
+					[1, 0],
+					[1, 1]
+				],
+				"requiresApproval": true
+			}
+		},
+		{
+			"id": "P06",
+			"grid": [2, 1],
+			"preferred": ["S", "M"],
+			"protected": {
+				"index": 1,
+				"size": "M"
+			},
+			"floor": "S",
+			"expected": {
+				"feasible": false,
+				"reason": "Requested M cannot fit board geometry; no false acceptance; retain confirmed layout"
+			}
+		}
+	]
+}

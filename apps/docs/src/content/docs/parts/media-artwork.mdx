@@ -1,0 +1,38 @@
+---
+title: MediaArtwork
+description: Cover art, with a drawing in its place when there is none.
+group: Media
+notes:
+  fallbackLabel: 'The words when there is no image.'
+  shape: 'Its corners.'
+  size: 'How big it is drawn.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import MediaArtworkExample from '../../../components/MediaArtworkExample.svelte';
+import source from '../../../components/MediaArtworkExample.svelte?raw';
+
+Use a `MediaArtwork` for a small square cover. For a picture people look at closely, use a [MediaFrame](/parts/media-frame/).
+
+## Example
+
+<Live source={source} title="MediaArtworkExample.svelte" layout="row">
+	<MediaArtworkExample client:load />
+</Live>
+
+It shows a drawing when `src` is `null` or the image fails, never someone else's cover. The image is silent by default, because its title is usually beside it. If it stands alone, set `decorative={false}` and write an `alt`.
+
+Your app decides where images may come from.
+
+## Keyboard
+
+It takes no focus.
+
+## In a host
+
+Hosts often block images from other sites, and it then shows the drawing. Ask for the image's site in your app's own settings for that host, or put the image in the page.
+
+## Reference
+
+<Reference of="MediaArtwork" />

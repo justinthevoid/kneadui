@@ -1,0 +1,71 @@
+---
+import { getEntry } from 'astro:content';
+import { pages } from 'virtual:knead-reference';
+import { pathOf } from '../site';
+import TemplatePreview from './TemplatePreview.astro';
+
+// The screen an app opens on comes first.
+const order = ['templates/home', 'templates/dashboard', 'templates/review-desk'];
+const rank = (slug: string) => (order.indexOf(slug) + 1 || order.length + 1);
+const templates = await Promise.all(
+	[...pages.templates]
+		.sort((a, b) => rank(a) - rank(b))
+		.map(async (slug) => ({ slug, data: (await getEntry('docs', slug))!.data }))
+);
+---
+
+<ul class="not-content">
+	{
+		templates.map(({ slug, data }) => (
+			<li>
+				<TemplatePreview {slug} />
+				<a href={pathOf(slug)}>{data.title}</a>
+				<p>{data.description}</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+		gap: 2.25rem 1.5rem;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		position: relative;
+		min-inline-size: 0;
+	}
+	li > :global(.preview) {
+		margin-block-end: 0.875rem;
+		transition: box-shadow var(--knead-duration-medium) var(--knead-ease);
+	}
+	li:hover > :global(.preview) {
+		box-shadow: var(--knead-elevation-raised);
+	}
+	a {
+		color: var(--knead-text);
+		font-size: 1.125rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: var(--knead-radius-container);
+	}
+	a:focus-visible {
+		outline: none;
+	}
+	a:focus-visible::after {
+		outline: 2px solid var(--knead-focus);
+		outline-offset: 2px;
+	}
+	p {
+		color: var(--knead-text-secondary);
+		line-height: 1.45;
+	}
+</style>

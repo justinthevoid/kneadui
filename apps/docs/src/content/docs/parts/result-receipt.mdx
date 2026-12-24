@@ -1,0 +1,40 @@
+---
+title: ResultReceipt
+description: What became of an operation, as far as your app knows.
+group: Status and feedback
+notes:
+  compact: 'Leave it on for a row in a list. Off gives it more room.'
+  outcome: 'The older way to say how it went. It is still required, and `report` wins over it.'
+  summary: 'What happened, in a sentence.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import ResultReceiptExample from '../../../components/ResultReceiptExample.svelte';
+import source from '../../../components/ResultReceiptExample.svelte?raw';
+
+Use a `ResultReceipt` for something your app sent elsewhere, where "sent" and "it worked" are different things.
+
+## Example
+
+<Live source={source} title="ResultReceiptExample.svelte" layout="stack">
+	<ResultReceiptExample client:load />
+</Live>
+
+Pass `report`. It takes an [outcome](/guides/outcomes/), or one of the words `held`, `failed` and `cancelled`. It says Verified only when a `confirmed` outcome has a `value` that says what was checked. A `confirmed` outcome with no evidence isn't enough.
+
+`outcome` and `verification` are the older form. They still work, and `report` replaces both.
+
+It never sends anything again. Offer that yourself in `actions`, when it is safe.
+
+## Keyboard
+
+It takes no focus. Tab moves through the buttons you put in `actions`.
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="ResultReceipt" />

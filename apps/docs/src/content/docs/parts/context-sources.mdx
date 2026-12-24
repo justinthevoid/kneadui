@@ -1,0 +1,43 @@
+---
+title: ContextSources
+description: What a job may read, and a way to choose it.
+group: Agent tasks
+notes:
+  empty: 'What it says with no sources.'
+  label: "The list's name."
+  onselect: 'Called when someone ticks or unticks a source. Leave it out for a list people only read.'
+  selected: 'The ids of the chosen ones.'
+  sources: 'What there is to choose from.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import ContextSourcesExample from '../../../components/ContextSourcesExample.svelte';
+import source from '../../../components/ContextSourcesExample.svelte?raw';
+
+Use `ContextSources` so people can see and choose exactly what an assistant is given.
+
+## Example
+
+<Live source={source} title="ContextSourcesExample.svelte" layout="stack">
+	<ContextSourcesExample client:load />
+</Live>
+
+Each source has an `id` and a `title`, and an optional `detail` and `image`. With `onselect` they are checkboxes. Without it they are a plain list, with nothing greyed out.
+
+Ticking a source shares nothing by itself. Your app sends what is chosen.
+
+## Keyboard
+
+| Key   | What it does              |
+| ----- | ------------------------- |
+| Tab   | Moves through the sources |
+| Space | Ticks or unticks one      |
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="ContextSources" />

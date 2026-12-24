@@ -1,0 +1,125 @@
+---
+title: Run inside a host
+description: Work in ChatGPT, Claude, Codex, Telegram and on the web, without code for each.
+order: 4
+---
+
+import Rule from '../../../reference/Rule.astro';
+
+A host is the app around yours, such as ChatGPT. Knead talks to it through one **host port**, so your screens never need to know which host it is. On the plain web the port is there too, with what a browser can do.
+
+## Connect one
+
+Add `@kneadui/host` at the same version as the rest, and connect once, where your app starts:
+
+```ts title="src/main.ts"
+import { mount } from 'svelte';
+import { connectMcpAppsHost } from '@kneadui/host';
+import App from './App.svelte';
+
+const connection = connectMcpAppsHost({
+	appInfo: { name: 'My widget', version: '1.0.0' },
+	displayModes: ['fullscreen']
+});
+mount(App, { target: document.body, props: { connection } });
+```
+
+```svelte title="src/App.svelte"
+<script lang="ts">
+	import '@kneadui/core/structure.css';
+	import '@kneadui/theme-knead/theme.css';
+	import { ThemeProvider } from '@kneadui/core';
+	import { setKneadHost } from '@kneadui/core/host';
+	import type { McpAppsConnection } from '@kneadui/host';
+	import Screen from './Screen.svelte';
+
+	let { connection }: { connection: McpAppsConnection } = $props();
+	// svelte-ignore state_referenced_locally
+	setKneadHost(connection.port);
+</script>
+
+<ThemeProvider mode="host"><Screen /></ThemeProvider>
+```
+
+That covers ChatGPT, Claude, Codex and any other host that speaks MCP Apps. For Telegram, use `connectTelegramHost()` from `@kneadui/host/telegram` in the same way, and wait for `connection.ready` before you mount.
+
+With `mode="host"` the app takes the host's light or dark setting and its colours.
+
+## Ask before you use
+
+Hosts differ in what they allow. Check first, and have another way ready:
+
+```svelte
+<script lang="ts">
+	import { Button } from '@kneadui/core/button';
+	import { useKneadHost } from '@kneadui/core/host';
+
+	const host = useKneadHost();
+	let failed = $state(false);
+
+	async function ask() {
+		const sent = await host.sendMessage('Plan next week', { draft: host.can('draftMessage') });
+		failed = !sent.ok;
+	}
+</script>
+
+{#if host.can('sendMessage')}
+	<Button onclick={ask}>Ask for a plan</Button>
+{:else}
+	<p>Ask for a plan in the chat.</p>
+{/if}
+{#if failed}<p role="alert">That didn't go through. Try again.</p>{/if}
+```
+
+Actions never throw. They answer `{ ok: true }`, or `{ ok: false }` with a `reason`: `unsupported` when the host doesn't offer it, `failed` when it tried and couldn't.
+
+| Capability                | Plain web | ChatGPT                           | Claude                            | Telegram |
+| ------------------------- | --------- | --------------------------------- | --------------------------------- | -------- |
+| `openLink`                | Yes       | When reported                     | When reported                     | From 6.1 |
+| `downloadFile`            | Yes       | When reported                     | When reported                     | No       |
+| `floatingPanels`          | Yes       | Yes, except in an inline card     | No                                | Yes      |
+| `viewState`               | No        | Yes                               | No                                | From 6.9 |
+| `sendMessage`, `callTool` | No        | When reported                     | When reported                     | No       |
+| `draftMessage`            | No        | Where it offers drafts            | No                                | No       |
+| `requestDisplayMode`      | No        | When both sides have another mode | When both sides have another mode | No       |
+| `haptics`, `back`         | No        | No                                | No                                | From 6.1 |
+| `holdSwipes`              | No        | No                                | No                                | From 7.7 |
+
+"When reported" means the port says yes only if the host says so as it connects. So ask with `host.can(…)`, and never by the host's name. Telegram's numbers are its Bot API versions.
+
+## What the parts do by themselves
+
+You don't have to handle these. Each part's page says more.
+
+| The host lacks   | What happens                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| `floatingPanels` | Menus, popovers, drawers and dialogs open in the page. Hints show as text. Messages stay in place. |
+| `viewState`      | [WidgetBoard](/parts/widget-board/) offers no editing, since the layout would be lost              |
+| `openLink`       | A link in a [LiveActivity](/parts/live-activity/) is off                                           |
+
+## Size
+
+Read the room from the port, never from the window: `host.width`, `host.height` and `host.bottomInset`, the part at the bottom that the host covers. The [templates](/templates/dashboard/) already do.
+
+An inline card is as tall as what you put in it. So no panel floats over one in any host, and `host.height` is `undefined` unless the host gives a height. Both change when the card goes full screen, and what was open stays open. A [Dialog](/parts/dialog/) also keeps what someone typed. A drawer or popover is drawn again, so keep its input in your app.
+
+A host may keep nothing between visits. Save what matters in your own app, and use `host.saveViewState()` only for where someone was.
+
+## Test without a host
+
+`@kneadui/host/stubs` has a stand-in for each host:
+
+```ts
+import { createHostStub } from '@kneadui/host/stubs';
+
+const stub = createHostStub('claude-fullscreen');
+setKneadHost(stub.port); // while a component is being set up
+// stub.calls holds every action that was carried out.
+```
+
+The names are `chatgpt`, `claude-inline`, `claude-fullscreen`, `codex`, `telegram` and `plain-web`. A stub is not the host. Look at the real one before you ship.
+
+The [host port](/reference/host-port/) and [host adapters](/reference/host-adapters/) pages list everything.
+
+<Rule id="AD-5" />
+<Rule id="AD-6" />

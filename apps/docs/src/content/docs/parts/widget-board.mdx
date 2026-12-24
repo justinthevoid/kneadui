@@ -1,0 +1,103 @@
+---
+title: WidgetBoard
+description: A home of widgets that shrink to fit the screen without scrolling.
+group: Content and data
+notes:
+  onopen: "Called when someone presses a widget, or the button for the ones that didn't fit."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import WidgetBoardExample from '../../../components/WidgetBoardExample.svelte';
+import source from '../../../components/WidgetBoardExample.svelte?raw';
+
+Use a `WidgetBoard` for a screen people glance at. For a whole home screen with a header and details that open, start from the [Home](/templates/home/) template, which holds one. For plain tiles that may scroll, use [Dashboard](/templates/dashboard/).
+
+## Example
+
+<Live source={source} title="WidgetBoardExample.svelte" layout="page">
+	<WidgetBoardExample client:load />
+</Live>
+
+You name the widgets, their order and the size each one would like. The board works out the room and what fits. Draw each widget with [Widget](/parts/widget/), at the size the board gives you.
+
+## Room
+
+| The container                          | The board                                            |
+| -------------------------------------- | ---------------------------------------------------- |
+| From 1360px wide                       | 12 columns: 4 for the lead and 8 for the widgets     |
+| 960 to 1359px                          | 8 columns: 4 and 4                                   |
+| Under 960px, or too short for two rows | One column that scrolls, with small widgets in pairs |
+
+| Size | What it takes                                         |
+| ---- | ----------------------------------------------------- |
+| L    | 4 columns by 2 rows                                   |
+| M    | 4 columns by 1 row                                    |
+| S    | 2 columns by 1 row. Design for about 200 by 168px.    |
+| H    | 2 columns by half a row: the label and one short line |
+
+When the preferred sizes don't fit, widgets with `shrinkFirst` give way first, then quiet ones, then `pressing` ones. The last ones fold into a "+N more" button. New data never moves a widget.
+
+It reads its size from the host. For a board inside a panel, or with something under it, pass `height`.
+
+## Content
+
+A widget is one button that opens something, so put no controls inside it. Text that is too tall is cut off, so write each size for its room. `lead` is a region of your own beside the widgets, and it may hold controls.
+
+Set `loading` until your data arrives, to keep quiet placeholders.
+
+## Editing
+
+Pass `onlayout` and people can rearrange it: with the Edit button, or by holding a widget. Each change sends you the whole new layout. Put it back in `layouts` at once, save it, and put the old one back if that fails. Send the intent's `id` back as `changed`, so the widget someone just moved is the last to shrink.
+
+| `kind`           | What someone did                                     |
+| ---------------- | ---------------------------------------------------- |
+| `move`, `resize` | Dropped a widget somewhere else, or picked S, M or L |
+| `hide`, `add`    | Took a widget off the board, or put it back          |
+| `reset`, `undo`  | Went back to your `defaults`, or undid that          |
+
+### Say when it is saved
+
+Pass `layoutOutcome` to say how saving the last change goes. Set it to `pending` in `onlayout`, then to `confirmed` or `failed`. The message after a reset follows it, and so does what is said out loud. Without it the board says only what happened on screen, and nothing about saving. A failed change of any kind shows its `reason` until it is dismissed or something else changes.
+
+Always go through `pending`, even when saving takes no time. The board ignores how an earlier change ended until you say something new.
+
+`createWidgetBoardCache` keeps a copy of the layout near the reader, so home opens as they left it before your saved copy arrives. Yours is the one that counts.
+
+```ts
+import { useKneadHost } from '@kneadui/core/host';
+import { createWidgetBoardCache } from '@kneadui/core/widget-board';
+
+const cache = createWidgetBoardCache(useKneadHost());
+// cache.read() for `layouts`, in onMount. cache.save(intent) in `onlayout`.
+```
+
+`cache.editedAt(form)` is the time of the copy, and `cache.resetAt(form)` the time of a reset, if that came last. Compare them with your saved copy and show the newest.
+
+## Keyboard
+
+| Key                 | What it does                                                                 |
+| ------------------- | ---------------------------------------------------------------------------- |
+| Tab                 | Moves through the widgets. While editing, also their sizes and hide buttons. |
+| Enter or Space      | Opens a widget. While editing, picks it up and drops it.                     |
+| Arrow keys          | Move the widget you picked up                                                |
+| S, M, L             | While editing, resizes it                                                    |
+| Delete or Backspace | While editing, hides it                                                      |
+| Escape              | Puts back a widget you picked up, or ends editing                            |
+| Shift + F10         | Opens a menu with the same actions                                           |
+
+Every move is said out loud, once the board shows it.
+
+## In a host
+
+It ends above whatever the host covers at the bottom, so don't pad for that yourself. In Telegram, swiping down can't close the app while someone edits, except on Telegram's own header.
+
+| Where                                             | Editing                                      |
+| ------------------------------------------------- | -------------------------------------------- |
+| The plain web, or a host that keeps view state    | Offered                                      |
+| A host that keeps none, as Claude and Codex today | Not offered, since the layout would be lost  |
+| An inline card                                    | Edit asks the host for the full screen first |
+
+## Reference
+
+<Reference of="WidgetBoard" />

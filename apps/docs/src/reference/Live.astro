@@ -1,0 +1,44 @@
+---
+// A live example on the built package, then the code it runs, in one frame. The frame keeps
+// Starlight's prose styles out of the example (see styles/site.css).
+import { Code } from '@astrojs/starlight/components';
+
+interface Props {
+	source: string;
+	title: string;
+	/** `row` for small parts side by side, `stack` for one column, `fill` for a whole
+	 *  screen, `page` for one that brings no edge of its own. */
+	layout: 'row' | 'stack' | 'fill' | 'page';
+}
+const { source, title, layout } = Astro.props;
+const long = source.split('\n').length > 16;
+---
+
+<div class="knead-live">
+	<div class="knead-example not-content" data-layout={layout}><slot /></div>
+	<div class="knead-source" data-long={long ? '' : undefined}>
+		<Code code={source} lang="svelte" title={title} />
+		{
+			long && (
+				<button class="not-content" type="button" aria-expanded="false" hidden>
+					Show all the code
+				</button>
+			)
+		}
+	</div>
+</div>
+
+<script>
+	// The whole code is in the page. With a script it starts folded.
+	for (const source of document.querySelectorAll<HTMLElement>('.knead-source[data-long]')) {
+		const button = source.querySelector<HTMLButtonElement>(':scope > button')!;
+		const fold = (folded: boolean) => {
+			source.toggleAttribute('data-folded', folded);
+			button.ariaExpanded = String(!folded);
+			button.textContent = folded ? 'Show all the code' : 'Fold the code';
+		};
+		button.hidden = false;
+		button.addEventListener('click', () => fold(!source.hasAttribute('data-folded')));
+		fold(true);
+	}
+</script>

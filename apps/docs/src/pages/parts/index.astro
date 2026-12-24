@@ -1,0 +1,120 @@
+---
+// Every part at a glance. The previews are the pages' own examples, drawn once with no script.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getEntry } from 'astro:content';
+import { pages } from 'virtual:knead-reference';
+import { exampleOf } from '../../previews';
+import { partCount, pathOf } from '../../site';
+
+const groups = await Promise.all(
+	Object.entries(pages.parts).map(async ([label, slugs]) => ({
+		label,
+		id: label.toLowerCase().replaceAll(' ', '-'),
+		parts: await Promise.all(
+			slugs.map(async (slug) => {
+				const { data, body } = (await getEntry('docs', slug))!;
+				// The layout the page gives its own example.
+				const layout = body?.match(/<Live\b[^>]*\blayout="(\w+)"/)?.[1];
+				return { slug, data, layout, Example: exampleOf(slug) };
+			})
+		)
+	}))
+);
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Parts',
+		description: `All ${partCount} of them. Open one to try it, copy its code and see its keys and props.`
+	}}
+	headings={groups.map(({ label, id }) => ({ depth: 2, slug: id, text: label }))}
+>
+	{
+		groups.map(({ label, id, parts }) => (
+			<section class="not-content group" aria-labelledby={id}>
+				<h2 {id}>{label}</h2>
+				<ul>
+					{parts.map(({ slug, data, layout, Example }) => (
+						<li>
+							<div class="knead-example preview" data-layout={layout} data-pagefind-ignore inert>
+								<Example />
+							</div>
+							<a href={pathOf(slug)}>{data.title}</a>
+							<p>{data.description}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+</StarlightPage>
+
+<style>
+	:global(:root:root) {
+		--sl-content-width: 67.5rem;
+	}
+	.group + .group {
+		margin-block-start: 3rem;
+	}
+	h2 {
+		margin-block-end: 1rem;
+		color: var(--knead-text);
+		font-size: var(--sl-text-h2);
+		font-weight: 650;
+		letter-spacing: -0.012em;
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+		gap: 1.75rem 1.25rem;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		position: relative;
+		min-inline-size: 0;
+	}
+	/* A preview too tall for its tile is cut at the bottom, never at the top. */
+	.preview {
+		align-content: safe center;
+		justify-content: center;
+		block-size: 11rem;
+		margin: 0 0 0.75rem;
+		padding: 1.25rem;
+		border: 0;
+		box-shadow: var(--knead-elevation-resting);
+		overflow: clip;
+		transition: box-shadow var(--knead-duration-medium) var(--knead-ease);
+	}
+	.preview > :global(*) {
+		zoom: 0.78;
+	}
+	li:hover .preview {
+		background: var(--knead-surface-raised);
+		box-shadow: var(--knead-elevation-raised);
+	}
+	a {
+		color: var(--knead-text);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	/* The whole tile is the link. */
+	a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: var(--knead-radius-container);
+	}
+	a:focus-visible {
+		outline: none;
+	}
+	a:focus-visible::after {
+		outline: 2px solid var(--knead-focus);
+		outline-offset: 2px;
+	}
+	p {
+		color: var(--knead-text-secondary);
+		font-size: var(--sl-text-sm);
+		line-height: 1.45;
+	}
+</style>

@@ -1,0 +1,51 @@
+---
+title: MediaComparison
+description: Two pictures side by side, or one wiped over the other.
+group: Media
+notes:
+  candidate: 'The new picture.'
+  candidateLabel: 'The words under the new picture.'
+  candidateRatio: "The new picture's shape. It takes the first one's unless you say."
+  candidateState: 'Whether it is ready to look at.'
+  description: 'A line that says what is being compared.'
+  label: 'The name of the whole comparison.'
+  reference: 'The picture to compare against.'
+  referenceLabel: 'The words under it.'
+  referenceRatio: 'Its shape, as width divided by height.'
+  referenceState: 'Whether it is ready to look at.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import MediaComparisonExample from '../../../components/MediaComparisonExample.svelte';
+import source from '../../../components/MediaComparisonExample.svelte?raw';
+
+Use a `MediaComparison` to judge a change. Both pictures start side by side, and stack when it is narrow.
+
+## Example
+
+<Live source={source} title="MediaComparisonExample.svelte" layout="stack">
+	<MediaComparisonExample client:load />
+</Live>
+
+Set `aligned` when the two pictures line up exactly. People can then switch to Wipe and drag one over the other. Don't set it for video, or for two different scenes. Wipe is also off until both pictures are `ready` and the same shape.
+
+Change `resetKey` when you show another pair, so the wipe starts again from the middle.
+
+## Keyboard
+
+| Key        | What it does                                 |
+| ---------- | -------------------------------------------- |
+| Tab        | Moves to the layout choice, then to the wipe |
+| Arrow keys | Switches the layout, or moves the wipe       |
+| Home, End  | Moves the wipe all the way                   |
+
+While wiping, the pictures' own controls are off. Side by side brings them back.
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="MediaComparison" />

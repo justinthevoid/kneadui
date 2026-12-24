@@ -1,0 +1,14 @@
+{
+	"$schema": "https://unpkg.com/@changesets/config@4.0.1/schema.json",
+	"baseBranch": "main",
+	"access": "public",
+	"fixed": [["@kneadui/*"]],
+	"linked": [],
+	"ignore": [],
+	"privatePackages": { "version": false, "tag": false },
+	"updateInternalDependencies": "patch",
+	"bumpVersionsWithWorkspaceProtocolOnly": true,
+	"format": "auto",
+	"commit": false,
+	"changelog": "@changesets/cli/changelog"
+}

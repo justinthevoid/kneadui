@@ -1,0 +1,42 @@
+---
+title: Popover
+description: A short note or a few controls beside the button that opened them.
+group: Actions and overlays
+notes:
+  children: 'What the panel holds.'
+  open: 'Whether it is open. Bind it to open or close it from your app.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import PopoverExample from '../../../components/PopoverExample.svelte';
+import source from '../../../components/PopoverExample.svelte?raw';
+
+Use a `Popover` for something small that belongs to one button. For a decision use a [Dialog](/parts/dialog/), and for a longer panel a [Drawer](/parts/drawer/).
+
+## Example
+
+<Live source={source} title="PopoverExample.svelte" layout="row">
+	<PopoverExample client:load />
+</Live>
+
+`label` names the button. `title` heads the panel, and without one the panel takes the button's name. For an icon button pass `icon`, `iconOnly` and `label`.
+
+## Keyboard
+
+| Key            | What it does                                                  |
+| -------------- | ------------------------------------------------------------- |
+| Enter or Space | Opens it, and moves focus in                                  |
+| Tab            | Moves through what is inside, and stays there while it floats |
+| Escape         | Closes it, and gives focus back to the button                 |
+
+## In a host
+
+| Where                                                 | What opens                                                                 |
+| ----------------------------------------------------- | -------------------------------------------------------------------------- |
+| Floating panels allowed                               | A panel beside the button, clear of whatever the host covers at the bottom |
+| No floating panels, as in an inline card or in Claude | The same panel in the page, after the button. Tab can leave it.            |
+
+## Reference
+
+<Reference of="Popover" />

@@ -1,0 +1,41 @@
+---
+title: Icon
+description: Draws an icon you import, still or moving.
+group: Content and data
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import IconExample from '../../../components/IconExample.svelte';
+import source from '../../../components/IconExample.svelte?raw';
+
+`Icon` brings no icons of its own. Import each one you use, so your app carries only those.
+
+## Example
+
+<Live source={source} title="IconExample.svelte" layout="row">
+	<IconExample client:load />
+</Live>
+
+| For           | Install and import                                              |
+| ------------- | --------------------------------------------------------------- |
+| A still icon  | `@lucide/svelte`, then `@lucide/svelte/icons/pin`               |
+| A moving icon | `@jis3r/icons`, then `@jis3r/icons/icons/bell`, with `animated` |
+
+Import each icon by its own path, never from the package's main entry. Set `animated` only for a moving icon.
+
+Without a `label` the icon is silent, which is right beside words that say the same. An icon that stands alone needs one.
+
+A moving icon plays once when its button is pointed at or reached with the keyboard. It doesn't play for a click.
+
+## Keyboard
+
+It takes no focus. Reaching its button with Tab plays a moving icon once.
+
+## In a host
+
+It works the same in every host, because nothing is fetched. Under reduced motion no icon moves.
+
+## Reference
+
+<Reference of="Icon" />

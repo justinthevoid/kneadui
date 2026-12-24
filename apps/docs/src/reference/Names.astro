@@ -1,0 +1,40 @@
+---
+// A folded list of names, each marked as described here.
+import { reference } from 'virtual:knead-reference';
+
+interface Props {
+	title: string;
+	kind: string;
+	names: string[];
+	link?: boolean;
+}
+const { title, kind, names, link } = Astro.props;
+const old = new Set(reference.tokens.filter((token) => token.old).map((token) => token.name));
+---
+
+{
+	names.length > 0 && (
+		<details>
+			<summary>
+				{title} ({names.length})
+			</summary>
+			<p>
+				<slot />
+			</p>
+			<ul class="names">
+				{names.map((name) => (
+					<li data-public={link ? undefined : `${kind} ${name}`}>
+						{link ? (
+							<a href={`/reference/tokens/#${name.slice(2)}`}>
+								<code>{name}</code>
+							</a>
+						) : (
+							<code>{name}</code>
+						)}
+						{link && old.has(name) && <span class="mark">old name</span>}
+					</li>
+				))}
+			</ul>
+		</details>
+	)
+}

@@ -1,0 +1,196 @@
+---
+// One component's public surface, from the built package. Nothing here is typed by hand: words come
+// from the package's comments, then the page's `notes`, then the shared notes for common props.
+import { Code } from '@astrojs/starlight/components';
+import { pages, reference } from 'virtual:knead-reference';
+import common from './common-notes.json';
+import Definition from './Definition.astro';
+import Names from './Names.astro';
+import Words from './Words.astro';
+
+interface Props {
+	of: string;
+	/** Set on a page with several components, whose headings then name each one. */
+	named?: boolean;
+}
+const { of, named } = Astro.props;
+const part = reference.components[of];
+if (!part) throw new Error(`<Reference of="${of}">: the package exports no such component.`);
+
+const notes: Record<string, string> = Astro.locals.starlightRoute.entry.data.notes ?? {};
+const noteOf = (name: string) => notes[`${of}.${name}`] ?? notes[name];
+const known = new Set(part.props.map((prop) => prop.name));
+for (const key of Object.keys(notes)) {
+	const [owner, name] = key.includes('.') ? key.split('.') : [of, key];
+	if (owner === of && !known.has(name)) throw new Error(`${of} has no prop for the note "${key}".`);
+}
+const about = (prop: (typeof part.props)[number]) => {
+	const note = noteOf(prop.name);
+	if (prop.about && note)
+		throw new Error(`${of}.${prop.name} has a comment in the package. Remove the page's note.`);
+	const words = prop.about || note || common[prop.name as keyof typeof common];
+	if (!words) throw new Error(`${of}.${prop.name} has no words: add a note to the page.`);
+	return words;
+};
+const groups = [
+	['Props', part.props.filter((prop) => prop.kind === 'prop')],
+	['Snippets', part.props.filter((prop) => prop.kind === 'snippet')],
+	['Events', part.props.filter((prop) => prop.kind === 'event')]
+] as const;
+const types = reference.exports.filter((one) => one.page === of);
+// A part's own props type is the list above; only the other types need their text.
+const text = types.filter((one) => one.name !== `${of}Props`);
+const own = types.find((one) => one.name === `${of}Props`);
+const Group = named ? 'h4' : 'h3';
+const slug = (name: string) => `${of}-${name}`.toLowerCase();
+const tokens = part.tokens.map((name) => reference.tokens.find((token) => token.name === name)!);
+const oldNote = (from: string, to: string) => `\`${from}\` is an old name, kept until 1.0. Use \`${to}\`.`;
+---
+
+<div class="knead-reference" data-public={`export ${of}`}>
+	{named && <h3 id={of.toLowerCase()}>{of}</h3>}
+	{
+		part.replacement && (
+			<p class="old">
+				<strong>Old name.</strong> <code>{of}</code> is kept until 1.0. Use{' '}
+				<code>{part.replacement}</code>.
+			</p>
+		)
+	}
+	<Code
+		lang="ts"
+		code={`import { ${of} } from '${part.from[0]}';`}
+	/>
+	{
+		part.from.length > 1 && (
+			<p>
+				Also from <code>{part.from.slice(1).join(', ')}</code>. Its types: <code>{part.types}</code>
+			</p>
+		)
+	}
+	{part.from.length === 1 && <p>Its types: <code>{part.types}</code></p>}
+	{
+		groups.map(([title, props]) => (
+			<>
+				{props.length > 0 && <Group>{named ? `${of}: ${title.toLowerCase()}` : title}</Group>}
+				{props.length > 0 && (
+					<ul class="props">
+						{props.map((prop) => (
+							<li id={slug(prop.name)} data-public={`prop ${of}.${prop.name}`}>
+								<p class="name">
+									<code>{prop.name}</code>
+									{prop.required && <span class="mark">required</span>}
+									{prop.bindable && <span class="mark">bindable</span>}
+									{prop.native && <span class="mark">native attribute</span>}
+								</p>
+								<p class="type">
+									<code>{prop.type}</code>
+									{prop.fallback !== undefined && (
+										<span>
+											{' '}
+											Default <code>{prop.fallback}</code>
+										</span>
+									)}
+								</p>
+								<p>
+									<Words text={about(prop)} />
+									{Object.entries(prop.old as Record<string, string>).map(([from, to]) => (
+										<span class="old">
+											{' '}
+											<Words text={oldNote(from, to)} />
+										</span>
+									))}
+								</p>
+							</li>
+						))}
+					</ul>
+				)}
+			</>
+		))
+	}
+	{
+		part.native.length > 0 && (
+			<p>
+				It also takes every native attribute and event of{' '}
+				{part.native.map((name) => (
+					<code>{`<${name.toLowerCase()}>`}</code>
+				))}
+				, and passes them on.
+			</p>
+		)
+	}
+	{
+		part.methods.length > 0 && (
+			<>
+				<Group>Methods</Group>
+				<ul class="props">
+					{part.methods.map((method) => (
+						<li>
+							<p class="name">
+								<code>{method.name}</code>
+							</p>
+							<p class="type">
+								<code>{method.type}</code>
+							</p>
+							{method.about && (
+								<p>
+									<Words text={method.about} />
+								</p>
+							)}
+						</li>
+					))}
+				</ul>
+			</>
+		)
+	}
+	{
+		types.length > 0 && (
+			<>
+				<Group>{named ? `${of}: types` : 'Types'}</Group>
+				{own && (
+					<p data-public={`export ${own.name}`}>
+						<code>{own.name}</code> is the props above as a type.
+					</p>
+				)}
+				{text.map((one) => (
+					<div data-public={`export ${one.name}`} id={slug(one.name)}>
+						{one.about && (
+							<p>
+								<Words text={one.about} />
+							</p>
+						)}
+						<Definition text={one.text} />
+					</div>
+				))}
+			</>
+		)
+	}
+	{
+		(tokens.length > 0 || part.dataKnead.length > 0) && (
+			<Group>{named ? `${of}: styling hooks` : 'Styling hooks'}</Group>
+		)
+	}
+	<Names title="Tokens it reads" kind="token" names={tokens.map((token) => token.name)} link>
+		Set these to change how it looks. <a href="/reference/tokens/">Every token</a> has its value.
+	</Names>
+	<Names title="data-knead values" kind="data-knead" names={part.dataKnead}>
+		Find it in tests or your own CSS with these. Class names are private.
+	</Names>
+	<Names title="data-part values" kind="data-part" names={part.dataPart}>
+		The pieces inside it.
+	</Names>
+	{
+		part.parts.length > 0 && (
+			<p>
+				It draws{' '}
+				{part.parts.map((name, index) => (
+					<>
+						{index > 0 && ', '}
+						<a href={pages.components[name]}>{name}</a>
+					</>
+				))}
+				, whose tokens and values apply inside it too.
+			</p>
+		)
+	}
+</div>

@@ -1,0 +1,128 @@
+---
+// The home page's opening: what Knead is, how to add it, and a whole screen made with it.
+import DeskHome from '../home/DeskHome.svelte';
+import { install } from '../site';
+
+const { data } = Astro.locals.starlightRoute.entry;
+---
+
+<div class="hero not-content">
+	<h1 id="_top" data-page-title>{data.hero?.title ?? data.title}</h1>
+	<p class="tagline">{data.hero?.tagline}</p>
+	<div class="actions">
+		<a class="primary" href="/guides/install/">Get started</a>
+		<a href="/parts/">Browse the parts</a>
+	</div>
+	<p class="install">
+		<code>{install}</code>
+		<button type="button" data-copy={install}>Copy</button>
+	</p>
+</div>
+<div class="knead-example not-content desk" data-layout="fill" data-pagefind-ignore>
+	<DeskHome client:load />
+</div>
+<p class="hint">
+	This is the Home template, running. Open a widget, or press Edit and drag one somewhere else.
+</p>
+
+<script>
+	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]'))
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(button.dataset.copy!);
+				button.textContent = 'Copied';
+			} catch {
+				button.textContent = "Couldn't copy";
+			}
+			setTimeout(() => (button.textContent = 'Copy'), 2000);
+		});
+</script>
+
+<style>
+	.hero {
+		display: grid;
+		justify-items: center;
+		padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3.5rem);
+		text-align: center;
+	}
+	h1 {
+		max-inline-size: 18ch;
+		color: var(--knead-text);
+		font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem);
+		font-weight: 600;
+		letter-spacing: -0.035em;
+		line-height: 1.02;
+		text-wrap: balance;
+	}
+	.tagline {
+		max-inline-size: 38rem;
+		margin-block-start: 1.5rem;
+		color: var(--knead-text-secondary);
+		font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+		line-height: 1.5;
+		text-wrap: pretty;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-block-start: 2rem;
+	}
+	.actions a {
+		padding: 0.75rem 1.5rem;
+		border-radius: var(--knead-radius-full);
+		background: var(--knead-surface-raised);
+		box-shadow: var(--knead-elevation-resting);
+		color: var(--knead-text);
+		font-weight: 600;
+		text-decoration: none;
+		transition: box-shadow var(--knead-duration-medium) var(--knead-ease);
+	}
+	.actions a:hover {
+		box-shadow: var(--knead-elevation-raised);
+	}
+	.actions .primary {
+		background: var(--knead-accent);
+		color: var(--knead-on-accent);
+	}
+	.install {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		max-inline-size: 100%;
+		margin-block-start: 1.5rem;
+		color: var(--knead-text-secondary);
+		font-size: var(--sl-text-sm);
+	}
+	.install code {
+		font-family: var(--knead-font-mono);
+		font-size: 0.8125rem;
+		overflow-wrap: anywhere;
+		text-align: start;
+	}
+	.install button {
+		padding: 0.25rem 0.625rem;
+		border: 0;
+		border-radius: var(--knead-radius-full);
+		background: var(--knead-surface-sunk);
+		color: var(--knead-text);
+		font: inherit;
+		font-weight: 550;
+		cursor: pointer;
+	}
+	.desk {
+		margin: 0;
+		border: 0;
+		border-radius: var(--knead-radius-page);
+		padding-block-end: 2rem;
+		background: var(--knead-surface-desk) var(--knead-desk-light);
+		box-shadow: var(--knead-elevation-floating);
+	}
+	.hint {
+		margin-block-start: 1.25rem;
+		color: var(--knead-text-secondary);
+		font-size: var(--sl-text-sm);
+		text-align: center;
+	}
+</style>

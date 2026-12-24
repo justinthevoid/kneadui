@@ -1,0 +1,39 @@
+---
+title: Number
+description: A number that says whether it is confirmed.
+group: Content and data
+notes:
+  format: 'How to write the number, as `Intl.NumberFormat` options.'
+  prefix: 'Text before it, such as "$".'
+  size: 'Its size. `inherit` takes the text around it.'
+  suffix: 'Text after it, such as "%".'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import NumberExample from '../../../components/NumberExample.svelte';
+import source from '../../../components/NumberExample.svelte?raw';
+
+Use a `Number` for a figure that changes while someone watches. For one that never does, plain text is enough.
+
+## Example
+
+<Live source={source} title="NumberExample.svelte" layout="row">
+	<NumberExample client:load />
+</Live>
+
+It takes an [outcome](/guides/outcomes/). The digits roll only to a `confirmed` value. While a change is `pending` or has `failed`, it shows the last number you knew and says so. Pass `previous` for that, and leave it out when there is none. It then says the number is unknown, never zero.
+
+The number is written the way the host's language does it.
+
+## Keyboard
+
+It takes no focus.
+
+## In a host
+
+It works the same in every host. The digits change at once under reduced motion.
+
+## Reference
+
+<Reference of="Number" />

@@ -1,0 +1,55 @@
+---
+title: SeekControl
+description: Where playback is, and a way to move it.
+group: Media
+notes:
+  busy: "Says a move is waiting for the player. It doesn't stop another one."
+  duration: "How long it is, in seconds, or `null` when you don't know."
+  explanation: "A line that says why it can't be used."
+  formatValue: 'Turns seconds into words for screen readers.'
+  label: 'Its name. Say which player it is when there are two.'
+  observedPosition: 'Where the player says it is, in seconds, or `null`.'
+  oncancel: 'Called when someone abandons a move.'
+  oncommit: 'Called with the time someone settled on. Ask the player to go there.'
+  onpreview: 'Called with each time while they move it.'
+  rangeVisible: 'Whether to show the bar. The times stay.'
+  requestedPosition: 'Where someone asked to go, until the player gets there.'
+  requestedThumb: 'Leaves the handle where someone asked to go, instead of where the player is.'
+  unavailableLabel: "What it says when the time isn't known."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import SeekControlExample from '../../../components/SeekControlExample.svelte';
+import source from '../../../components/SeekControlExample.svelte?raw';
+
+`SeekControl` keeps three times apart: where the player is, where someone is dragging to, and where they asked it to go. [PlayerQueue](/parts/player-queue/) has one built in.
+
+## Example
+
+<Live source={source} title="SeekControlExample.svelte" layout="stack">
+	<SeekControlExample client:load />
+</Live>
+
+All times are in seconds. It has no clock, so pass a new `observedPosition` as your player reports it. New reports don't move a drag that is under way.
+
+Change `resetKey` when the track changes, so a drag on the old one isn't sent to the new one. Don't use the time itself as the key.
+
+If a request fails, take `requestedPosition` away. The player never moved, so nothing else changes.
+
+## Keyboard
+
+| Key                | What it does                    |
+| ------------------ | ------------------------------- |
+| Tab                | Moves to the bar                |
+| Arrow keys         | Goes one second back or forward |
+| Page Up, Page Down | Goes a larger step              |
+| Home, End          | Goes to the start or the end    |
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="SeekControl" />

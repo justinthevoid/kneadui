@@ -1,0 +1,40 @@
+---
+title: BottomSheet
+description: The old name for a drawer from the bottom.
+group: Actions and overlays
+notes:
+  actions: 'Your buttons, at the foot of the panel.'
+  size: 'How far it reaches from the bottom.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import BottomSheetExample from '../../../components/BottomSheetExample.svelte';
+import source from '../../../components/BottomSheetExample.svelte?raw';
+
+`BottomSheet` is a [Drawer](/parts/drawer/) with `side="bottom"`, under its old name. It goes at 1.0, so use `Drawer`. The example shows the same panel written the new way.
+
+## Example
+
+<Live source={source} title="BottomSheetExample.svelte" layout="row">
+	<BottomSheetExample client:load />
+</Live>
+
+## Moving over
+
+Change the import to `Drawer` from `@kneadui/core/drawer` and add `side="bottom"`. Every other prop has the same name.
+
+## Keyboard
+
+| Key    | What it does                                    |
+| ------ | ----------------------------------------------- |
+| Tab    | Moves inside the panel, and stays there         |
+| Escape | Closes it, and gives focus back to where it was |
+
+## In a host
+
+As for [Drawer](/parts/drawer/): without floating panels it opens in the page.
+
+## Reference
+
+<Reference of="BottomSheet" />

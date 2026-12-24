@@ -1,0 +1,49 @@
+---
+title: Slider
+description: Picks a number in a range by dragging or with the keys.
+group: Choosing and input
+notes:
+  busy: "Says a change is waiting. It doesn't stop another one."
+  formatValue: 'Turns the number into words, on screen and for screen readers.'
+  max: 'The highest value.'
+  min: 'The lowest value.'
+  oncancel: 'Called when someone abandons a move, such as with Escape.'
+  oncommit: 'Called once with the value someone settled on.'
+  onpreview: 'Called with each value while they move it.'
+  showLabel: 'Whether the label is on screen. It is always spoken.'
+  step: 'The size of one step.'
+  value: 'The value your app has confirmed.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import SliderExample from '../../../components/SliderExample.svelte';
+import source from '../../../components/SliderExample.svelte?raw';
+
+Use a `Slider` when the feel matters more than the exact number. For an exact one, use a [NumberInput](/parts/number-input/).
+
+## Example
+
+<Live source={source} title="SliderExample.svelte" layout="stack">
+	<SliderExample client:load />
+</Live>
+
+Moving it is a preview, and letting go is a commit. Your app decides what to do with both. Change `resetKey` when the slider moves on to something else, so a half-made move isn't sent to the wrong thing.
+
+## Keyboard
+
+| Key                | What it does                        |
+| ------------------ | ----------------------------------- |
+| Tab                | Moves to it                         |
+| Arrow keys         | Goes one step up or down            |
+| Page Up, Page Down | Goes a larger step                  |
+| Home, End          | Goes to the lowest or highest value |
+| Escape             | While dragging, puts it back        |
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="Slider" />

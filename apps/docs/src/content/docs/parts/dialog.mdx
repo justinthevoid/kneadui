@@ -1,0 +1,55 @@
+---
+title: Dialog
+description: A panel that asks for attention before the page goes on.
+group: Actions and overlays
+notes:
+  actions: 'Your buttons, at the foot of the panel. A `confirm` dialog adds its own two.'
+  cancelLabel: "The words on a `confirm` dialog's cancel button."
+  confirmLabel: 'The words on its confirm button. Say what it does, such as "Send".'
+  variant: '`confirm` adds Cancel and Confirm buttons and waits for `outcome`.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import DialogExample from '../../../components/DialogExample.svelte';
+import source from '../../../components/DialogExample.svelte?raw';
+
+Use a `Dialog` for a decision or a short form. Bind `open` to show it.
+
+## Example
+
+<Live source={source} title="DialogExample.svelte" layout="row">
+	<DialogExample client:load />
+</Live>
+
+## Confirming something
+
+With `variant="confirm"` the dialog never closes on the press alone. It calls `onconfirm`, and you pass back an [outcome](/guides/outcomes/):
+
+- `pending` keeps it open and stops a second press.
+- `failed` keeps it open and shows your reason.
+- `confirmed` closes it.
+
+Clear the outcome before you ask again, so an old answer isn't taken for a new one.
+
+## A whole page
+
+`size="page"` is a steady panel up to 1120 by 760px whose content scrolls inside. Give it an `origin`, a function that returns the element it comes from, and it grows out of that element and goes back to it. What it shows stays rendered until it is back, so change that on the next opening and not in `onclose`.
+
+## Keyboard
+
+| Key            | What it does                                                   |
+| -------------- | -------------------------------------------------------------- |
+| Tab            | Moves inside the dialog, and stays there                       |
+| Escape         | Closes it, unless `dismissible` is off or an answer is pending |
+| Enter or Space | Presses the button in focus                                    |
+
+Focus goes in when it opens and back to where it was when it closes. `initialFocus` picks another place to start.
+
+## In a host
+
+Without floating panels, the same panel opens in the page as a named region. There is no scrim and the page around it stays usable, so don't rely on it to block anything.
+
+## Reference
+
+<Reference of="Dialog" />

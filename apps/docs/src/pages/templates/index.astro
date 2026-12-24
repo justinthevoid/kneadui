@@ -1,0 +1,21 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import TemplateList from '../../components/TemplateList.astro';
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Templates',
+		description:
+			'Whole screens, already laid out. Start from the closest one, and give it your data. When none fits, build the screen from parts.',
+		tableOfContents: false
+	}}
+>
+	<TemplateList />
+</StarlightPage>
+
+<style>
+	:global(:root:root) {
+		--sl-content-width: 67.5rem;
+	}
+</style>

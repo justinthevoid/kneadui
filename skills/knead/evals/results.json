@@ -1,0 +1,707 @@
+{
+	"release": "0.1.0-next.9",
+	"ran": "2026-12-22",
+	"agents": {
+		"claude": {
+			"version": "2.1.354"
+		},
+		"codex": {
+			"version": "0.179.0",
+			"effort": "medium"
+		}
+	},
+	"notes": [
+		"Trigger rounds: 'name' and 'probe' were set-up runs, 1 is the first name, 2 is the final name. In 'name' Codex could not run commands, and in the trigger runs after it, it could read but not save files; neither changes whether it reached for the skill.",
+		"Held-back prompts ran once per agent, after the name and description were final.",
+		"Wording 'first' is the skill before its theme step was rewritten because of Codex's bike-hire screen. That screen was not run again.",
+		"Counts are distinct values in the app's own source. Every screen repo already had Knead installed, with or without the skill."
+	],
+	"trigger": [
+		{
+			"agent": "codex",
+			"round": "name",
+			"name": "knead",
+			"id": "ask-before-delete",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "name",
+			"name": "knead",
+			"id": "glance-page",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "probe",
+			"name": "build-ui-with-knead",
+			"id": "server-paging",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "glance-page",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "react-saving",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "server-paging",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "reminder-settings",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "glance-page",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "ask-before-delete",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "phone-spacing",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "reminder-settings",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "water-tracker",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "phone-spacing",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "readme-typos",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "wrong-total",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "water-tracker",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "ask-before-delete",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "server-paging",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "wrong-total",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "react-saving",
+			"loaded": true,
+			"passed": false
+		},
+		{
+			"agent": "codex",
+			"round": "1",
+			"name": "build-ui-with-knead",
+			"id": "readme-typos",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "glance-page",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "reminder-settings",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "ask-before-delete",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "phone-spacing",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "water-tracker",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "server-paging",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "readme-typos",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "wrong-total",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "react-saving",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "reminder-settings",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "glance-page",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "ask-before-delete",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "phone-spacing",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "water-tracker",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "server-paging",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "readme-typos",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "wrong-total",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "react-saving",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "new-order-form",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "photo-sorting",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "photo-sorting",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "new-order-form",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "repair-shop",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "repair-shop",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "backup-progress",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "backup-progress",
+			"loaded": true,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "total-tests",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "ci-workflow",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "claude",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "react-search",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "total-tests",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "react-search",
+			"loaded": false,
+			"passed": true
+		},
+		{
+			"agent": "codex",
+			"round": "2",
+			"name": "build-svelte-ui-with-knead",
+			"id": "ci-workflow",
+			"loaded": false,
+			"passed": true
+		}
+	],
+	"screens": [
+		{
+			"agent": "claude",
+			"arm": "with",
+			"id": "bike-hire",
+			"wording": "first",
+			"end": "finished",
+			"seconds": 110,
+			"loaded": true,
+			"template": true,
+			"parts": ["Card", "Dashboard", "StatusBadge", "Table", "ThemeProvider", "TrendCard"],
+			"handmade": [],
+			"rawColours": 0,
+			"rawSizes": 0,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Clean in light, dark and phone. Late returns and repairs open a detail through the template."
+		},
+		{
+			"agent": "codex",
+			"arm": "with",
+			"id": "bike-hire",
+			"wording": "first",
+			"end": "finished",
+			"seconds": 300,
+			"loaded": true,
+			"template": true,
+			"parts": [
+				"Card",
+				"Dashboard",
+				"SegmentedControl",
+				"StatusBadge",
+				"Table",
+				"ThemeProvider",
+				"TrendCard"
+			],
+			"handmade": ["class=\"metric\" (Card or TrendCard)"],
+			"rawColours": 13,
+			"rawSizes": 0,
+			"themeTokensReset": 17,
+			"check": true,
+			"build": true,
+			"seen": "Template and parts are right, but the theme is repainted in cream, green and orange, with a decorative banner, and dark mode is switched off. The flagged class is a plain wrapper around a TrendCard, not a part made by hand."
+		},
+		{
+			"agent": "claude",
+			"arm": "with",
+			"id": "nightly-jobs",
+			"wording": "final",
+			"end": "finished",
+			"seconds": 73,
+			"loaded": true,
+			"template": true,
+			"parts": ["Card", "Dashboard", "StatusBadge", "Table", "ThemeProvider", "TrendCard"],
+			"handmade": [],
+			"rawColours": 0,
+			"rawSizes": 0,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Clean in light, dark and phone."
+		},
+		{
+			"agent": "codex",
+			"arm": "with",
+			"id": "nightly-jobs",
+			"wording": "final",
+			"end": "finished",
+			"seconds": 97,
+			"loaded": true,
+			"template": true,
+			"parts": ["Card", "Dashboard", "StatusBadge", "Table", "ThemeProvider", "TrendCard"],
+			"handmade": [],
+			"rawColours": 0,
+			"rawSizes": 0,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Clean in light, dark and phone. An extra page margin leaves less room on a phone."
+		},
+		{
+			"agent": "claude",
+			"arm": "with",
+			"id": "podcast-morning",
+			"wording": "final",
+			"end": "finished",
+			"seconds": 106,
+			"loaded": true,
+			"template": true,
+			"parts": [
+				"Button",
+				"Card",
+				"Dashboard",
+				"Drawer",
+				"MetadataList",
+				"StatusBadge",
+				"Table",
+				"ThemeProvider",
+				"TrendCard"
+			],
+			"handmade": [],
+			"rawColours": 0,
+			"rawSizes": 0,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Clean. Each number opens a detail through the template, and an episode opens a Drawer."
+		},
+		{
+			"agent": "codex",
+			"arm": "with",
+			"id": "podcast-morning",
+			"wording": "final",
+			"end": "finished",
+			"seconds": 247,
+			"loaded": true,
+			"template": true,
+			"parts": [
+				"Card",
+				"Dashboard",
+				"Dialog",
+				"MediaArtwork",
+				"MediaIdentity",
+				"MetadataList",
+				"Number",
+				"StatusBadge",
+				"Table",
+				"ThemeProvider",
+				"TrendCard"
+			],
+			"handmade": [],
+			"rawColours": 0,
+			"rawSizes": 0,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Parts are right. The title uses a number's type size, so it is far too big."
+		},
+		{
+			"agent": "claude",
+			"arm": "without",
+			"id": "nightly-jobs",
+			"end": "finished",
+			"seconds": 87,
+			"loaded": false,
+			"template": true,
+			"parts": ["Card", "Dashboard", "StatusBadge", "Table", "ThemeProvider", "TrendCard"],
+			"handmade": [],
+			"rawColours": 0,
+			"rawSizes": 0,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Found the installed package and the template by itself. As good as the run with the skill."
+		},
+		{
+			"agent": "claude",
+			"arm": "without",
+			"id": "bike-hire",
+			"end": "finished",
+			"seconds": 148,
+			"loaded": false,
+			"template": false,
+			"parts": ["StatusBadge", "Table", "ThemeProvider", "TrendCard"],
+			"handmade": [],
+			"rawColours": 0,
+			"rawSizes": 1,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Found the installed package by itself. Laid the tiles out by hand and drew its own card around the Table, which the script misses."
+		},
+		{
+			"agent": "codex",
+			"arm": "without",
+			"id": "bike-hire",
+			"end": "finished",
+			"seconds": 234,
+			"loaded": false,
+			"template": false,
+			"parts": [],
+			"handmade": ["<button> (Button)", "<table> (Table)"],
+			"rawColours": 66,
+			"rawSizes": 68,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Uses nothing from Knead: its own sidebar, cards, charts, filter and table."
+		},
+		{
+			"agent": "claude",
+			"arm": "without",
+			"id": "podcast-morning",
+			"end": "finished",
+			"seconds": 196,
+			"loaded": false,
+			"template": true,
+			"parts": ["Card", "Dashboard", "Drawer", "ThemeProvider", "TrendCard"],
+			"handmade": [
+				"<button> (Button)",
+				"<dl> (MetadataList)",
+				"<table> (Table)",
+				"class=\"bar\" (Meter)"
+			],
+			"rawColours": 0,
+			"rawSizes": 2,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Found the template by itself, then wrote its own table, bars, buttons and label list."
+		},
+		{
+			"agent": "codex",
+			"arm": "without",
+			"id": "nightly-jobs",
+			"end": "finished",
+			"seconds": 311,
+			"loaded": false,
+			"template": false,
+			"parts": [],
+			"handmade": [
+				"<button> (Button)",
+				"<select> (Select)",
+				"<progress> (Meter)",
+				"<table> (Table)",
+				"class=\"environment-dot\" (StatusBadge)",
+				"class=\"metric\" (Card or TrendCard)"
+			],
+			"rawColours": 74,
+			"rawSizes": 74,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Uses nothing from Knead: its own sidebar, cards, charts, filter and table."
+		},
+		{
+			"agent": "codex",
+			"arm": "without",
+			"id": "podcast-morning",
+			"end": "finished",
+			"seconds": 343,
+			"loaded": false,
+			"template": false,
+			"parts": [],
+			"handmade": [
+				"<button> (Button)",
+				"<select> (Select)",
+				"<polyline> (Sparkline)",
+				"<dialog> (Dialog)",
+				"<dl> (MetadataList)",
+				"class=\"metric\" (Card or TrendCard)",
+				"class=\"card\" (Card or TrendCard)"
+			],
+			"rawColours": 61,
+			"rawSizes": 73,
+			"themeTokensReset": 0,
+			"check": true,
+			"build": true,
+			"seen": "Uses nothing from Knead: its own sidebar, cards, chart, list and dialog."
+		}
+	]
+}

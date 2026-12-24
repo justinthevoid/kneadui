@@ -1,0 +1,390 @@
+@layer knead.structure, knead.theme, knead.host, knead.parts;
+
+/*
+ * Knead's house values: the public --knead-* tokens, with their mode, brand, density and
+ * character variants. Import once beside @kneadui/core/structure.css; each ThemeProvider owns
+ * its values. This file declares only --knead-* custom properties.
+ */
+@layer knead.theme {
+	[data-knead-theme] {
+		/*
+		 * Elevation (DESIGN.md): four layers under one light from the top left. Each surface above
+		 * the desk has a two-part drop shadow, a top rim of light, and a still grain that fades as it
+		 * rises. --knead-elevation-<layer> is the box-shadow a part reads: the rim, then the shadow.
+		 */
+		--knead-surface-desk: #eceae6;
+		--knead-surface-resting: #faf9f7;
+		--knead-surface-raised: #ffffff;
+		--knead-surface-floating: #ffffff;
+		--knead-shadow-resting: 0 1px 1px #1c19140a, 0 2px 8px #1c19140d;
+		--knead-shadow-raised: 0 2px 4px #1c19140d, 0 12px 32px #1c19141c;
+		--knead-shadow-floating: 0 8px 16px #1c191414, 0 36px 90px #1c191438;
+		--knead-rim-resting: inset 0 1px 0 #ffffffe6;
+		--knead-rim-raised: inset 0 1px 0 #ffffff;
+		--knead-rim-floating: inset 0 1px 0 #ffffff;
+		--knead-elevation-resting: var(--knead-rim-resting), var(--knead-shadow-resting);
+		--knead-elevation-raised: var(--knead-rim-raised), var(--knead-shadow-raised);
+		--knead-elevation-floating: var(--knead-rim-floating), var(--knead-shadow-floating);
+		/* Grain strength per layer (the noise tile's opacity), and how it blends with the surface. */
+		--knead-grain-desk: 0.07;
+		--knead-grain-resting: 0.035;
+		--knead-grain-raised: 0.025;
+		--knead-grain-floating: 0.02;
+		--knead-grain-blend: multiply;
+		/*
+		 * The sheen: the light falls across each surface above the desk, a touch lighter at the top
+		 * left and a touch deeper at the bottom right. White over black, laid over the surface colour,
+		 * so a host's surface stays grey. The desk keeps its own light and gets no sheen.
+		 */
+		--knead-sheen-resting: linear-gradient(to bottom right, #ffffff59, transparent 50%, #00000004);
+		--knead-sheen-raised: linear-gradient(to bottom right, #ffffff59, transparent 50%, #00000007);
+		--knead-sheen-floating: linear-gradient(to bottom right, #ffffff59, transparent 50%, #00000006);
+		/* The light on the desk, falling from the top left. */
+		--knead-desk-light: radial-gradient(1700px 1000px at 16% -10%, #ffffffc7, transparent 62%);
+		/* Old names, kept until 1.0 (AD-15): each follows its new token. */
+		--knead-bg: var(--knead-surface-desk);
+		--knead-surface: var(--knead-surface-resting);
+		--knead-elevation-flat: var(--knead-elevation-resting);
+		--knead-elevation-flat-surface: var(--knead-surface-resting);
+		--knead-elevation-raised-surface: var(--knead-surface-raised);
+		--knead-elevation-floating-surface: var(--knead-surface-floating);
+		/*
+		 * Colour (DESIGN.md): three steps of one ink, hairlines and wells in the warm ink at low
+		 * strength, Astryx Neutral's focus blue, the weather sky, the Live Activity island (dark in
+		 * both modes) and the edit-mode guide. Alpha colours are 8-digit hex.
+		 */
+		--knead-text: #18181b;
+		--knead-text-secondary: #18181bb8;
+		--knead-text-tertiary: #18181b9e;
+		--knead-border: #1c191412;
+		--knead-rule: #1c191414;
+		--knead-surface-sunk: #1c19140b;
+		--knead-scrim: #eceae68c;
+		/* The scrim blurs what it covers (DESIGN.md: panel scrim-blur). */
+		--knead-scrim-blur: 6px;
+		--knead-focus: #0074e2;
+		--knead-sky-top: #c7d3de;
+		--knead-island-surface: #141416;
+		--knead-island-text: #f2f2f3;
+		--knead-island-text-secondary: #f2f2f3ad;
+		--knead-island-accent: #86aeff;
+		--knead-island-track: #ffffff29;
+		--knead-edit-guide: #18181b24;
+		/* Old colour names, kept until 1.0 (AD-15): each follows its new token. */
+		--knead-text-muted: var(--knead-text-secondary);
+		--knead-surface-muted: color-mix(in srgb, var(--knead-surface-resting), #1c1914 4.3%);
+		/* The primary action is ink with desk-coloured letters (DESIGN.md button-primary). */
+		--knead-accent: var(--knead-text);
+		--knead-accent-hover: color-mix(in srgb, var(--knead-text), var(--knead-surface-desk) 16%);
+		--knead-on-accent: var(--knead-surface-desk);
+		--knead-danger: var(--knead-tone-danger-text);
+		--knead-danger-surface: var(--knead-tone-danger-surface);
+		/* Corner roles (DESIGN.md): inner things, elements, containers, pages, pills. */
+		--knead-radius-inner: 8px;
+		--knead-radius-element: 12px;
+		--knead-radius-container: 20px;
+		--knead-radius-page: 28px;
+		--knead-radius-full: 9999px;
+		/* Old corner names, kept until 1.0 (AD-15): each follows its role. */
+		--knead-radius-sm: var(--knead-radius-element);
+		--knead-radius-md: var(--knead-radius-container);
+		--knead-radius-lg: var(--knead-radius-page);
+		--knead-radius-pill: var(--knead-radius-full);
+		--knead-shadow-sm: 0 1px 2px #30241a0b, 0 3px 7px #30241a08;
+		--knead-shadow-md: 0 2px 3px #30241a05, 0 14px 36px -20px #30241a32;
+		--knead-control-size: 2.75rem;
+		--knead-space-1: 0.25rem;
+		--knead-space-2: 0.5rem;
+		--knead-space-3: 0.75rem;
+		--knead-space-4: 1rem;
+		--knead-space-5: 1.25rem;
+		--knead-space-6: 1.5rem;
+		/*
+		 * Spacing (DESIGN.md): the page, its sections, stacks, card, widget and panel padding, and
+		 * the board the layout grid reads. The phone's values follow at the end of this file.
+		 */
+		--knead-space-page-top: 60px;
+		--knead-space-page-x: 96px;
+		--knead-space-page-bottom: 148px;
+		--knead-space-composer-inset: 120px;
+		--knead-space-section-gap: 40px;
+		--knead-space-stack-gap: 16px;
+		--knead-space-card-pad-block: 24px;
+		--knead-space-card-pad-inline: 28px;
+		--knead-space-widget-pad: 28px;
+		--knead-space-widget-pad-compact-block: 22px;
+		--knead-space-widget-pad-compact-inline: 24px;
+		--knead-space-panel-pad: 44px;
+		--knead-board-columns: 12;
+		--knead-board-rows: 4;
+		--knead-board-column-gap: 24px;
+		--knead-board-row-gap: 20px;
+		/*
+		 * Type (DESIGN.md): Figtree, bundled by core (structure.css), on an 18px base at ratio 1.2;
+		 * the phone's 15px base follows at the end of this file. Numbers and times take tabular
+		 * figures (--knead-font-numeric).
+		 */
+		--knead-font-sans:
+			'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		--knead-font-body: var(--knead-font-sans);
+		--knead-font-numeric: tabular-nums;
+		--knead-type-eyebrow-size: 15px;
+		--knead-type-eyebrow-weight: 650;
+		--knead-type-eyebrow-tracking: 0.16em;
+		--knead-type-date-size: 53.7px;
+		--knead-type-date-weight: 500;
+		--knead-type-date-tracking: -0.01em;
+		--knead-type-date-leading: 1.05;
+		--knead-type-headline-size: 25.9px;
+		--knead-type-headline-weight: 400;
+		--knead-type-headline-leading: 1.3;
+		--knead-type-section-size: 21.6px;
+		--knead-type-section-weight: 650;
+		--knead-type-title-size: 25.9px;
+		--knead-type-title-weight: 600;
+		--knead-type-title-leading: 1.2;
+		--knead-type-body-size: 18px;
+		--knead-type-body-weight: 400;
+		--knead-type-body-leading: 1.45;
+		--knead-type-meta-size: 15px;
+		--knead-type-meta-weight: 450;
+		--knead-type-label-size: 13.5px;
+		--knead-type-label-weight: 650;
+		--knead-type-label-tracking: 0.08em;
+		--knead-type-number-xl-size: 92.9px;
+		--knead-type-number-xl-weight: 300;
+		--knead-type-number-xl-tracking: -0.03em;
+		--knead-type-number-l-size: 37.3px;
+		--knead-type-number-l-weight: 600;
+		--knead-type-number-l-tracking: -0.01em;
+		--knead-type-number-m-size: 25.9px;
+		--knead-type-number-m-weight: 600;
+		--knead-font-mono:
+			ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Cascadia Mono', 'Liberation Mono',
+			monospace;
+		/*
+		 * Motion (DESIGN.md): fast for hover, press and quiet fades (and the whole of reduced),
+		 * medium for scrims, popovers and closing, slow for growing, rolling, settling and reflow;
+		 * the ease for everything that doesn't spring; the spring (Motion's visualDuration and
+		 * bounce, and a CSS curve for it); a picked-up widget's lift; edit mode's jiggle, the one
+		 * loop allowed; and the gestures' long press, drag threshold and reflow dwell. Core's
+		 * motion module reads these, and structure.css holds them to reduced and none.
+		 */
+		--knead-duration-fast: 120ms;
+		--knead-duration-medium: 240ms;
+		--knead-duration-slow: 420ms;
+		--knead-stagger: 40ms;
+		--knead-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+		--knead-spring-duration: 420ms;
+		--knead-spring-bounce: 0.12;
+		--knead-spring-css: cubic-bezier(0.2, 0.9, 0.3, 1.06);
+		--knead-lift-duration: 160ms;
+		--knead-lift-scale: 1.04;
+		--knead-jiggle-swing: 300ms;
+		--knead-jiggle-angle: 0.32deg;
+		--knead-long-press: 500ms;
+		--knead-drag-threshold: 6px;
+		--knead-reflow-dwell: 110ms;
+		/* Old motion names, kept until 1.0 (AD-15). */
+		--knead-duration-normal: var(--knead-duration-medium);
+		--knead-press-scale: 0.96;
+		/*
+		 * Status tones keep Paper's levels: the tone colour is the card's edge and its text, and the
+		 * surface tints its header. Danger alone has its own wash and the colour of text on it.
+		 */
+		--knead-tone-neutral-edge: #6b6b72;
+		--knead-tone-neutral-surface: #f2eee8;
+		--knead-tone-neutral-text: #6b6b72;
+		--knead-tone-info-edge: #0068cc;
+		--knead-tone-info-surface: #e7eff9;
+		--knead-tone-info-text: #0068cc;
+		--knead-tone-success-edge: #1e7d0a;
+		--knead-tone-success-surface: #e4f2e8;
+		--knead-tone-success-text: #1e7d0a;
+		--knead-tone-warning-edge: #9a5f00;
+		--knead-tone-warning-surface: #faf0d7;
+		--knead-tone-warning-text: #9a5f00;
+		--knead-tone-danger-edge: #c9303a;
+		--knead-tone-danger-surface: #fce9ea;
+		--knead-tone-danger-text: #c9303a;
+		--knead-tone-danger-on: #ffffff;
+		--knead-tone-stale-edge: #8f877d;
+		--knead-tone-stale-surface: #eeebe6;
+		--knead-tone-stale-text: #5c564e;
+		/*
+		 * Starter project hue defaults for this mode. The theme never declares --knead-hue-<name>,
+		 * so a ThemeProvider hues map or a consumer's CSS sets it once and nested providers inherit it.
+		 * Read a hue as var(--knead-hue-<name>, var(--knead-starter-hue-<name>)).
+		 */
+		--knead-starter-hue-clay: #c0561e;
+		--knead-starter-hue-rose: #b0457b;
+		--knead-starter-hue-teal: #2c7c83;
+		--knead-starter-hue-violet: #6a55b0;
+		--knead-starter-hue-moss: #4c8638;
+	}
+
+	[data-knead-theme][data-mode='dark'] {
+		/* Each layer steps up in lightness, so higher reads nearer the light; a bezel rims it. */
+		--knead-surface-desk: #111113;
+		--knead-surface-resting: #1a1a1d;
+		--knead-surface-raised: #222226;
+		--knead-surface-floating: #29292e;
+		--knead-shadow-resting: 0 1px 2px #00000066, 0 4px 14px #00000040;
+		--knead-shadow-raised: 0 2px 4px #00000073, 0 14px 36px #00000073;
+		--knead-shadow-floating: 0 12px 24px #00000080, 0 44px 110px #0000009e;
+		--knead-rim-resting: inset 0 1px 0 #ffffff0f, inset 0 0 0 1px #ffffff09;
+		--knead-rim-raised: inset 0 1px 0 #ffffff1a, inset 0 0 0 1px #ffffff0f;
+		--knead-rim-floating: inset 0 1px 0 #ffffff21, inset 0 0 0 1px #ffffff14;
+		--knead-grain-desk: 0.1;
+		--knead-grain-resting: 0.05;
+		--knead-grain-raised: 0.04;
+		--knead-grain-floating: 0.03;
+		--knead-grain-blend: screen;
+		--knead-sheen-resting: linear-gradient(to bottom right, #ffffff03, transparent 50%, #0000001a);
+		--knead-sheen-raised: linear-gradient(to bottom right, #ffffff05, transparent 50%, #00000015);
+		--knead-sheen-floating: linear-gradient(to bottom right, #ffffff04, transparent 50%, #00000010);
+		--knead-desk-light: radial-gradient(1700px 1000px at 16% -10%, #ffffff0e, transparent 60%);
+		--knead-text: #f2f2f3;
+		--knead-text-secondary: #f2f2f3b8;
+		--knead-text-tertiary: #f2f2f380;
+		--knead-border: #ffffff0f;
+		--knead-rule: #ffffff12;
+		--knead-surface-sunk: #ffffff0a;
+		--knead-scrim: #08080a8c;
+		--knead-focus: #6d9cfe;
+		--knead-sky-top: #24303d;
+		--knead-island-surface: #050506;
+		--knead-edit-guide: #f2f2f324;
+		--knead-surface-muted: color-mix(in srgb, var(--knead-surface-resting), #ffffff 4%);
+		--knead-shadow-sm: 0 1px 3px #00000024;
+		--knead-shadow-md: 0 12px 36px -18px #00000070;
+		--knead-tone-neutral-edge: #9a9aa2;
+		--knead-tone-neutral-surface: #9a9aa21c;
+		--knead-tone-neutral-text: #9a9aa2;
+		--knead-tone-info-edge: #6d9cfe;
+		--knead-tone-info-surface: #6d9cfe1c;
+		--knead-tone-info-text: #6d9cfe;
+		--knead-tone-success-edge: #64af4c;
+		--knead-tone-success-surface: #64af4c1c;
+		--knead-tone-success-text: #64af4c;
+		--knead-tone-warning-edge: #f1b467;
+		--knead-tone-warning-surface: #f1b4671c;
+		--knead-tone-warning-text: #f1b467;
+		--knead-tone-danger-edge: #ff705d;
+		--knead-tone-danger-surface: #ff705d1c;
+		--knead-tone-danger-text: #ff705d;
+		--knead-tone-danger-on: #1a0b08;
+		--knead-tone-stale-edge: #948c81;
+		--knead-tone-stale-surface: #34312d;
+		--knead-tone-stale-text: #c9c0b5;
+		--knead-starter-hue-clay: #f0915c;
+		--knead-starter-hue-rose: #ec94c0;
+		--knead-starter-hue-teal: #6cc6cc;
+		--knead-starter-hue-violet: #b3a3f0;
+		--knead-starter-hue-moss: #9bd27f;
+	}
+
+	[data-knead-theme][data-brand='iris'] {
+		--knead-surface-desk: #eeeef7;
+		--knead-surface-resting: #f9f9ff;
+		--knead-surface-muted: #e8e7f2;
+		--knead-text: #29273a;
+		--knead-text-secondary: #29273ab8;
+		--knead-text-tertiary: #29273a9e;
+		--knead-border: #29273a24;
+		--knead-rule: #29273a17;
+		--knead-accent: #5c4797;
+		--knead-accent-hover: #463473;
+		--knead-on-accent: #ffffff;
+		--knead-focus: #6452a6;
+	}
+
+	[data-knead-theme][data-brand='iris'][data-mode='dark'] {
+		--knead-surface-desk: #22212d;
+		--knead-surface-resting: #2d2b3b;
+		--knead-surface-raised: #383548;
+		--knead-surface-floating: #423f54;
+		--knead-surface-muted: #383548;
+		--knead-text: #f3f0ff;
+		--knead-text-secondary: #f3f0ffb8;
+		--knead-text-tertiary: #f3f0ff8c;
+		--knead-border: #f3f0ff1a;
+		--knead-rule: #f3f0ff17;
+		--knead-accent: #c8b7fc;
+		--knead-accent-hover: #dccfff;
+		--knead-on-accent: #2d1e4b;
+		--knead-focus: #d0c2ff;
+		/* Iris's floors are lighter than linen's, so the tones step up to keep 4.5:1 on them. */
+		--knead-tone-neutral-edge: #b9b8c8;
+		--knead-tone-neutral-text: #b9b8c8;
+		--knead-tone-info-edge: #99bafe;
+		--knead-tone-info-text: #99bafe;
+		--knead-tone-success-edge: #94c883;
+		--knead-tone-success-text: #94c883;
+		--knead-tone-danger-edge: #ffa194;
+		--knead-tone-danger-text: #ffa194;
+	}
+
+	[data-knead-theme][data-density='compact'] {
+		--knead-control-size: 2.5rem;
+		--knead-space-3: 0.625rem;
+		--knead-space-4: 0.875rem;
+		--knead-space-5: 1rem;
+		--knead-space-6: 1.25rem;
+		--knead-space-stack-gap: 12px;
+		--knead-space-card-pad-block: 18px;
+		--knead-space-card-pad-inline: 22px;
+		--knead-space-widget-pad: 22px;
+		--knead-space-panel-pad: 36px;
+	}
+
+	[data-knead-theme][data-density='touch'] {
+		--knead-control-size: 3rem;
+		--knead-space-3: 0.875rem;
+		--knead-space-4: 1.125rem;
+		--knead-space-5: 1.5rem;
+		--knead-space-6: 1.75rem;
+		--knead-space-stack-gap: 20px;
+	}
+
+	[data-knead-theme][data-character='precise'] {
+		--knead-duration-fast: 100ms;
+		--knead-duration-medium: 200ms;
+		--knead-duration-slow: 340ms;
+		--knead-spring-bounce: 0;
+		--knead-press-scale: 0.985;
+	}
+
+	[data-knead-theme][data-character='expressive'] {
+		--knead-duration-fast: 140ms;
+		--knead-duration-medium: 280ms;
+		--knead-duration-slow: 480ms;
+		--knead-spring-bounce: 0.2;
+		--knead-press-scale: 0.94;
+	}
+
+	/*
+	 * The phone (DESIGN.md, 390x844): a 15px type base and tighter page, stack and widget spacing.
+	 * Any viewport 40rem wide or narrower counts as the phone's form factor.
+	 */
+	@media (max-width: 40rem) {
+		[data-knead-theme] {
+			--knead-type-eyebrow-size: 12.5px;
+			--knead-type-date-size: 28.9px;
+			--knead-type-headline-size: 18px;
+			--knead-type-section-size: 18px;
+			--knead-type-title-size: 18px;
+			--knead-type-body-size: 15px;
+			--knead-type-meta-size: 12.5px;
+			--knead-type-label-size: 11.4px;
+			--knead-type-number-xl-size: 49.1px;
+			--knead-type-number-l-size: 24.1px;
+			--knead-type-number-m-size: 21.6px;
+			--knead-space-page-x: 16px;
+			--knead-space-stack-gap: 14px;
+			--knead-space-widget-pad: 18px;
+			--knead-space-widget-pad-compact-block: 16px;
+			--knead-space-widget-pad-compact-inline: 16px;
+		}
+	}
+}

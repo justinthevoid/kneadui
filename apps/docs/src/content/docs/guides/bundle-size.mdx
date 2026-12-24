@@ -1,0 +1,43 @@
+---
+title: Keep the bundle small
+description: Import each part, engine and icon by its own path.
+order: 7
+---
+
+import Rule from '../../../reference/Rule.astro';
+
+Import a part from its own path, its name in small letters with dashes:
+
+```ts
+import { Button } from '@kneadui/core/button';
+import { TrendCard } from '@kneadui/core/trend-card';
+```
+
+Everything also comes from `@kneadui/core`, and a build drops what you don't use. The paths make sure of it, load faster while you develop, and show at a glance what a screen needs. [Import paths](/reference/entries/) lists them. A part that isn't there has no path of its own, so take it from `@kneadui/core`.
+
+## Engines
+
+The heavy things have their own paths, so nothing else brings them in:
+
+| Path                               | What it carries             |
+| ---------------------------------- | --------------------------- |
+| `@kneadui/core/motion/animate`     | The Motion library          |
+| `@kneadui/core/motion/number-flow` | NumberFlow's rolling digits |
+| `@kneadui/core/weather/icons/rain` | One weather drawing         |
+
+## Icons
+
+[Icon](/parts/icon/) takes an icon you import, not a name. A name would need every icon in the bundle.
+
+```ts
+import Pin from '@lucide/svelte/icons/pin';
+import Bell from '@jis3r/icons/icons/bell';
+```
+
+Never import from `@lucide/svelte` or `@jis3r/icons` themselves.
+
+## One file
+
+Some hosts load your app as a single HTML file and limit its size. Check the built file in your own tests, so a new import can't push it over without anyone seeing.
+
+<Rule id="AD-20" />

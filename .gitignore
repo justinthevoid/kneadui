@@ -1,0 +1,43 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+/dist
+packages/*/dist
+packages/*/.svelte-kit
+# Generated at publish by scripts/release.mjs
+packages/*/THIRD_PARTY_LICENSES.md
+apps/*/.svelte-kit
+apps/*/build
+apps/*/dist
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+# Playwright
+test-results
+playwright-report
+
+
+# Screenshots the browser tests write
+/evidence/
+apps/*/evidence/
+
+
+# Astro generated types (the docs site)
+apps/*/.astro

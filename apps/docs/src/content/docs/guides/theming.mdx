@@ -1,0 +1,84 @@
+---
+title: Theme an app
+description: One provider and one theme package, and how to change colours and sizes.
+order: 2
+---
+
+import Rule from '../../../reference/Rule.astro';
+
+Core has the structure, and `@kneadui/theme-knead` has the look: every colour, size, shadow and time. [ThemeProvider](/parts/theme-provider/) puts them to work.
+
+## One root
+
+Put one `ThemeProvider` around the whole app. It is Knead's root: the theme and the motion setting live on it, and menus, dialogs and messages open inside it, so they look like the rest.
+
+```svelte
+<ThemeProvider desk mode="system">{@render children()}</ThemeProvider>
+```
+
+Nest another to change part of a screen. A dark panel in a light page is `<ThemeProvider mode="dark">` around the panel. What opens from inside it is dark too.
+
+| Setting     | Values                             | What it changes                                |
+| ----------- | ---------------------------------- | ---------------------------------------------- |
+| `mode`      | `light`, `dark`, `system`, `host`  | The colours                                    |
+| `brand`     | `linen`, `iris`                    | The accent                                     |
+| `density`   | `compact`, `comfortable`, `touch`  | The room controls take                         |
+| `character` | `precise`, `tactile`, `expressive` | How lively movement is                         |
+| `motion`    | `system`, `reduced`, `none`        | How much moves. See [motion](/guides/motion/). |
+
+## Your own values
+
+Set a token on Knead's root, outside any layer:
+
+```css title="src/app.css"
+[data-knead-theme] {
+	--knead-radius-container: 12px;
+}
+[data-knead-theme][data-mode='dark'] {
+	--knead-surface-raised: #202428;
+}
+```
+
+`:root` is too far out. Each provider sets the tokens again, so a value there would lose.
+
+Use the same tokens in your own layout, and it follows the theme by itself:
+
+```css
+.panel {
+	padding: var(--knead-space-panel-pad);
+	color: var(--knead-text-secondary);
+	border-block-start: 1px solid var(--knead-rule);
+}
+```
+
+[Every token](/reference/tokens/) has its value listed. When you change a colour, check that its text still reads at 4.5 to 1.
+
+## Colours for projects
+
+Cards can carry a coloured dot for the project they belong to. Name your own once, with a colour for each mode:
+
+```svelte
+<ThemeProvider hues={{ garden: { light: '#7a6a1f', dark: '#d9c46a' } }}>
+```
+
+Then pass `hue="garden"` to a [Card](/parts/card/).
+
+## Pages without a provider
+
+A Svelte component that is alone on a page, as in Astro, has no provider above it. Put the settings on `<html>` instead:
+
+```html
+<html
+	data-knead-theme
+	data-host="standalone"
+	data-brand="linen"
+	data-mode="light"
+	data-density="comfortable"
+	data-character="tactile"
+	data-motion="system"
+></html>
+```
+
+`data-mode` is `light` or `dark` here. To follow the person's setting, change it from a small script. These pages work this way.
+
+<Rule id="AD-14" />

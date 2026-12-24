@@ -1,0 +1,43 @@
+---
+title: Widget
+description: What goes inside one tile of a WidgetBoard, at each size.
+group: Content and data
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import WidgetExample from '../../../components/WidgetExample.svelte';
+import source from '../../../components/WidgetExample.svelte?raw';
+
+`Widget` picks the content for the size the board gives you. Write `small` first. A size you leave out uses the next smaller one.
+
+## Example
+
+<Live source={source} title="WidgetExample.svelte" layout="row">
+	<WidgetExample client:load />
+</Live>
+
+Use it in the board's `widget` snippet, and pass the `size` you were given:
+
+```svelte
+{#snippet widget(item, size)}
+	<Widget {size}>
+		{#snippet small()}52°{/snippet}
+		{#snippet medium()}52°, rain from 1 PM{/snippet}
+	</Widget>
+{/snippet}
+```
+
+The board draws the tile and its label around it. See [WidgetBoard](/parts/widget-board/) for how much room each size has.
+
+## Keyboard
+
+It takes no focus. On a board the whole tile is one button, so put no controls inside.
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="Widget" />

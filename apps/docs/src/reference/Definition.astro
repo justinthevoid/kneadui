@@ -1,0 +1,8 @@
+---
+// A type or function as the package declares it.
+import { Code } from '@astrojs/starlight/components';
+
+const { text } = Astro.props as { text: string };
+---
+
+<Code lang="ts" code={text} />

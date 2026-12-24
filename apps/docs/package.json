@@ -1,0 +1,45 @@
+{
+	"name": "@kneadui/docs",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Knead's docs site: Astro and Starlight, with live examples on the built packages.",
+	"type": "module",
+	"scripts": {
+		"build": "astro build",
+		"package:core": "bun run --cwd ../../packages/core package",
+		"serve": "wrangler dev",
+		"dev": "bun run package:core && astro dev",
+		"check": "svelte-check --tsconfig ./tsconfig.json",
+		"test": "node --test tests/*.test.mjs",
+		"test:e2e": "playwright test",
+		"lint": "prettier --check src tests *.mjs *.ts *.json --ignore-unknown",
+		"format": "prettier --write src tests *.mjs *.ts *.json --ignore-unknown"
+	},
+	"dependencies": {
+		"@astrojs/starlight": "0.43.4",
+		"@astrojs/svelte": "9.1.7",
+		"@jis3r/icons": "^2.9.0",
+		"@kneadui/core": "workspace:*",
+		"@kneadui/host": "workspace:*",
+		"@kneadui/theme-knead": "workspace:*",
+		"@lucide/svelte": "^1.73.0",
+		"astro": "7.5.3",
+		"bits-ui": "^2.21.0",
+		"svelte": "^5.57.1"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.0",
+		"@playwright/test": "^1.60.0",
+		"prettier": "^3.8.3",
+		"prettier-plugin-svelte": "^4.1.0",
+		"rehype-parse": "^9.0.1",
+		"rehype-remark": "^10.0.1",
+		"remark-gfm": "^4.0.1",
+		"remark-stringify": "^11.0.0",
+		"svelte-check": "^4.6.0",
+		"typescript": "^6.0.3",
+		"unified": "^11.0.5",
+		"wrangler": "4.176.2"
+	},
+	"license": "MIT"
+}

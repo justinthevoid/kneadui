@@ -1,0 +1,59 @@
+---
+title: FileInput
+description: Picks local files and lists them. It never uploads.
+group: Choosing and input
+notes:
+  accept: 'Which kinds of file the chooser offers. It is a hint, so check the files yourself.'
+  capture: 'Asks a phone for its camera or microphone.'
+  chooseLabel: 'The words in the picker.'
+  dropzone: 'Lets people drop files on it.'
+  emptyLabel: 'What it says with no files.'
+  entries: 'The files to list. Your app keeps them.'
+  multiple: 'Whether the chooser takes more than one file.'
+  onfiles: 'Called with the files someone chose or dropped.'
+  onremove: 'Called when someone asks to remove a file. It stays until your app takes it out.'
+  reselect: 'Whether each file has a button to replace it.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import FileInputExample from '../../../components/FileInputExample.svelte';
+import source from '../../../components/FileInputExample.svelte?raw';
+
+Use a `FileInput` to let people choose files. Your app holds the list, checks the files and sends them wherever they go.
+
+## Example
+
+<Live source={source} title="FileInputExample.svelte" layout="stack">
+	<FileInputExample client:load />
+</Live>
+
+`onfiles` gives you the real `File` objects. Add them to `entries` with an id of your own, or pass an `error` and leave them out. When someone replaces a file, `replaceId` says which. A drop can bring more files than you asked for, so check the number too.
+
+## Your own button
+
+`open()` on the component opens the chooser, from a click or a key press. `hidePicker` and `hideSelection` leave out its own picker and list.
+
+```svelte
+<FileInput bind:this={photo} label="Photo" hidePicker hideSelection onfiles={upload} />
+<Button onclick={() => photo?.open()}>Choose photo</Button>
+```
+
+The hidden picker is still in the Tab order, and shows itself while the keyboard is on it.
+
+## Keyboard
+
+| Key            | What it does                                     |
+| -------------- | ------------------------------------------------ |
+| Tab            | Moves to the picker, then to each file's buttons |
+| Enter or Space | Opens the chooser, or removes the file           |
+
+When a file in focus goes, focus moves back to the picker.
+
+## In a host
+
+It uses the browser's own chooser, so a host has to allow that in its frame. Nothing here depends on the host port.
+
+## Reference
+
+<Reference of="FileInput" />

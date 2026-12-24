@@ -1,0 +1,38 @@
+---
+title: MetadataList
+description: Named facts about one thing, in order.
+group: Content and data
+notes:
+  emptyText: 'The words for an empty value.'
+  rows: 'The facts, in order.'
+  unknownText: "The words for a value you don't have."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import MetadataListExample from '../../../components/MetadataListExample.svelte';
+import source from '../../../components/MetadataListExample.svelte?raw';
+
+Use a `MetadataList` for facts such as sizes, codes and settings. Each row has a `label` and a `value`, and an optional `unit`.
+
+## Example
+
+<Live source={source} title="MetadataListExample.svelte" layout="stack">
+	<MetadataListExample client:load />
+</Live>
+
+An empty string shows as "Empty" and a missing value as "Unknown", so the two don't look alike. Zero is a value. Pass text when the format matters, such as `4.50`.
+
+A row with a `copyLabel` gets a button when you pass `oncopy`. Your app does the copying and says how it went.
+
+## Keyboard
+
+It takes no focus. Tab moves through the copy buttons, and Enter or Space presses one.
+
+## In a host
+
+It works the same in every host. Many hosts don't let a frame write to the clipboard, so say so when copying fails.
+
+## Reference
+
+<Reference of="MetadataList" />

@@ -1,0 +1,39 @@
+---
+title: StatusBadge
+description: A few words for where something stands, with a mark of its own.
+group: Status and feedback
+notes:
+  label: 'The words on it.'
+  tone: "Its colour and mark when you don't pass a `state`."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import StatusBadgeExample from '../../../components/StatusBadgeExample.svelte';
+import source from '../../../components/StatusBadgeExample.svelte?raw';
+
+Use a `StatusBadge` for the state of one thing inside other content. When a whole item is in trouble, give its [Card](/parts/card/) a tone instead.
+
+## Example
+
+<Live source={source} title="StatusBadgeExample.svelte" layout="row">
+	<StatusBadgeExample client:load />
+</Live>
+
+Pass `state` for something your app reports: `saved`, `pending`, `offline`, `error` or `live`. Each has its own mark as well as its colour, and changes are announced politely. Pass `tone` for a plain label that isn't a report.
+
+If the label doesn't already say the state, the badge adds it for screen readers. When the label says it in other words, such as "Review saved", set `hideState`. Pass `state={null}` before the first report, so the first one is announced too.
+
+It never moves on by itself. A pending badge stays pending until you change it.
+
+## Keyboard
+
+It takes no focus.
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="StatusBadge" />

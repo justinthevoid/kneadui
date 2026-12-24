@@ -1,0 +1,58 @@
+---
+title: Move with care
+description: One motion setting for the whole app, and how to animate your own content.
+order: 5
+---
+
+import Rule from '../../../reference/Rule.astro';
+
+Every movement in Knead follows one policy. It comes from the [ThemeProvider](/parts/theme-provider/) and the person's own system setting, and the stricter one wins.
+
+| Policy    | What people see                                  |
+| --------- | ------------------------------------------------ |
+| `full`    | Movement, on the house springs and times         |
+| `reduced` | A 120ms fade where something moved, or no change |
+| `none`    | The end result, at once                          |
+
+```svelte
+<ThemeProvider motion="reduced">…</ThemeProvider>
+```
+
+`motion` takes `system`, `reduced` or `none`. There is no way to force movement on someone who turned it off, and a nested provider can only be stricter. `character` changes how lively the full movement is.
+
+## Your own content
+
+Call `useMotion()` while your component is set up, and use it for anything you animate. It keeps to the policy, also when the policy changes halfway.
+
+```svelte
+<script lang="ts">
+	import { fly } from 'svelte/transition';
+	import { useMotion } from '@kneadui/core/motion';
+
+	const motion = useMotion();
+	const arrive = motion.transition(fly);
+	let { open } = $props();
+</script>
+
+{#if open}<p transition:arrive={{ y: 8 }}>Your order is on its way.</p>{/if}
+```
+
+| To do this                                | Use                                                               |
+| ----------------------------------------- | ----------------------------------------------------------------- |
+| Bring something in or out                 | `motion.transition(…)` around a Svelte transition                 |
+| Play a short effect on an element         | `motion.play(element, keyframes)`                                 |
+| Follow a finger, or spring to a new place | `animate(motion, element, …)` from `@kneadui/core/motion/animate` |
+| Roll a number                             | [Number](/parts/number/)                                          |
+| Fade a colour in CSS                      | `transition: color var(--knead-duration-fast) var(--knead-ease)`  |
+
+The CSS way works because the time tokens follow the policy too.
+
+`motion/animate` brings in the Motion library, so import it only where you need it.
+
+## The end of a movement means nothing
+
+An animation that finished doesn't mean the job did. That is why none of these tell you when they end. Show success only when your app knows, with an [outcome](/guides/outcomes/).
+
+The [motion reference](/reference/motion/) has every function and time.
+
+<Rule id="AD-8" />

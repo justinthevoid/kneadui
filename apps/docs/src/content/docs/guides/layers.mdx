@@ -1,0 +1,63 @@
+---
+title: Override styles safely
+description: The order styles apply in, and what your app may change.
+order: 3
+---
+
+import Rule from '../../../reference/Rule.astro';
+
+Knead's styles sit in CSS layers. A later layer wins over an earlier one, however specific the selectors are.
+
+| Order | Layer             | What is in it                                      |
+| ----- | ----------------- | -------------------------------------------------- |
+| 1     | `knead.structure` | Base wiring, motion policy, accessibility rules    |
+| 2     | `knead.theme`     | The theme's token values                           |
+| 3     | `knead.host`      | A host's own colours, where the app follows a host |
+| 4     | `knead.parts`     | Each part's styles                                 |
+| 5     | None              | Your app's plain CSS                               |
+
+So your plain CSS always wins. That is handy when you mean it, and a trap when you don't: a reset such as `button { font: inherit; }` would restyle every Knead button.
+
+## Declare your order first
+
+Put your reset in a layer before `knead`, and make this the first line of your first stylesheet:
+
+```css
+@layer reset, knead;
+
+@layer reset {
+	/* your reset */
+}
+```
+
+With Tailwind 4 the line is:
+
+```css
+@layer theme, base, knead, components, utilities;
+```
+
+## What you may change
+
+| Change                               | How                                                                                             |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| A colour, size, shadow or time       | Set the [token](/reference/tokens/) on `[data-knead-theme]`, or on one part to change only that |
+| Where a part sits, or how wide it is | Pass `class`, or lay out the element around it                                                  |
+| One piece inside a part              | Select it by `data-knead` and `data-part`. Each part's page lists them.                         |
+
+Try a token first. It keeps working when a part changes inside.
+
+```css
+[data-knead='card'].quiet [data-part='header'] {
+	padding-block: var(--knead-space-2);
+}
+```
+
+Svelte scopes a component's own styles, so a class you pass to a part needs `:global(.quiet)` there, or a plain stylesheet.
+
+## What to leave alone
+
+- **Class names inside a part.** They are private, and change without notice.
+- **Accessibility rules.** Reduced motion, more contrast and forced colours are marked `!important` in the first layer, so nothing beats them by accident.
+- **Depth and motion for a host.** A host gives colours only. Shadows, corners and movement stay the theme's.
+
+<Rule id="AD-16" />

@@ -1,0 +1,32 @@
+{
+	"name": "knead-ui-workspace",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "bun@1.4.4",
+	"workspaces": [
+		"packages/*",
+		"apps/*"
+	],
+	"scripts": {
+		"dev": "bun run --filter @kneadui/showcase dev",
+		"build": "bun run --filter '*' build",
+		"check": "bun run --filter '*' check && bun run reference:check",
+		"test": "bun run reference:test && bun run --filter '*' test && node --test scripts/*.test.mjs",
+		"lint": "bun run --filter '*' lint && prettier --check scripts skills/knead/evals/*.mjs skills/knead/evals/*.json package.json release.json prettier.config.js",
+		"format": "bun run --filter '*' format && prettier --write scripts package.json release.json prettier.config.js",
+		"check:single-copy": "node scripts/check-single-copy.mjs",
+		"reference:check": "node scripts/knead-reference.mjs --check",
+		"reference:build": "bun run --cwd packages/core package && bun run --cwd packages/host build && bun run --cwd apps/docs build",
+		"reference:test": "node --test apps/docs/tests/reference.test.mjs && bun test skills/knead/evals/harness.test.mjs",
+		"release": "node scripts/release.mjs"
+	},
+	"devDependencies": {
+		"@changesets/cli": "^3.0.3",
+		"prettier": "^3.8.3",
+		"prettier-plugin-svelte": "^4.1.0"
+	},
+	"trustedDependencies": [
+		"esbuild"
+	]
+}

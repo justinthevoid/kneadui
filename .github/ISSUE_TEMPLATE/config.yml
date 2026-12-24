@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the docs
+    url: https://knead.justinthevoid.com
+    about: Every part and template, with live examples
+  - name: Report a security problem
+    url: https://github.com/justinthevoid/kneadui/security/advisories/new
+    about: Privately, please

@@ -1,0 +1,39 @@
+{
+	"subpaths": [
+		".",
+		"./stubs",
+		"./telegram"
+	],
+	"exports": {
+		".": [
+			"McpAppsConnection",
+			"McpAppsHostOptions",
+			"TelegramConnection",
+			"TelegramHostOptions",
+			"TelegramInsets",
+			"connectMcpAppsHost",
+			"connectTelegramHost"
+		],
+		"./stubs": [
+			"KneadHostStub",
+			"KneadHostStubAction",
+			"KneadHostStubCall",
+			"KneadHostStubName",
+			"KneadHostStubOptions",
+			"KneadHostStubProfile",
+			"TelegramStub",
+			"TelegramStubCall",
+			"TelegramStubOptions",
+			"createHostStub",
+			"createTelegramStub",
+			"kneadHostStubNames",
+			"kneadHostStubProfiles"
+		],
+		"./telegram": [
+			"TelegramConnection",
+			"TelegramHostOptions",
+			"TelegramInsets",
+			"connectTelegramHost"
+		]
+	}
+}

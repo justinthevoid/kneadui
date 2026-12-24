@@ -1,0 +1,49 @@
+---
+title: Settings
+description: A page of settings in named sections, for fields your app saves.
+notes:
+  header: 'The page heading and anything beside it.'
+  headingLevel: 'The level of the section headings.'
+  navigation: 'Links to the sections, in a `nav` of your own.'
+  sections: 'The sections, in order. Each has an `id`, a `label` and a `rows` snippet.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import SettingsExample from '../../../components/SettingsExample.svelte';
+import source from '../../../components/SettingsExample.svelte?raw';
+
+Use `Settings` for a page of preferences. You bring the fields, and it lays the sections out: headings beside the fields when there is room, above them when there isn't.
+
+## Example
+
+<Live source={source} title="PressRoomSettings.svelte" layout="page">
+	<SettingsExample client:load />
+</Live>
+
+The example is live, on the built package. Its save is a short wait.
+
+To start from it, save it as a component and replace the sample data. Import `@kneadui/core/structure.css` and `@kneadui/theme-knead/theme.css` once in the app, and put the screen in the app's `ThemeProvider`. The [install guide](/guides/install/) shows how.
+
+## Sections
+
+Each section's `id` must be the only one of its kind on the page, with no spaces. Its heading takes that id, so a link to `#printing` goes there.
+
+[Switch](/parts/switch/), [Select](/parts/select/) and [Checkbox](/parts/checkbox/) take your saved value as an [outcome](/guides/outcomes/), so each shows the old value until the save is confirmed. For a [TextField](/parts/text-field/), keep a draft and say in words when it is saved.
+
+Its own margin is yours to add. The template has none.
+
+## Keyboard
+
+| Key   | What it does                              |
+| ----- | ----------------------------------------- |
+| Tab   | Moves through your links, then the fields |
+| Enter | On a section link, goes to that section   |
+
+## In a host
+
+It ends above whatever the host covers at the bottom. Pass `reserveBottomInset={false}` when something around it already leaves that room.
+
+## Reference
+
+<Reference of="Settings" />

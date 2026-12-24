@@ -1,0 +1,39 @@
+---
+title: TaskPanel
+description: 'Frames one job for an assistant: its name, its state and its buttons.'
+group: Agent tasks
+notes:
+  actions: 'Your buttons, at the foot of the panel.'
+  children: 'What the job is, or what it has made.'
+  description: 'A line that says what it is for.'
+  eyebrow: 'A word or two above the title, such as the project.'
+  status: 'Where it stands, usually a `StatusBadge`.'
+  title: "The job's name."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import TaskPanelExample from '../../../components/TaskPanelExample.svelte';
+import source from '../../../components/TaskPanelExample.svelte?raw';
+
+Use a `TaskPanel` around everything about one job. Put its steps, brief and result inside.
+
+## Example
+
+<Live source={source} title="TaskPanelExample.svelte" layout="stack">
+	<TaskPanelExample client:load />
+</Live>
+
+It holds no state of its own. Announce a change that matters through a [StatusBadge](/parts/status-badge/) with a `state`.
+
+## Keyboard
+
+It takes no focus. Tab moves through what you put inside.
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="TaskPanel" />

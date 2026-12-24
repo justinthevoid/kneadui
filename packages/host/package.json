@@ -1,0 +1,84 @@
+{
+	"name": "@kneadui/host",
+	"version": "0.1.0-next.14",
+	"description": "Host adapters for @kneadui/core's host port: MCP Apps (ext-apps 2) for ChatGPT and other hosts, Telegram Mini Apps, and a stub of each host for tests.",
+	"type": "module",
+	"scripts": {
+		"build": "bun run package",
+		"package": "svelte-package && publint",
+		"prepack": "bun run package",
+		"check": "bun run package && tsc -p tsconfig.json",
+		"test": "node --import ../core/tests/resolve-ts.mjs --test tests/*.test.ts",
+		"surface": "node scripts/public-surface.mjs --write",
+		"lint": "prettier --check src tests scripts package.json svelte.config.js tsconfig.json",
+		"format": "prettier --write src tests scripts package.json svelte.config.js tsconfig.json"
+	},
+	"files": [
+		"dist",
+		"LICENSE",
+		"NOTICE",
+		"THIRD_PARTY_LICENSES.md",
+		"CHANGELOG.md",
+		"!dist/**/*.test.*",
+		"!dist/**/*.spec.*"
+	],
+	"sideEffects": false,
+	"svelte": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"svelte": "./dist/index.js",
+			"default": "./dist/index.js"
+		},
+		"./telegram": {
+			"types": "./dist/telegram.d.ts",
+			"svelte": "./dist/telegram.js",
+			"default": "./dist/telegram.js"
+		},
+		"./stubs": {
+			"types": "./dist/stubs/index.d.ts",
+			"svelte": "./dist/stubs/index.js",
+			"default": "./dist/stubs/index.js"
+		}
+	},
+	"dependencies": {
+		"@modelcontextprotocol/client": "2.4.0",
+		"@modelcontextprotocol/core": "2.4.0",
+		"@modelcontextprotocol/ext-apps": "2.0.4",
+		"zod": "4.6.7"
+	},
+	"peerDependencies": {
+		"@kneadui/core": "workspace:*",
+		"svelte": "^5.40.0"
+	},
+	"devDependencies": {
+		"@kneadui/core": "workspace:*",
+		"@sveltejs/package": "^2.5.8",
+		"@types/node": "^26.6.5",
+		"prettier": "^3.8.3",
+		"prettier-plugin-svelte": "^4.1.0",
+		"publint": "^0.3.21",
+		"svelte": "^5.57.1",
+		"typescript": "^6.0.3"
+	},
+	"keywords": [
+		"svelte",
+		"chatgpt-apps",
+		"mcp",
+		"mcp-apps",
+		"telegram-mini-apps"
+	],
+	"license": "MIT",
+	"homepage": "https://knead.justinthevoid.com",
+	"bugs": "https://github.com/justinthevoid/kneadui/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/justinthevoid/kneadui.git",
+		"directory": "packages/host"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	}
+}

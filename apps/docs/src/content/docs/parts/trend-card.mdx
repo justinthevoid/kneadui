@@ -1,0 +1,43 @@
+---
+title: TrendCard
+description: One number, how it moved, and the shape of its history.
+group: Content and data
+notes:
+  prefix: 'Text before the number, such as "$".'
+  suffix: 'Text after the number, such as "%".'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import TrendCardExample from '../../../components/TrendCardExample.svelte';
+import source from '../../../components/TrendCardExample.svelte?raw';
+
+Use a `TrendCard` for one figure on a dashboard. `layout="tile"` stands up in a grid, and `row` lies flat in a list.
+
+## Example
+
+<Live source={source} title="TrendCardExample.svelte" layout="stack">
+	<TrendCardExample client:load />
+</Live>
+
+Pass the number as an [outcome](/guides/outcomes/). `value` is the older way: text you have written yourself, for something like "4.7 of 5". Say how the number moved in `change`, in words. The card never colours up or down, because only you know which is good.
+
+| State  | When              | What it shows                                              |
+| ------ | ----------------- | ---------------------------------------------------------- |
+| Normal | There is a number | The number, `change` and the line                          |
+| Stale  | You set `stale`   | The last number, a dashed edge and the words "Out of date" |
+| Empty  | No number at all  | Your `empty` words                                         |
+
+Give `change` and `points` only confirmed figures.
+
+## Keyboard
+
+It takes no focus.
+
+## In a host
+
+It works the same in every host. The line draws itself once, and holds still under reduced motion.
+
+## Reference
+
+<Reference of="TrendCard" />

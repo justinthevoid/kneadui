@@ -1,0 +1,13 @@
+# Generated output (lint and format run with this package as the working directory)
+.svelte-kit
+dist
+test-results
+evidence
+
+# Written by scripts/public-surface.mjs
+public-surface.json
+
+# Written by scripts/weather-icons.mjs
+src/lib/weather/icons
+src/lib/weather/conditions.ts
+third-party.json

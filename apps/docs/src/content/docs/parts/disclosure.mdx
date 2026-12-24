@@ -1,0 +1,39 @@
+---
+title: Disclosure
+description: Shows or hides a section under its label.
+group: Actions and overlays
+notes:
+  children: 'The section.'
+  label: 'The words people press.'
+  summary: "Your own content for the line people press, in place of `label`'s words."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import DisclosureExample from '../../../components/DisclosureExample.svelte';
+import source from '../../../components/DisclosureExample.svelte?raw';
+
+Use a `Disclosure` for something most people can skip. It is the browser's own `details` element, so it works before the page's script has loaded.
+
+## Example
+
+<Live source={source} title="DisclosureExample.svelte" layout="stack">
+	<DisclosureExample client:load />
+</Live>
+
+Bind `open` to follow it or to set it from your app.
+
+## Keyboard
+
+| Key            | What it does       |
+| -------------- | ------------------ |
+| Tab            | Moves to the label |
+| Enter or Space | Opens or closes it |
+
+## In a host
+
+It works the same in every host, because it opens in the page.
+
+## Reference
+
+<Reference of="Disclosure" />

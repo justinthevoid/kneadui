@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Build, types, lint and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun run check
+      - run: bun run lint
+      - run: bun run check:single-copy
+      - run: bun run reference:test
+      - run: bun run --filter @kneadui/core --filter @kneadui/host --filter @kneadui/theme-knead --filter @kneadui/docs test
+      - run: bun run --filter @kneadui/showcase test:unit
+      - name: Release script tests
+        run: |
+          git config --global user.name ci
+          git config --global user.email ci@example.invalid
+          node --test scripts/*.test.mjs
+
+  browser:
+    name: Browser tests (${{ matrix.shard }} of 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: bun install --frozen-lockfile
+      - run: bun x playwright install --with-deps chromium
+        working-directory: apps/showcase
+      - run: bun run build
+      - run: bun run build:harness
+        working-directory: apps/showcase
+      - run: bun x playwright test --shard=${{ matrix.shard }}/4
+        working-directory: apps/showcase
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: browser-tests-${{ matrix.shard }}
+          path: apps/showcase/test-results

@@ -1,0 +1,36 @@
+---
+title: Toolbar
+description: A named group of actions that wraps when it gets narrow.
+group: Actions and overlays
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import ToolbarExample from '../../../components/ToolbarExample.svelte';
+import source from '../../../components/ToolbarExample.svelte?raw';
+
+Use a `Toolbar` for a few related actions on one thing. You draw each action in the `action` snippet, so it can be a `Button`, a `Tooltip` or a link.
+
+## Example
+
+<Live source={source} title="ToolbarExample.svelte" layout="row">
+	<ToolbarExample client:load />
+</Live>
+
+Give each action an `id` that stays the same when its label changes. Actions keep your order when they wrap, and the one in focus stays in focus.
+
+## Keyboard
+
+| Key              | What it does                       |
+| ---------------- | ---------------------------------- |
+| Tab, Shift + Tab | Moves through the actions in order |
+
+There are no arrow keys. Every action is its own Tab stop.
+
+## In a host
+
+It works the same in every host, and wraps to the width it is given.
+
+## Reference
+
+<Reference of="Toolbar" />

@@ -1,0 +1,42 @@
+---
+title: Checkbox
+description: Turns one thing on or off, or shows that some of a group are on.
+group: Choosing and input
+notes:
+  mixedLabel: 'The word for some but not all.'
+  offLabel: 'The word for off.'
+  onchange: "Called with the state someone asked for. It isn't shown until your app confirms it."
+  outcome: 'The state your app knows. `mixed` means some of a group are on.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import CheckboxExample from '../../../components/CheckboxExample.svelte';
+import source from '../../../components/CheckboxExample.svelte?raw';
+
+Use a `Checkbox` for a choice people make along with others. `layout="inline"` is a plain row, for a list of them.
+
+## Example
+
+<Live source={source} title="CheckboxExample.svelte" layout="stack">
+	<CheckboxExample client:load />
+</Live>
+
+Like the other fields, it takes an [outcome](/guides/outcomes/). For a choice that is only local, pass `confirmed` at once. Pressing a `mixed` box asks for on.
+
+It isn't part of a native form. Send your own state when people submit.
+
+## Keyboard
+
+| Key   | What it does        |
+| ----- | ------------------- |
+| Tab   | Moves to it         |
+| Space | Asks for the change |
+
+## In a host
+
+It works the same in every host. On a touch screen the whole inline row is at least 44px tall.
+
+## Reference
+
+<Reference of="Checkbox" />

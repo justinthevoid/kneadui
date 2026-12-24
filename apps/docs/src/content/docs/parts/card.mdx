@@ -1,0 +1,58 @@
+---
+title: Card
+description: "One thing's content and actions, with a tone for its state."
+group: Content and data
+notes:
+  actions: 'Your buttons, at the foot of the card.'
+  children: "The card's content."
+  elevation: 'How far it stands off the page.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import CardExample from '../../../components/CardExample.svelte';
+import source from '../../../components/CardExample.svelte?raw';
+
+Use a `Card` for one item on a page of several. It is a titled section, so pick the `headingLevel` that follows the heading above it.
+
+## Example
+
+<Live source={source} title="CardExample.svelte" layout="stack">
+	<CardExample client:load />
+</Live>
+
+## Tone and tint
+
+`tone` marks the whole item. Every tone but `neutral` has a coloured edge and a few words, from `toneLabel` or your own `badge`. `tint` says how far the colour goes:
+
+| `tint`             | What it fills                                      |
+| ------------------ | -------------------------------------------------- |
+| `header` (default) | The band behind the title                          |
+| `card`             | The whole card, for the one that needs someone now |
+| `none`             | Nothing. The edge and the words are left.          |
+
+## Projects
+
+`hue` puts a coloured dot before the title, to group cards by project. Name the project in `hueLabel`, unless the title already does. Set your own hues on the [ThemeProvider](/parts/theme-provider/), with a colour for each mode:
+
+```svelte
+<ThemeProvider hues={{ garden: { light: '#7a6a1f', dark: '#d9c46a' } }}>
+```
+
+Pick colours that stand out from the card at 3 to 1 or more.
+
+## Header layout
+
+`headerLayout="stacked"` puts the project above the title, with the tone's words or the badge at the end of its line. It suits long titles and the cards in a [home's lead](/templates/home/). An untinted header then sits close to the body. Without a `hue` the words stay beside the title. The default, `inline`, keeps the project, title and words on one line.
+
+## Keyboard
+
+It takes no focus. Tab moves through what you put inside.
+
+## In a host
+
+It works the same in every host. In a host's own colours, the card keeps its shape and depth.
+
+## Reference
+
+<Reference of="Card" />

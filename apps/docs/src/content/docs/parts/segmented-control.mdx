@@ -1,0 +1,61 @@
+---
+title: SegmentedControl
+description: Picks one of a few options in a row.
+group: Choosing and input
+notes:
+  item: 'Your own drawing of one option, given the option and whether it is chosen.'
+  onchange: 'Called with the new value.'
+  options: 'What to choose from.'
+  size: 'Its height.'
+  value: 'The chosen option. Leave it out for none.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import SegmentedControlExample from '../../../components/SegmentedControlExample.svelte';
+import source from '../../../components/SegmentedControlExample.svelte?raw';
+
+Use a `SegmentedControl` for two to five short options where the choice changes what is on screen. For answers and ratings use a [RadioGroup](/parts/radio-group/).
+
+## Example
+
+<Live source={source} title="SegmentedControlExample.svelte" layout="row">
+	<SegmentedControlExample client:load />
+</Live>
+
+Nothing is chosen until you say so. In a form, give it a `name` and it submits like any radio group.
+
+## Your app's own shortcuts
+
+Each option is a real radio, so after a click the focus is on an `input`. An app that turns its single-key shortcuts off in every `input` then goes quiet. A radio takes no letters, so skip only the fields that do:
+
+```ts
+const takesLetters =
+	'textarea, select, input:not([type="radio"], [type="checkbox"]), [contenteditable]:not([contenteditable="false"]), [role="combobox"], [role="listbox"], [role="menu"]';
+
+function shortcut(event: KeyboardEvent) {
+	if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+	const target = event.target as HTMLElement;
+	if (target.closest(takesLetters)) return;
+	// Arrows, Home, End, Space and Enter belong to the group.
+	if (target.closest('[role="radiogroup"]') && !/^[^\s]$/.test(event.key)) return;
+	// Your letters and digits here.
+}
+```
+
+The same guard fits a `RadioGroup`.
+
+## Keyboard
+
+| Key        | What it does                                                |
+| ---------- | ----------------------------------------------------------- |
+| Tab        | Moves to the chosen option, then out of the group           |
+| Arrow keys | Chooses the next or previous option, skipping disabled ones |
+
+## In a host
+
+It works the same in every host. At touch density, or on a touch screen, each option is at least 44px tall and wide.
+
+## Reference
+
+<Reference of="SegmentedControl" />

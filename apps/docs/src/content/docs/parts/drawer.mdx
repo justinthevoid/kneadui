@@ -1,0 +1,40 @@
+---
+title: Drawer
+description: A panel that slides in from an edge of the screen.
+group: Actions and overlays
+notes:
+  size: 'How far it reaches from its edge.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import DrawerExample from '../../../components/DrawerExample.svelte';
+import source from '../../../components/DrawerExample.svelte?raw';
+
+Use a `Drawer` for details or a longer list that belongs to the page behind it. From the bottom it suits a phone, and from the side a wide screen.
+
+## Example
+
+<Live source={source} title="DrawerExample.svelte" layout="row">
+	<DrawerExample client:load />
+</Live>
+
+Pass a `label` and it draws its own button. Leave that out and open it yourself with `bind:open`.
+
+People can close it with its button, Escape, the scrim or a drag towards its edge. `onclose` says which. `dismissible={false}` turns all four off, so give them another way out.
+
+## Keyboard
+
+| Key            | What it does                                  |
+| -------------- | --------------------------------------------- |
+| Enter or Space | On its button, opens it                       |
+| Tab            | Moves inside the drawer, and stays there      |
+| Escape         | Closes it, and gives focus back to the button |
+
+## In a host
+
+Without floating panels it opens in the page, after its button, as a named region. Nothing slides, and Tab can leave it. Where it floats, it ends above whatever the host covers at the bottom.
+
+## Reference
+
+<Reference of="Drawer" />

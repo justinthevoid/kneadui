@@ -1,0 +1,133 @@
+{
+	"trigger": [
+		{
+			"id": "glance-page",
+			"set": "tuned",
+			"repo": "svelte",
+			"expect": true,
+			"prompt": "Add a page that shows this month's orders, revenue and refunds at a glance, with the latest orders underneath."
+		},
+		{
+			"id": "reminder-settings",
+			"set": "tuned",
+			"repo": "svelte",
+			"expect": true,
+			"prompt": "I need a settings page where people can turn email reminders on or off and pick a time zone."
+		},
+		{
+			"id": "ask-before-delete",
+			"set": "tuned",
+			"repo": "svelte",
+			"expect": true,
+			"prompt": "The delete button on the order list removes things straight away. Make it ask first."
+		},
+		{
+			"id": "phone-spacing",
+			"set": "tuned",
+			"repo": "svelte",
+			"expect": true,
+			"prompt": "The order list looks cramped on my phone. Fix the spacing."
+		},
+		{
+			"id": "water-tracker",
+			"set": "tuned",
+			"repo": "empty",
+			"expect": true,
+			"prompt": "Make a small web app that tracks how many glasses of water I drink each day."
+		},
+		{
+			"id": "server-paging",
+			"set": "tuned",
+			"repo": "svelte",
+			"expect": false,
+			"prompt": "Add pagination to the orders query in src/server/orders.ts."
+		},
+		{
+			"id": "wrong-total",
+			"set": "tuned",
+			"repo": "svelte",
+			"expect": false,
+			"prompt": "The total in src/lib/totals.ts comes out wrong when an order was refunded. Fix it."
+		},
+		{
+			"id": "readme-typos",
+			"set": "tuned",
+			"repo": "svelte",
+			"expect": false,
+			"prompt": "Fix the typos in the README."
+		},
+		{
+			"id": "react-saving",
+			"set": "tuned",
+			"repo": "react",
+			"expect": false,
+			"prompt": "Show that the profile form is saving after someone presses Save."
+		},
+		{
+			"id": "photo-sorting",
+			"set": "held-back",
+			"repo": "svelte",
+			"expect": true,
+			"prompt": "Build a screen for going through uploaded photos one by one and marking each one keep or reject."
+		},
+		{
+			"id": "new-order-form",
+			"set": "held-back",
+			"repo": "svelte",
+			"expect": true,
+			"prompt": "Let people add a new order from the order list, with a customer name, a quantity and a delivery date."
+		},
+		{
+			"id": "backup-progress",
+			"set": "held-back",
+			"repo": "svelte",
+			"expect": true,
+			"prompt": "Show whether last night's backup ran, and how far along it is while it is still running."
+		},
+		{
+			"id": "repair-shop",
+			"set": "held-back",
+			"repo": "empty",
+			"expect": true,
+			"prompt": "Start a web app for our bike repair shop: what's in the workshop, what's ready to collect, and today's takings."
+		},
+		{
+			"id": "total-tests",
+			"set": "held-back",
+			"repo": "svelte",
+			"expect": false,
+			"prompt": "Write unit tests for src/lib/totals.ts."
+		},
+		{
+			"id": "ci-workflow",
+			"set": "held-back",
+			"repo": "svelte",
+			"expect": false,
+			"prompt": "Set up a GitHub Actions workflow that type-checks and builds this on every push."
+		},
+		{
+			"id": "react-search",
+			"set": "held-back",
+			"repo": "react",
+			"expect": false,
+			"prompt": "Put a search box above the member list."
+		}
+	],
+	"screens": [
+		{
+			"id": "bike-hire",
+			"template": "Dashboard",
+			"prompt": "Build a dashboard for a bike hire shop on this app's main page: bikes out now, today's takings, late returns and repairs waiting, with each number's recent trend, and a table of the latest hires. Use made-up data."
+		},
+		{
+			"id": "nightly-jobs",
+			"template": "Dashboard",
+			"prompt": "Make the main page an overview of our nightly server jobs: how many ran, how many failed, average run time and disk space left, plus the jobs that need attention with their status. Invent the data."
+		},
+		{
+			"id": "podcast-morning",
+			"template": "Dashboard",
+			"prompt": "I want one screen to check my podcast every morning: downloads this week, new followers, and the latest episodes with how each one is doing, plus a way to see more about any number. Put it on the main page. Made-up data is fine."
+		}
+	]
+}

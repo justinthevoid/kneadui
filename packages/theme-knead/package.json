@@ -1,0 +1,51 @@
+{
+	"name": "@kneadui/theme-knead",
+	"version": "0.1.0-next.14",
+	"description": "Knead's house look: the --knead-* token values for @kneadui/core, in @layer knead.theme.",
+	"type": "module",
+	"style": "./theme.css",
+	"exports": {
+		".": "./theme.css",
+		"./theme.css": "./theme.css"
+	},
+	"files": [
+		"theme.css",
+		"LICENSE",
+		"NOTICE",
+		"THIRD_PARTY_LICENSES.md",
+		"CHANGELOG.md"
+	],
+	"sideEffects": [
+		"*.css"
+	],
+	"scripts": {
+		"build": "publint",
+		"test": "node --test tests/*.test.ts",
+		"surface": "node scripts/public-surface.mjs --write",
+		"lint": "prettier --check theme.css tests scripts package.json",
+		"format": "prettier --write theme.css tests scripts package.json"
+	},
+	"devDependencies": {
+		"prettier": "^3.8.3",
+		"publint": "^0.3.21"
+	},
+	"keywords": [
+		"svelte",
+		"css",
+		"theme",
+		"design-tokens",
+		"dark-mode"
+	],
+	"license": "MIT",
+	"homepage": "https://knead.justinthevoid.com",
+	"bugs": "https://github.com/justinthevoid/kneadui/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/justinthevoid/kneadui.git",
+		"directory": "packages/theme-knead"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	}
+}

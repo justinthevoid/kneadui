@@ -1,0 +1,49 @@
+---
+title: TaskComposer
+description: Where someone writes what they want done.
+group: Agent tasks
+notes:
+  action: "The button's words. Say what it does."
+  busy: 'Shows that the brief is being worked on, and stops changes and a second press.'
+  canSubmit: 'Whether the button works. Your app decides what counts as enough.'
+  children: 'Your own controls beside the button, such as what it may read.'
+  hint: 'A line under the field.'
+  label: "The field's name."
+  maxlength: 'The most characters it takes.'
+  oninput: 'Called with the text as someone writes.'
+  onsubmit: 'Called when they press the button.'
+  placeholder: 'A hint shown while it is empty.'
+  readOnly: 'Shows the brief without letting people change it.'
+  value: 'The text. Your app keeps it.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import TaskComposerExample from '../../../components/TaskComposerExample.svelte';
+import source from '../../../components/TaskComposerExample.svelte?raw';
+
+Use a `TaskComposer` for a brief someone writes and then hands over on purpose. For plain text, use a [TextArea](/parts/text-area/).
+
+## Example
+
+<Live source={source} title="TaskComposerExample.svelte" layout="stack">
+	<TaskComposerExample client:load />
+</Live>
+
+It never clears the text. Leave it there until you know the brief arrived. Preparing a draft and sending it are different things, so let `action` say which one the button does.
+
+## Keyboard
+
+| Key            | What it does                                    |
+| -------------- | ----------------------------------------------- |
+| Tab            | Moves to the text, your controls and the button |
+| Enter          | In the text, starts a new line                  |
+| Enter or Space | On the button, submits                          |
+
+## In a host
+
+It works the same in every host. To send the brief into the chat, use the host port's `sendMessage`, and `draftMessage` where the host has drafts. See the [hosts guide](/guides/hosts/).
+
+## Reference
+
+<Reference of="TaskComposer" />

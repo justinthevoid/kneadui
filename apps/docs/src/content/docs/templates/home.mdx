@@ -1,0 +1,87 @@
+---
+title: Home
+description: A screen to glance at, whose widgets open into details.
+tableOfContents: false
+notes:
+  Home.extras: "Things to open that aren't widgets, such as the whole lead list. Each has an `id` and a `label`."
+  Home.headingLevel: "The title's level. Pass `2` in a page with its own `h1`."
+  Home.text: "The template's own words, for another language or voice."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import HomeExample from '../../../components/HomeExample.svelte';
+import source from '../../../components/HomeExample.svelte?raw';
+
+Use `Home` for the screen an app opens on. It has a header, a column of what needs attention, and widgets people can move, resize and open. In a wide container nothing scrolls. In a narrow one it is one column.
+
+## Example
+
+<Live source={source} title="PressroomHome.svelte" layout="fill">
+	<HomeExample client:load headingLevel={2} />
+</Live>
+
+The example is live, on the built package, with invented data. Press a widget to open it, or Edit to rearrange them. Make the window narrow to see the one-column home.
+
+To start from it, save it as a component and replace the sample data. Import `@kneadui/core/structure.css` and `@kneadui/theme-knead/theme.css` once in the app, and put the screen in the app's `ThemeProvider`. The [install guide](/guides/install/) shows how.
+
+## What you own
+
+| Yours             | How the template takes it                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| The widgets       | `widgets` names them, and the `widget` snippet draws one at the size it shows.                                                               |
+| The layouts       | `defaults` and `layouts`. Each edit arrives in `onlayout`; the board shows it once you pass it back. Say how saving went in `layoutOutcome`. |
+| What opens        | The `detail` snippet, given an id. `extras` names things that aren't widgets.                                                                |
+| Whether it's open | `openTile`, if you need it. One thing is open at a time, and new data never closes it.                                                       |
+| What comes first  | The `lead` snippet. `HomeLead` lists cards in your order and folds the last ones when the column is short.                                   |
+
+## The lead
+
+`HomeLead` draws one card for each of your `items`, most pressing first, under a heading with their count. The last cards fold into "+ N more" when a wide home's column is too short. Pass `onmore` to open the rest. Without it, nothing folds.
+
+A narrow home scrolls, so its lead shows every card. To keep it short, say which cards always show with `pinned`, the fewest to show with `atLeast`, or both:
+
+```svelte
+<HomeLead
+	title="Needs you"
+	{items}
+	{item}
+	onmore={openAll}
+	pinned={(one) => one.urgent}
+	atLeast={3}
+/>
+```
+
+Every pinned card shows, then the first of the others until there are three.
+
+`action` puts one quiet button beside the heading, such as one that opens a second list. It takes no height from the cards. Quiet buttons sit closer together in the lead, so a card's actions keep to one row. Give a card there `headerLayout="stacked"` when it names a project.
+
+## Where a detail opens
+
+| The host                                      | The detail                        |
+| --------------------------------------------- | --------------------------------- |
+| Wide, with floating panels                    | A panel that grows from its tile. |
+| Narrow, with floating panels                  | A drawer from the bottom.         |
+| No floating panels: an inline card, or Claude | A tab beside Home.                |
+
+Focus goes into what opens. Escape, Close and the scrim give it back to the tile. If `openTile` names something your app doesn't have yet, it opens once it is there.
+
+## Keyboard
+
+| Key            | What it does                                                |
+| -------------- | ----------------------------------------------------------- |
+| Tab            | Moves through the header, the lead and the widgets          |
+| Enter or Space | Opens a widget. While editing, picks it up and drops it.    |
+| Arrow keys     | Move a widget you picked up. Between tabs, they switch tab. |
+| Escape         | Closes what is open, then ends editing                      |
+
+[WidgetBoard](/parts/widget-board/) lists the other editing keys.
+
+## In a host
+
+It fills the host's container and ends above whatever the host covers at the bottom. The table above says where a detail opens. A host's own Back button, as in Telegram, closes what is open and then ends editing. Edit is offered only where the layout can be kept: on the plain web, or in a host that keeps view state.
+
+## Reference
+
+<Reference of="Home" named />
+<Reference of="HomeLead" named />

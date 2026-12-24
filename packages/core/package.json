@@ -1,0 +1,329 @@
+{
+	"name": "@kneadui/core",
+	"version": "0.1.0-next.14",
+	"scripts": {
+		"build": "bun run package",
+		"package": "svelte-package && publint",
+		"prepack": "bun run package",
+		"check": "bun run package && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "node --import ./tests/resolve-ts.mjs --test tests/*.test.ts",
+		"surface": "node scripts/public-surface.mjs --write && node ../../scripts/knead-skill-index.mjs --write",
+		"lint": "prettier --check src tests scripts package.json svelte.config.js",
+		"format": "prettier --write src tests scripts package.json svelte.config.js",
+		"weather-icons": "node scripts/weather-icons.mjs"
+	},
+	"files": [
+		"dist",
+		"licenses",
+		"LICENSE",
+		"NOTICE",
+		"THIRD_PARTY_LICENSES.md",
+		"CHANGELOG.md",
+		"!dist/**/*.test.*",
+		"!dist/**/*.spec.*"
+	],
+	"sideEffects": [
+		"**/*.css"
+	],
+	"svelte": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"svelte": "./dist/index.js"
+		},
+		"./motion": {
+			"types": "./dist/motion/index.d.ts",
+			"svelte": "./dist/motion/index.js",
+			"default": "./dist/motion/index.js"
+		},
+		"./motion/animate": {
+			"types": "./dist/motion/animate.d.ts",
+			"svelte": "./dist/motion/animate.js",
+			"default": "./dist/motion/animate.js"
+		},
+		"./motion/number-flow": {
+			"types": "./dist/motion/number-flow.d.ts",
+			"svelte": "./dist/motion/number-flow.js",
+			"default": "./dist/motion/number-flow.js"
+		},
+		"./live-activity": {
+			"types": "./dist/parts/live-activity.d.ts",
+			"svelte": "./dist/parts/live-activity.js",
+			"default": "./dist/parts/live-activity.js"
+		},
+		"./meter": {
+			"types": "./dist/parts/meter.d.ts",
+			"svelte": "./dist/parts/meter.js",
+			"default": "./dist/parts/meter.js"
+		},
+		"./result-receipt": {
+			"types": "./dist/parts/result-receipt.d.ts",
+			"svelte": "./dist/parts/result-receipt.js",
+			"default": "./dist/parts/result-receipt.js"
+		},
+		"./task-steps": {
+			"types": "./dist/parts/task-steps.d.ts",
+			"svelte": "./dist/parts/task-steps.js",
+			"default": "./dist/parts/task-steps.js"
+		},
+		"./action-notice": {
+			"types": "./dist/parts/action-notice.d.ts",
+			"svelte": "./dist/parts/action-notice.js",
+			"default": "./dist/parts/action-notice.js"
+		},
+		"./toast": {
+			"types": "./dist/parts/toast.d.ts",
+			"svelte": "./dist/parts/toast.js",
+			"default": "./dist/parts/toast.js"
+		},
+		"./sparkline": {
+			"types": "./dist/parts/sparkline.d.ts",
+			"svelte": "./dist/parts/sparkline.js",
+			"default": "./dist/parts/sparkline.js"
+		},
+		"./trend-card": {
+			"types": "./dist/parts/trend-card.d.ts",
+			"svelte": "./dist/parts/trend-card.js",
+			"default": "./dist/parts/trend-card.js"
+		},
+		"./number": {
+			"types": "./dist/parts/number.d.ts",
+			"svelte": "./dist/parts/number.js",
+			"default": "./dist/parts/number.js"
+		},
+		"./button": {
+			"types": "./dist/parts/button.d.ts",
+			"svelte": "./dist/parts/button.js",
+			"default": "./dist/parts/button.js"
+		},
+		"./toolbar": {
+			"types": "./dist/parts/toolbar.d.ts",
+			"svelte": "./dist/parts/toolbar.js",
+			"default": "./dist/parts/toolbar.js"
+		},
+		"./card": {
+			"types": "./dist/parts/card.d.ts",
+			"svelte": "./dist/parts/card.js",
+			"default": "./dist/parts/card.js"
+		},
+		"./popover": {
+			"types": "./dist/parts/popover.d.ts",
+			"svelte": "./dist/parts/popover.js",
+			"default": "./dist/parts/popover.js"
+		},
+		"./menu": {
+			"types": "./dist/parts/menu.d.ts",
+			"svelte": "./dist/parts/menu.js",
+			"default": "./dist/parts/menu.js"
+		},
+		"./dialog": {
+			"types": "./dist/parts/dialog.d.ts",
+			"svelte": "./dist/parts/dialog.js",
+			"default": "./dist/parts/dialog.js"
+		},
+		"./drawer": {
+			"types": "./dist/parts/drawer.d.ts",
+			"svelte": "./dist/parts/drawer.js",
+			"default": "./dist/parts/drawer.js"
+		},
+		"./text-field": {
+			"types": "./dist/parts/text-field.d.ts",
+			"svelte": "./dist/parts/text-field.js",
+			"default": "./dist/parts/text-field.js"
+		},
+		"./number-input": {
+			"types": "./dist/parts/number-input.d.ts",
+			"svelte": "./dist/parts/number-input.js",
+			"default": "./dist/parts/number-input.js"
+		},
+		"./file-input": {
+			"types": "./dist/parts/file-input.d.ts",
+			"svelte": "./dist/parts/file-input.js",
+			"default": "./dist/parts/file-input.js"
+		},
+		"./select": {
+			"types": "./dist/parts/select.d.ts",
+			"svelte": "./dist/parts/select.js",
+			"default": "./dist/parts/select.js"
+		},
+		"./switch": {
+			"types": "./dist/parts/switch.d.ts",
+			"svelte": "./dist/parts/switch.js",
+			"default": "./dist/parts/switch.js"
+		},
+		"./checkbox": {
+			"types": "./dist/parts/checkbox.d.ts",
+			"svelte": "./dist/parts/checkbox.js",
+			"default": "./dist/parts/checkbox.js"
+		},
+		"./text-area": {
+			"types": "./dist/parts/text-area.d.ts",
+			"svelte": "./dist/parts/text-area.js",
+			"default": "./dist/parts/text-area.js"
+		},
+		"./table": {
+			"types": "./dist/parts/table.d.ts",
+			"svelte": "./dist/parts/table.js",
+			"default": "./dist/parts/table.js"
+		},
+		"./skeleton": {
+			"types": "./dist/parts/skeleton.d.ts",
+			"svelte": "./dist/parts/skeleton.js",
+			"default": "./dist/parts/skeleton.js"
+		},
+		"./empty-state": {
+			"types": "./dist/parts/empty-state.d.ts",
+			"svelte": "./dist/parts/empty-state.js",
+			"default": "./dist/parts/empty-state.js"
+		},
+		"./scroll-area": {
+			"types": "./dist/parts/scroll-area.d.ts",
+			"svelte": "./dist/parts/scroll-area.js",
+			"default": "./dist/parts/scroll-area.js"
+		},
+		"./metadata-list": {
+			"types": "./dist/parts/metadata-list.d.ts",
+			"svelte": "./dist/parts/metadata-list.js",
+			"default": "./dist/parts/metadata-list.js"
+		},
+		"./widget-board": {
+			"types": "./dist/parts/widget-board.d.ts",
+			"svelte": "./dist/parts/widget-board.js",
+			"default": "./dist/parts/widget-board.js"
+		},
+		"./code-block": {
+			"types": "./dist/parts/code-block.d.ts",
+			"svelte": "./dist/parts/code-block.js",
+			"default": "./dist/parts/code-block.js"
+		},
+		"./slider": {
+			"types": "./dist/parts/slider.d.ts",
+			"svelte": "./dist/parts/slider.js",
+			"default": "./dist/parts/slider.js"
+		},
+		"./media-frame": {
+			"types": "./dist/parts/media-frame.d.ts",
+			"svelte": "./dist/parts/media-frame.js",
+			"default": "./dist/parts/media-frame.js"
+		},
+		"./media-comparison": {
+			"types": "./dist/parts/media-comparison.d.ts",
+			"svelte": "./dist/parts/media-comparison.js",
+			"default": "./dist/parts/media-comparison.js"
+		},
+		"./icon": {
+			"types": "./dist/parts/icon.d.ts",
+			"svelte": "./dist/parts/icon.js",
+			"default": "./dist/parts/icon.js"
+		},
+		"./weather": {
+			"types": "./dist/parts/weather.d.ts",
+			"svelte": "./dist/parts/weather.js",
+			"default": "./dist/parts/weather.js"
+		},
+		"./weather/icons/*": {
+			"types": "./dist/weather/icons/*.d.ts",
+			"default": "./dist/weather/icons/*.js"
+		},
+		"./host": {
+			"types": "./dist/host/index.d.ts",
+			"svelte": "./dist/host/index.js",
+			"default": "./dist/host/index.js"
+		},
+		"./structure.css": "./dist/styles/structure.css",
+		"./theme.css": "./dist/styles/structure.css",
+		"./templates": {
+			"types": "./dist/templates/index.d.ts",
+			"svelte": "./dist/templates/index.js",
+			"default": "./dist/templates/index.js"
+		},
+		"./tabs": {
+			"types": "./dist/parts/tabs.d.ts",
+			"svelte": "./dist/parts/tabs.js",
+			"default": "./dist/parts/tabs.js"
+		},
+		"./disclosure": {
+			"types": "./dist/parts/disclosure.d.ts",
+			"svelte": "./dist/parts/disclosure.js",
+			"default": "./dist/parts/disclosure.js"
+		},
+		"./chip": {
+			"types": "./dist/parts/chip.d.ts",
+			"svelte": "./dist/parts/chip.js",
+			"default": "./dist/parts/chip.js"
+		},
+		"./segmented-control": {
+			"types": "./dist/parts/segmented-control.d.ts",
+			"svelte": "./dist/parts/segmented-control.js",
+			"default": "./dist/parts/segmented-control.js"
+		},
+		"./radio-group": {
+			"types": "./dist/parts/radio-group.d.ts",
+			"svelte": "./dist/parts/radio-group.js",
+			"default": "./dist/parts/radio-group.js"
+		},
+		"./tooltip": {
+			"types": "./dist/parts/tooltip.d.ts",
+			"svelte": "./dist/parts/tooltip.js",
+			"default": "./dist/parts/tooltip.js"
+		},
+		"./status-badge": {
+			"types": "./dist/parts/status-badge.d.ts",
+			"svelte": "./dist/parts/status-badge.js",
+			"default": "./dist/parts/status-badge.js"
+		}
+	},
+	"dependencies": {
+		"@jis3r/icons": "^2.9.0",
+		"@lucide/svelte": "^1.73.0",
+		"@number-flow/svelte": "^0.4.2",
+		"esm-env": "^1.2.2",
+		"motion": "^14.14.0"
+	},
+	"peerDependencies": {
+		"bits-ui": "^2.21.0",
+		"svelte": "^5.40.0"
+	},
+	"devDependencies": {
+		"@fontsource-variable/figtree": "5.3.0",
+		"@meteocons/svg": "0.1.0",
+		"@meteocons/svg-static": "0.1.0",
+		"@sveltejs/package": "^2.5.8",
+		"@types/node": "^26.6.5",
+		"bits-ui": "^2.21.0",
+		"prettier": "^3.8.3",
+		"prettier-plugin-svelte": "^4.1.0",
+		"publint": "^0.3.21",
+		"svelte": "^5.57.1",
+		"svelte-check": "^4.6.0",
+		"typescript": "^6.0.3"
+	},
+	"keywords": [
+		"svelte",
+		"svelte5",
+		"components",
+		"component-library",
+		"design-system",
+		"ui",
+		"ui-kit",
+		"accessible",
+		"chatgpt-apps",
+		"mcp-apps"
+	],
+	"description": "Soft, tactile Svelte components with independent theming and purposeful motion.",
+	"license": "MIT",
+	"homepage": "https://knead.justinthevoid.com",
+	"bugs": "https://github.com/justinthevoid/kneadui/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/justinthevoid/kneadui.git",
+		"directory": "packages/core"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	}
+}

@@ -1,0 +1,55 @@
+---
+// The rules the guides explain, read from rules.md.
+import { pages, rules } from 'virtual:knead-reference';
+import Words from './Words.astro';
+
+const cited = Object.keys(rules).filter((id) => pages.guides.some((guide) => guide.rules.includes(id)));
+/** Its first line, then its nested list as lines of depth and text. */
+const parts = (id: string) => {
+	const [text, ...rest] = rules[id].rule.trim().split('\n');
+	const nested = rest.map((line) => {
+		const [, indent, words] = line.match(/^( +)- (.+)$/)!;
+		return { depth: indent.length / 2, text: words.replaceAll('**', '') };
+	});
+	return { text, nested };
+};
+---
+
+{
+	cited.map((id) => {
+		const rule = parts(id);
+		return (
+			<section class="knead-reference">
+				<h2 id={id.toLowerCase()}>
+					{id}: {rules[id].title}
+				</h2>
+				<p>
+					<Words text={rule.text} />
+				</p>
+				{rule.nested.length > 0 && (
+					<ul class="nested">
+						{rule.nested.map(({ depth, text }) => (
+							<li data-depth={depth}>
+								<Words text={text} />
+							</li>
+						))}
+					</ul>
+				)}
+				<p>
+					It prevents <Words text={rules[id].prevents} />
+				</p>
+				<p>
+					Guides:{' '}
+					{pages.guides
+						.filter((guide) => guide.rules.includes(id))
+						.map((guide, index) => (
+							<>
+								{index > 0 && ', '}
+								<a href={guide.path}>{guide.title}</a>
+							</>
+						))}
+				</p>
+			</section>
+		);
+	})
+}

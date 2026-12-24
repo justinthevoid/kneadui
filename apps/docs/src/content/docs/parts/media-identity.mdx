@@ -1,0 +1,52 @@
+---
+title: MediaIdentity
+description: 'A track or an item: its cover, its title and who made it.'
+group: Media
+notes:
+  actions: 'Your buttons, at the end of the row.'
+  artworkAlt: "Words for the cover, when it says something the title doesn't."
+  artworkFallback: 'The words when there is no cover.'
+  artworkSize: 'How big the cover is.'
+  artworkSrc: "The cover's address, or `null`."
+  current: 'Marks the one that is playing or open.'
+  currentLabel: 'The word for that.'
+  onopen: 'Makes the title a button that opens the details.'
+  pending: 'Marks one that is waiting for an answer.'
+  selected: 'Marks one that someone chose.'
+  selectedLabel: 'The word for that.'
+  subtitle: 'Who made it.'
+  supporting: 'One more quiet line.'
+  titleId: 'An id for the title, so something else can be named by it.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import MediaIdentityExample from '../../../components/MediaIdentityExample.svelte';
+import source from '../../../components/MediaIdentityExample.svelte?raw';
+
+Use a `MediaIdentity` for one row of a list, or at the top of a page about one track.
+
+## Example
+
+<Live source={source} title="MediaIdentityExample.svelte" layout="stack">
+	<MediaIdentityExample client:load />
+</Live>
+
+Current, selected and pending are three different things, and each has its own word. Only set `current` when the player says so.
+
+`onopen` is for details. Don't make it start playback, since people press a title to read about it. Put playing and choosing in `actions`.
+
+## Keyboard
+
+| Key            | What it does                                                    |
+| -------------- | --------------------------------------------------------------- |
+| Tab            | Moves to the title, if it opens something, then to your buttons |
+| Enter or Space | Presses it                                                      |
+
+## In a host
+
+It works the same in every host. A blocked cover becomes the drawing [MediaArtwork](/parts/media-artwork/) uses.
+
+## Reference
+
+<Reference of="MediaIdentity" />

@@ -1,0 +1,15 @@
+name: Suggest something
+description: A new part, a new option, or a better way
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to build?
+      description: The screen or the moment, before the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?

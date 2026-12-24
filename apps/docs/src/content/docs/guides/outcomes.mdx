@@ -1,0 +1,70 @@
+---
+title: Show what is true
+description: Parts ask and your app decides, with one type for waiting, done and failed.
+order: 6
+---
+
+import Rule from '../../../reference/Rule.astro';
+
+A part never decides that something worked. When someone presses, picks or drags, it tells your app what they asked for. Your app does the work, and passes back what is true.
+
+## One type for it
+
+An `Outcome` has one of three states:
+
+| `status`    | What it means                   | What else it holds                                                     |
+| ----------- | ------------------------------- | ---------------------------------------------------------------------- |
+| `pending`   | Your app is still working on it | `previous`, the last value you knew, and `proposed`, the one asked for |
+| `confirmed` | It happened                     | `value`, what is true now                                              |
+| `failed`    | It didn't                       | `reason`, in words people can read, and `previous`                     |
+
+A part shows `previous` while it waits, and says that a change is under way. It never shows the proposed value as if it were done.
+
+## A save, from start to end
+
+```svelte
+<script lang="ts">
+	import type { Outcome } from '@kneadui/core';
+	import { Switch } from '@kneadui/core/switch';
+
+	let { saveReminders }: { saveReminders: (on: boolean) => Promise<void> } = $props();
+	let reminders = $state.raw<Outcome<boolean>>({ status: 'confirmed', value: false });
+
+	async function change(proposed: boolean) {
+		const previous = !proposed;
+		reminders = { status: 'pending', previous, proposed };
+		try {
+			await saveReminders(proposed);
+			reminders = { status: 'confirmed', value: proposed };
+		} catch {
+			reminders = { status: 'failed', previous, reason: "Couldn't save. Try again." };
+		}
+	}
+</script>
+
+<Switch label="Email reminders" outcome={reminders} onchange={change} />
+```
+
+If your server answers with the value it stored, confirm that one and not the one you sent.
+
+A choice that is only on screen, such as a filter, has nothing to wait for. Pass `confirmed` at once.
+
+## Where it goes
+
+| Part                                                                                 | What the outcome drives                      |
+| ------------------------------------------------------------------------------------ | -------------------------------------------- |
+| [Switch](/parts/switch/), [Checkbox](/parts/checkbox/), [Select](/parts/select/)     | The value, the wait and the reason           |
+| [Number](/parts/number/), [TrendCard](/parts/trend-card/)                            | Digits that roll only to a confirmed value   |
+| [Toast](/parts/toast/), [LiveActivity](/parts/live-activity/)                        | What the message says, and when it may leave |
+| [WidgetBoard](/parts/widget-board/) and [Home](/templates/home/), as `layoutOutcome` | What the board says about saving a layout    |
+| [ResultReceipt](/parts/result-receipt/)                                              | What was checked, and what is still unknown  |
+| [Dialog](/parts/dialog/) with `variant="confirm"`                                    | Whether it may close                         |
+
+## Things to watch
+
+- **Sent isn't done.** Stay `pending` until the other side says so.
+- **Say why it failed.** `reason` is shown to people as it is.
+- **Answers can cross.** If someone changes a value twice, ignore the answer to the first.
+
+<Rule id="AD-4" />
+<Rule id="AD-21" />

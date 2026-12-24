@@ -1,0 +1,42 @@
+---
+title: Motion
+description: The motion module, for animating your own content under the same policy.
+notes:
+  digits: 'Limits for single digits, by place, such as 5 for the tens of a clock.'
+  format: 'How to write the number, as `Intl.NumberFormat` options.'
+  locales: 'The language to write the number for.'
+  nonce: "The page's script nonce, for a strict content policy."
+  opacityTiming: 'The timing of digits that fade in or out.'
+  plugins: "NumberFlow's own plugins."
+  prefix: 'Text before the number.'
+  respectMotionPreference: "Whether to follow the person's reduced motion setting. Knead's policy applies either way."
+  spinTiming: 'The timing of the rolling digits.'
+  suffix: 'Text after the number.'
+  transformTiming: 'The timing of the digits that move aside.'
+  trend: 'Which way the digits roll: `1` up, `-1` down, `0` each its own way.'
+  value: 'The number. Pass only a confirmed one.'
+  willChange: 'Tells the browser to get ready for frequent changes.'
+---
+
+import Exports from '../../../reference/Exports.astro';
+import Reference from '../../../reference/Reference.astro';
+
+The [motion guide](/guides/motion/) says how the policy works and when to use each of these.
+
+## Functions
+
+<Exports of="motion" kind="function" />
+
+## Values
+
+<Exports of="motion" kind="value" />
+
+## Types
+
+<Exports of="motion" kind="type" />
+
+## NumberFlow
+
+A number whose digits roll, from the NumberFlow library, under Knead's motion policy. Most apps want the [Number](/parts/number/) part, which also knows about waiting and failed values.
+
+<Reference of="NumberFlow" />

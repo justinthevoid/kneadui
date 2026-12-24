@@ -1,0 +1,334 @@
+@layer knead.structure, knead.theme, knead.host, knead.parts;
+
+/*
+ * Knead's structure: the declared layer order, the base wiring on [data-knead-theme], the motion
+ * policy and the accessibility overrides. It holds no house values; import a theme beside it,
+ * such as @kneadui/theme-knead/theme.css. An app's own unlayered styles come after every layer.
+ *
+ * Structure is the lowest layer, so the policy overrides that must beat any theme or host are
+ * !important: an important declaration in an earlier layer beats every later layer.
+ */
+/*
+ * Figtree (OFL-1.1, licenses/figtree-LICENSE), bundled: one variable Latin file, weights 300 to
+ * 900, so no type request ever leaves the page. Themes name it in --knead-font-sans.
+ */
+@font-face {
+	font-family: 'Figtree';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 300 900;
+	src: url('../fonts/figtree-latin-wght-normal.woff2') format('woff2-variations');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer knead.structure {
+	[data-knead-theme] {
+		color-scheme: light;
+		color: var(--knead-text);
+		font-family: var(--knead-font-body);
+		accent-color: var(--knead-accent);
+	}
+
+	[data-knead-theme][data-mode='dark'] {
+		color-scheme: dark;
+	}
+
+	/*
+	 * The grain: one still noise tile (an inline SVG turbulence, under 1 KB), laid over a layer at
+	 * that layer's --knead-grain-* strength, multiplied in light and screened in dark. Never themed,
+	 * never animated, never on text: it paints under content, in an isolated ::before.
+	 */
+	[data-knead-theme] {
+		--knead-grain-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") !important;
+	}
+
+	/*
+	 * The layer order for floating parts: one shared stack, lowest first, so a tooltip shows over
+	 * the menu it describes and a dialog over everything. Each floating part reads its own.
+	 */
+	[data-knead-theme] {
+		--knead-layer-menu: 100 !important;
+		--knead-layer-popover: 110 !important;
+		--knead-layer-tooltip: 120 !important;
+		--knead-layer-toast: 130 !important;
+		--knead-layer-select: 140 !important;
+		--knead-layer-drawer: 150 !important;
+		--knead-layer-dialog: 160 !important;
+	}
+
+	/* A provider with `desk` is the page: the desk surface, its light from the top left, its grain. */
+	[data-knead-theme][data-knead-desk] {
+		position: relative;
+		isolation: isolate;
+		background-color: var(--knead-surface-desk, var(--knead-bg));
+		background-image: var(--knead-desk-light, none);
+		/*
+		 * On a scaled screen the page's height can end part-way through a device pixel, where the
+		 * browser's white page showed as a thin line under a dark desk. This covers that last row; a
+		 * shadow adds nothing to what the page scrolls.
+		 */
+		box-shadow: 0 1px 0 var(--knead-surface-desk, var(--knead-bg));
+	}
+
+	[data-knead-theme][data-knead-desk]::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-image: var(--knead-grain-tile);
+		background-size: 220px;
+		opacity: var(--knead-grain-desk, 0);
+		mix-blend-mode: var(--knead-grain-blend, normal);
+		animation: none !important;
+		pointer-events: none;
+	}
+
+	/*
+	 * Reduced (DESIGN.md, AD-8): every movement becomes a quick fade or an instant change. Every
+	 * duration is the 120ms fade, nothing staggers, presses and lifts don't scale, keyframe
+	 * animations stop, and CSS transitions keep only opacity. None holds everything still. Setting
+	 * transition-property (or transition: none) cancels a running movement, so a policy change
+	 * mid-run ends at its end state.
+	 */
+	[data-knead-theme][data-motion='reduced'] {
+		--knead-duration-fast: 120ms !important;
+		--knead-duration-medium: 120ms !important;
+		--knead-duration-slow: 120ms !important;
+		--knead-duration-normal: 120ms !important;
+		--knead-spring-duration: 120ms !important;
+		--knead-lift-duration: 0ms !important;
+		--knead-stagger: 0ms !important;
+		--knead-press-scale: 1 !important;
+		--knead-lift-scale: 1 !important;
+	}
+
+	[data-knead-theme][data-motion='reduced'] *,
+	[data-knead-theme][data-motion='reduced'] *::before,
+	[data-knead-theme][data-motion='reduced'] *::after {
+		animation: none !important;
+		transition-property: opacity !important;
+		transition-duration: 120ms !important;
+		transition-timing-function: var(--knead-ease, ease) !important;
+		transition-delay: 0ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	[data-knead-theme][data-motion='none'] {
+		--knead-duration-fast: 0ms !important;
+		--knead-duration-medium: 0ms !important;
+		--knead-duration-slow: 0ms !important;
+		--knead-duration-normal: 0ms !important;
+		--knead-spring-duration: 0ms !important;
+		--knead-lift-duration: 0ms !important;
+		--knead-stagger: 0ms !important;
+		--knead-press-scale: 1 !important;
+		--knead-lift-scale: 1 !important;
+	}
+
+	/* transition: none cancels a running CSS transition; changing only its duration would not. */
+	[data-knead-theme][data-motion='none'] *,
+	[data-knead-theme][data-motion='none'] *::before,
+	[data-knead-theme][data-motion='none'] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+	/* The system's reduced setting is reduced wherever a provider doesn't say none. */
+	@media (prefers-reduced-motion: reduce) {
+		[data-knead-theme]:not([data-motion='none']) {
+			--knead-duration-fast: 120ms !important;
+			--knead-duration-medium: 120ms !important;
+			--knead-duration-slow: 120ms !important;
+			--knead-duration-normal: 120ms !important;
+			--knead-spring-duration: 120ms !important;
+			--knead-lift-duration: 0ms !important;
+			--knead-stagger: 0ms !important;
+			--knead-press-scale: 1 !important;
+			--knead-lift-scale: 1 !important;
+		}
+		[data-knead-theme] *,
+		[data-knead-theme] *::before,
+		[data-knead-theme] *::after {
+			animation: none !important;
+			transition-property: opacity !important;
+			transition-duration: 120ms !important;
+			transition-timing-function: var(--knead-ease, ease) !important;
+			transition-delay: 0ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+
+	/*
+	 * The smallest a touch target may be: 44px at touch density or under a coarse pointer, and no
+	 * floor otherwise. A part whose control would come out smaller takes max(its size, this).
+	 */
+	[data-knead-theme] {
+		--knead-target-size: 0px !important;
+	}
+
+	[data-knead-theme][data-density='touch'] {
+		--knead-target-size: 44px !important;
+	}
+
+	@media (pointer: coarse) {
+		[data-knead-theme] {
+			--knead-target-size: 44px !important;
+		}
+	}
+
+	@media (prefers-contrast: more) {
+		[data-knead-theme] {
+			/* The hairlines firm up to the ink's secondary step. */
+			--knead-border: var(--knead-text-secondary, var(--knead-text-muted)) !important;
+			--knead-rule: var(--knead-text-secondary, var(--knead-text-muted)) !important;
+		}
+	}
+
+	@media (forced-colors: active) {
+		[data-knead-theme] {
+			--knead-bg: Canvas !important;
+			--knead-surface: Canvas !important;
+			--knead-surface-raised: ButtonFace !important;
+			--knead-surface-muted: Canvas !important;
+			--knead-text: CanvasText !important;
+			--knead-text-muted: CanvasText !important;
+			--knead-text-secondary: CanvasText !important;
+			--knead-text-tertiary: CanvasText !important;
+			--knead-border: ButtonText !important;
+			--knead-rule: ButtonText !important;
+			--knead-surface-sunk: Canvas !important;
+			--knead-edit-guide: ButtonText !important;
+			--knead-accent: Highlight !important;
+			--knead-accent-hover: Highlight !important;
+			/* Chromium paints a Canvas backplate behind text on accent fills, so ink it CanvasText. */
+			--knead-on-accent: CanvasText !important;
+			--knead-focus: Highlight !important;
+			--knead-danger: CanvasText !important;
+			--knead-danger-surface: Canvas !important;
+			--knead-shadow-sm: none !important;
+			--knead-shadow-md: none !important;
+			--knead-elevation-flat: none !important;
+			--knead-elevation-raised: none !important;
+			--knead-elevation-floating: none !important;
+			--knead-elevation-flat-surface: Canvas !important;
+			--knead-elevation-raised-surface: Canvas !important;
+			--knead-elevation-floating-surface: Canvas !important;
+			--knead-elevation-resting: none !important;
+			--knead-surface-desk: Canvas !important;
+			--knead-surface-resting: Canvas !important;
+			--knead-surface-floating: Canvas !important;
+			--knead-shadow-resting: none !important;
+			--knead-shadow-raised: none !important;
+			--knead-shadow-floating: none !important;
+			--knead-rim-resting: none !important;
+			--knead-rim-raised: none !important;
+			--knead-rim-floating: none !important;
+			--knead-grain-desk: 0 !important;
+			--knead-grain-resting: 0 !important;
+			--knead-grain-raised: 0 !important;
+			--knead-grain-floating: 0 !important;
+			--knead-desk-light: none !important;
+			--knead-sheen-resting: none !important;
+			--knead-sheen-raised: none !important;
+			--knead-sheen-floating: none !important;
+			--knead-tone-neutral-edge: CanvasText !important;
+			--knead-tone-neutral-surface: Canvas !important;
+			--knead-tone-neutral-text: CanvasText !important;
+			--knead-tone-info-edge: CanvasText !important;
+			--knead-tone-info-surface: Canvas !important;
+			--knead-tone-info-text: CanvasText !important;
+			--knead-tone-success-edge: CanvasText !important;
+			--knead-tone-success-surface: Canvas !important;
+			--knead-tone-success-text: CanvasText !important;
+			--knead-tone-warning-edge: CanvasText !important;
+			--knead-tone-warning-surface: Canvas !important;
+			--knead-tone-warning-text: CanvasText !important;
+			--knead-tone-danger-edge: CanvasText !important;
+			--knead-tone-danger-surface: Canvas !important;
+			--knead-tone-danger-text: CanvasText !important;
+			--knead-tone-stale-edge: CanvasText !important;
+			--knead-tone-stale-surface: Canvas !important;
+			--knead-tone-stale-text: CanvasText !important;
+		}
+	}
+}
+
+/*
+ * The host mapping: colours only, so the house depth, radius, spacing, type and motion stay
+ * (AD-16). It applies under the old `host="chatgpt"` prop and under a ThemeProvider following a
+ * host (`data-host-colors`), which writes the host's colours as --knead-host-*. Any colour the host
+ * leaves out takes a neutral fallback (pure greys: white
+ * and #212121). Hosts send one page colour, and it becomes the raised surface, the one the
+ * host's own content sits on. The other layers keep the house's steps from it (the steps are
+ * elevation; only the hue is the host's): the desk a shade deeper, resting a little deeper,
+ * floating the same in light and a step lighter in dark. Shadows, rims, grain, the sheen and the
+ * desk light stay the house's (the sheen is white over black, so it stays grey on a host's surface).
+ * The neutral and stale tones take greys from the host's muted text and raised surface, so nothing
+ * on a card is warm.
+ */
+@layer knead.host {
+	[data-knead-theme]:is([data-host='chatgpt'], [data-host-colors]) {
+		--knead-surface-raised: var(--knead-host-surface-raised, var(--knead-host-bg, #ffffff));
+		--knead-surface-floating: var(--knead-surface-raised);
+		--knead-surface-resting: var(
+			--knead-host-surface,
+			color-mix(in srgb, var(--knead-surface-raised), #000000 2%)
+		);
+		--knead-surface-desk: color-mix(in srgb, var(--knead-surface-raised), #000000 7.5%);
+		--knead-bg: var(--knead-surface-desk);
+		--knead-surface: var(--knead-surface-resting);
+		--knead-surface-muted: var(--knead-host-surface-muted, #f2f2f2);
+		--knead-text: var(--knead-host-text, #1a1a1a);
+		--knead-text-muted: var(--knead-host-text-muted, #5e5e5e);
+		--knead-border: var(--knead-host-border, #d9d9d9);
+		--knead-accent: var(--knead-host-accent, #1a1a1a);
+		--knead-accent-hover: var(
+			--knead-host-accent-hover,
+			color-mix(in srgb, var(--knead-accent), var(--knead-surface-raised) 16%)
+		);
+		--knead-on-accent: var(--knead-host-on-accent, #ffffff);
+		--knead-focus: var(--knead-host-focus, #0b63c9);
+		/* The house's ink steps, lines and wells, drawn from the host's own text colour. */
+		--knead-text-secondary: var(
+			--knead-host-text-muted,
+			color-mix(in srgb, var(--knead-text) 72%, transparent)
+		);
+		--knead-text-tertiary: color-mix(in srgb, var(--knead-text-secondary) 86%, transparent);
+		--knead-rule: color-mix(in srgb, var(--knead-text) 8%, transparent);
+		--knead-surface-sunk: color-mix(in srgb, var(--knead-text) 4.3%, transparent);
+		--knead-scrim: color-mix(in srgb, var(--knead-surface-desk) 55%, transparent);
+		--knead-edit-guide: color-mix(in srgb, var(--knead-text) 14%, transparent);
+		--knead-elevation-flat-surface: var(--knead-surface-resting);
+		--knead-elevation-raised-surface: var(--knead-surface-raised);
+		--knead-elevation-floating-surface: var(--knead-surface-floating);
+		/* Neutral and stale tones in a host's greys: nothing on a card is warm. */
+		--knead-tone-neutral-edge: var(--knead-text-muted);
+		--knead-tone-neutral-text: var(--knead-text-muted);
+		--knead-tone-neutral-surface: color-mix(in srgb, var(--knead-surface-raised), #000000 4%);
+		--knead-tone-stale-edge: var(--knead-text-muted);
+		--knead-tone-stale-text: var(--knead-text-muted);
+		--knead-tone-stale-surface: color-mix(in srgb, var(--knead-surface-raised), #000000 6%);
+	}
+
+	[data-knead-theme]:is([data-host='chatgpt'], [data-host-colors])[data-mode='dark'] {
+		--knead-surface-raised: var(--knead-host-surface-raised, var(--knead-host-bg, #212121));
+		--knead-surface-floating: color-mix(in srgb, var(--knead-surface-raised), #ffffff 4%);
+		--knead-surface-resting: var(
+			--knead-host-surface,
+			color-mix(in srgb, var(--knead-surface-raised), #000000 22%)
+		);
+		--knead-surface-desk: color-mix(in srgb, var(--knead-surface-raised), #000000 47%);
+		--knead-surface-muted: var(--knead-host-surface-muted, #2f2f2f);
+		--knead-text: var(--knead-host-text, #ececec);
+		--knead-text-muted: var(--knead-host-text-muted, #b4b4b4);
+		--knead-border: var(--knead-host-border, #4a4a4a);
+		--knead-accent: var(--knead-host-accent, #ececec);
+		--knead-on-accent: var(--knead-host-on-accent, #1a1a1a);
+		--knead-focus: var(--knead-host-focus, #6d9cfe);
+		--knead-tone-neutral-surface: color-mix(in srgb, var(--knead-surface-raised), #ffffff 6%);
+		--knead-tone-stale-surface: color-mix(in srgb, var(--knead-surface-raised), #ffffff 4%);
+	}
+}

@@ -1,0 +1,37 @@
+---
+title: TaskSteps
+description: Where a job is among its steps.
+group: Agent tasks
+notes:
+  label: "The list's name."
+  steps: 'The older form of the steps. It is still required, and `operationSteps` wins over it.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import TaskStepsExample from '../../../components/TaskStepsExample.svelte';
+import source from '../../../components/TaskStepsExample.svelte?raw';
+
+Use `TaskSteps` for a short, known list of steps. For a job with a count, use a [Meter](/parts/meter/).
+
+## Example
+
+<Live source={source} title="TaskStepsExample.svelte" layout="stack">
+	<TaskStepsExample client:load />
+</Live>
+
+Pass `operationSteps`. Each has an `id`, a `label` and a `state`: `done`, `current`, `upcoming`, `held`, `failed` or `cancelled`. `detail` adds a line, such as what it is waiting for. The older `steps` knows only the first three, so pass it an empty list.
+
+The last step being done doesn't mean the job worked. Say that with a [ResultReceipt](/parts/result-receipt/).
+
+## Keyboard
+
+It takes no focus. The steps are for reading, not for going back.
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="TaskSteps" />

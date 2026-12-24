@@ -1,0 +1,25 @@
+---
+// Starlight's theme script, then Knead's root attributes on <html> (AD-14): islands take their
+// theme and motion from the page, with no Svelte ThemeProvider around each one.
+import Default from '@astrojs/starlight/components/ThemeProvider.astro';
+---
+
+<Default><slot /></Default>
+<script is:inline>
+	(() => {
+		const root = document.documentElement;
+		Object.assign(root.dataset, {
+			kneadTheme: '',
+			kneadDesk: '',
+			host: 'standalone',
+			brand: 'linen',
+			density: 'comfortable',
+			character: 'tactile',
+			motion: 'system'
+		});
+		const follow = () => (root.dataset.mode = root.dataset.theme === 'light' ? 'light' : 'dark');
+		follow();
+		// Starlight's theme menu writes data-theme.
+		new MutationObserver(follow).observe(root, { attributeFilter: ['data-theme'] });
+	})();
+</script>

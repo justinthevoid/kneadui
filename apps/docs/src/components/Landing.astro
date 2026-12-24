@@ -1,0 +1,231 @@
+---
+// The rest of the home page, under Hero.astro.
+import { Code } from '@astrojs/starlight/components';
+import HostDemo from '../home/HostDemo.svelte';
+import { partCount } from '../site';
+import LiveActivityExample from './LiveActivityExample.svelte';
+import PlayerQueueExample from './PlayerQueueExample.svelte';
+import TaskStepsExample from './TaskStepsExample.svelte';
+import TemplateList from './TemplateList.astro';
+import TrendCardExample from './TrendCardExample.svelte';
+import WeatherIconExample from './WeatherIconExample.svelte';
+
+const layers = [
+	['Desk', 'The page itself'],
+	['Resting', 'Cards and widgets'],
+	['Raised', 'The one thing that matters now'],
+	['Floating', 'What you opened']
+];
+const connect = `import { connectMcpAppsHost } from '@kneadui/host';
+
+const connection = connectMcpAppsHost({
+	appInfo: { name: 'Print orders', version: '1.0.0' },
+	displayModes: ['fullscreen']
+});
+mount(App, { target: document.body, props: { connection } });`;
+const ask = `Read https://knead.justinthevoid.com/llms.txt, then build
+a settings page for this app with Knead.`;
+---
+
+<div class="landing not-content">
+	<section aria-labelledby="try">
+		<header>
+			<h2 id="try">Try the parts</h2>
+			<p>
+				There are {partCount}, from buttons and tables to a media player and an agent's task steps.
+				These are the real ones.{' '}
+				<a href="/parts/">See them all</a>
+			</p>
+		</header>
+		<div class="bento">
+			<div class="player"><PlayerQueueExample client:load /></div>
+			<div class="knead-example tile" data-layout="stack"><TrendCardExample client:load /></div>
+			<div class="knead-example tile" data-layout="stack"><TaskStepsExample client:load /></div>
+			<div class="knead-example tile" data-layout="stack"><LiveActivityExample client:load /></div>
+			<div class="knead-example tile center" data-layout="stack"><WeatherIconExample client:load /></div>
+		</div>
+	</section>
+
+	<section class="split" aria-labelledby="depth">
+		<header>
+			<h2 id="depth">Depth that says what matters</h2>
+			<p>
+				Knead has four layers, lit from the top left. Higher means closer to you, so a page has an
+				order before anyone reads a word.
+			</p>
+			<p>
+				Things move when their data changes or someone acts, and hold still for people who ask for
+				less motion.{' '}
+				<a href="/guides/motion/">How motion works</a>
+			</p>
+		</header>
+		<ol class="layers">
+			{
+				layers.map(([name, use]) => (
+					<li data-layer={name.toLowerCase()}>
+						<strong>{name}</strong>
+						<span>{use}</span>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section class="split" aria-labelledby="hosts">
+		<header>
+			<h2 id="hosts">One card, wherever it opens</h2>
+			<p>
+				ChatGPT, Claude, Codex and Telegram each allow different things. Knead's parts ask first and
+				take another way when the answer is no, so you write the screen once.
+			</p>
+			<p>
+				Switch hosts and open the menu. The card runs on the stand-ins you can test with too.{' '}
+				<a href="/guides/hosts/">Run inside a host</a>
+			</p>
+			<Code code={connect} lang="ts" title="main.ts" />
+		</header>
+		<div class="knead-example desk"><HostDemo client:load /></div>
+	</section>
+
+	<section aria-labelledby="templates">
+		<header>
+			<h2 id="templates">Start from a whole screen</h2>
+			<p>Give a template your data, and keep the layout, the keyboard and the phone version.</p>
+		</header>
+		<TemplateList />
+	</section>
+
+	<section class="split" aria-labelledby="agents">
+		<header>
+			<h2 id="agents">Your agent can read all of this</h2>
+			<p>
+				Every page is also plain Markdown, listed in <a href="/llms.txt">llms.txt</a>, and{' '}
+				<a href="/reference.json">reference.json</a> has every prop, type and token.
+			</p>
+		</header>
+		<Code code={ask} lang="md" title="Ask your agent" />
+	</section>
+</div>
+
+<style>
+	.landing {
+		display: grid;
+		gap: clamp(5rem, 10vw, 8.5rem);
+		margin-block-start: clamp(5rem, 10vw, 8.5rem);
+	}
+	section {
+		min-inline-size: 0;
+	}
+	section > header {
+		max-inline-size: 40rem;
+		margin-block-end: 2rem;
+	}
+	h2 {
+		color: var(--knead-text);
+		font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+		font-weight: 600;
+		letter-spacing: -0.028em;
+		line-height: 1.1;
+		text-wrap: balance;
+	}
+	header p {
+		margin-block-start: 1rem;
+		color: var(--knead-text-secondary);
+		font-size: 1.0625rem;
+		text-wrap: pretty;
+	}
+	header a {
+		color: var(--knead-text);
+		text-underline-offset: 0.2em;
+	}
+	header :global(.expressive-code) {
+		margin-block-start: 1.5rem;
+	}
+	.split {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem clamp(2rem, 6vw, 5rem);
+		align-items: center;
+	}
+	.split > header {
+		margin-block-end: 1rem;
+	}
+
+	.bento {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.25rem;
+	}
+	.tile {
+		align-content: center;
+		min-inline-size: 0;
+		margin: 0;
+		border: 0;
+		box-shadow: var(--knead-elevation-resting);
+	}
+	.center {
+		justify-items: center;
+	}
+
+	.layers {
+		display: grid;
+		padding: 0;
+		list-style: none;
+	}
+	.layers li {
+		display: flex;
+		flex-direction: column;
+		margin-inline-start: calc(var(--at) * 9%);
+		padding: 1.375rem 1.625rem;
+		border-radius: var(--knead-radius-container);
+		color: var(--knead-text-secondary);
+	}
+	.layers li + li {
+		margin-block-start: -0.875rem;
+	}
+	.layers strong {
+		color: var(--knead-text);
+		font-size: 1.125rem;
+		font-weight: 600;
+	}
+	[data-layer='desk'] {
+		--at: 0;
+		border: 1.5px dashed var(--knead-edit-guide);
+	}
+	[data-layer='resting'] {
+		--at: 1;
+		background: var(--knead-surface-resting);
+		box-shadow: var(--knead-elevation-resting);
+	}
+	[data-layer='raised'] {
+		--at: 2;
+		background: var(--knead-surface-raised);
+		box-shadow: var(--knead-elevation-raised);
+	}
+	[data-layer='floating'] {
+		--at: 3;
+		background: var(--knead-surface-floating);
+		box-shadow: var(--knead-elevation-floating);
+	}
+	.desk {
+		margin: 0;
+		padding: clamp(1.25rem, 3vw, 2.25rem);
+		border: 1.5px dashed var(--knead-edit-guide);
+		background: transparent;
+	}
+
+	@media (min-width: 60rem) {
+		.split {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+		.split > header {
+			margin-block-end: 0;
+		}
+		.bento {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.player {
+			grid-row: span 2;
+		}
+	}
+</style>

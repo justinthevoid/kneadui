@@ -1,0 +1,42 @@
+---
+title: Meter
+description: How much of something there is, or how far along a job is.
+group: Status and feedback
+notes:
+  high: 'Where the high part of the range starts.'
+  highLabel: 'The word for a value that is too high.'
+  low: 'Where the low part of the range ends.'
+  max: 'The top of the range.'
+  min: 'The bottom of the range.'
+  optimum: 'The best value. It decides which end counts as bad.'
+  size: 'How thick the bar is.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import MeterExample from '../../../components/MeterExample.svelte';
+import source from '../../../components/MeterExample.svelte?raw';
+
+It has two kinds. `meter` is a measure in a range, such as ink left. `progress` is a job that ends.
+
+## Example
+
+<Live source={source} title="MeterExample.svelte" layout="stack">
+	<MeterExample client:load />
+</Live>
+
+For a measure, set `low`, `high` and `optimum`, and a value on the wrong side changes its pattern and adds the word High or Low, never colour alone. `valueText` is what people read, such as "12 of 24".
+
+For progress with no known value, leave `value` out. It then shows that work goes on and not how much. A value outside its range counts as unknown too. A full bar only says the count is complete. Say in words whether the job worked.
+
+## Keyboard
+
+It takes no focus.
+
+## In a host
+
+It works the same in every host. The moving bar of unknown progress holds still under reduced motion.
+
+## Reference
+
+<Reference of="Meter" />

@@ -1,0 +1,9 @@
+---
+// A comment from the package's types, or a note: plain words with `code` in backticks.
+interface Props {
+	text: string;
+}
+const parts = Astro.props.text.split(/`([^`]+)`/);
+---
+
+{parts.map((part, index) => (index % 2 ? <code>{part}</code> : part))}

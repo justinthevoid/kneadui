@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Knead showcase stub host</title>
+		<style>
+			html,
+			body {
+				margin: 0;
+				background: #1f1f1f;
+			}
+			#frame {
+				display: block;
+				border: 0;
+			}
+			/* Where a host's message box sits over the frame: the widget must keep its content clear. */
+			#composer {
+				position: absolute;
+				inset-inline-start: 0;
+				display: grid;
+				place-items: center;
+				background: rgb(32 32 32 / 0.55);
+				color: #fff;
+				font:
+					600 14px system-ui,
+					sans-serif;
+				pointer-events: none;
+			}
+		</style>
+	</head>
+	<body>
+		<iframe id="frame" title="Knead showcase" sandbox="allow-scripts"></iframe>
+		<div id="composer" aria-hidden="true">Message box</div>
+		<script type="module" src="./main.ts"></script>
+	</body>
+</html>

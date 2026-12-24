@@ -1,0 +1,41 @@
+---
+title: CodeBlock
+description: Shows raw text exactly as it is, such as JSON or a log.
+group: Content and data
+notes:
+  copyLabel: "The copy button's words."
+  selectLabel: "The select button's words."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import CodeBlockExample from '../../../components/CodeBlockExample.svelte';
+import source from '../../../components/CodeBlockExample.svelte?raw';
+
+Use a `CodeBlock` for text people inspect or copy. To let them change it, use a [TextArea](/parts/text-area/) with `variant="mono"`.
+
+## Example
+
+<Live source={source} title="CodeBlockExample.svelte" layout="stack">
+	<CodeBlockExample client:load />
+</Live>
+
+Spaces and long lines stay as they are, and it scrolls both ways. Select text selects only the code, ready to copy. Pass `oncopy` to add a Copy button. Your app does the copying and says how it went.
+
+It doesn't colour the code.
+
+## Keyboard
+
+| Key            | What it does                           |
+| -------------- | -------------------------------------- |
+| Tab            | Moves to the text, then to its buttons |
+| Arrow keys     | Scrolls the text                       |
+| Enter or Space | Selects the text, or copies it         |
+
+## In a host
+
+It works the same in every host. Where a host blocks the clipboard, Select text still works.
+
+## Reference
+
+<Reference of="CodeBlock" />

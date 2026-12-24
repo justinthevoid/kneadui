@@ -1,0 +1,48 @@
+---
+// A whole template, small: the live example at its wide size, scaled down and out of reach.
+import DashboardExample from './DashboardExample.svelte';
+import HomePreview from '../home/HomePreview.svelte';
+import ReviewDeskExample from './ReviewDeskExample.svelte';
+import SettingsExample from './SettingsExample.svelte';
+
+interface Props {
+	slug: string;
+}
+const name = Astro.props.slug.replace(/^.*\//, '');
+---
+
+<div class="knead-example preview" data-pagefind-ignore inert>
+	<div class="screen" data-template={name}>
+		{name === 'home' && <HomePreview client:load />}
+		{name === 'dashboard' && <DashboardExample client:load height="content" />}
+		{name === 'review-desk' && <ReviewDeskExample client:load height={780} headingLevel={2} />}
+		{name === 'settings' && <SettingsExample client:load />}
+	</div>
+</div>
+
+<style>
+	.preview {
+		position: relative;
+		container-type: inline-size;
+		aspect-ratio: 16 / 10;
+		margin: 0;
+		border: 0;
+		background: var(--knead-surface-desk);
+		box-shadow: var(--knead-elevation-resting);
+		overflow: clip;
+	}
+	/* Always the wide layout, whatever room the preview has: the scale is their ratio. */
+	.screen {
+		--wide: 1280px;
+		position: absolute;
+		inset: 0 auto auto 0;
+		inline-size: var(--wide);
+		zoom: 0.4;
+		zoom: tan(atan2(100cqi, var(--wide)));
+	}
+	.screen[data-template='settings'] {
+		--wide: 800px;
+		box-sizing: border-box;
+		padding: 2.5rem;
+	}
+</style>

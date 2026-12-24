@@ -1,0 +1,37 @@
+---
+title: EmptyState
+description: Says why there is nothing here, and what to do about it.
+group: Status and feedback
+notes:
+  description: 'Why it is empty, and what would change that.'
+  icon: 'A decorative picture above the words.'
+  kind: 'Why there is nothing: none yet, not available, not allowed, or a failure.'
+  title: 'What is missing, in a few words.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import EmptyStateExample from '../../../components/EmptyStateExample.svelte';
+import source from '../../../components/EmptyStateExample.svelte?raw';
+
+Use an `EmptyState` where a list or a view would be. Say what is missing in the title, and offer the way out as a button.
+
+## Example
+
+<Live source={source} title="EmptyStateExample.svelte" layout="stack">
+	<EmptyStateExample client:load />
+</Live>
+
+`kind` changes the look only, so the words have to say the reason too. It never tries again by itself.
+
+## Keyboard
+
+It takes no focus. Tab moves through the buttons you put in `actions`.
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="EmptyState" />

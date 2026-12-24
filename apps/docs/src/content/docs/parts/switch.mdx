@@ -1,0 +1,40 @@
+---
+title: Switch
+description: Turns a setting on or off, once your app confirms it.
+group: Choosing and input
+notes:
+  offLabel: 'The word for off.'
+  onLabel: 'The word for on.'
+  onchange: "Called with the state someone asked for. It isn't shown until your app confirms it."
+  outcome: 'The state your app knows, and whether a change to it is waiting or failed.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import SwitchExample from '../../../components/SwitchExample.svelte';
+import source from '../../../components/SwitchExample.svelte?raw';
+
+Use a `Switch` for a setting that takes effect by itself. For something people submit later, use a [Checkbox](/parts/checkbox/).
+
+## Example
+
+<Live source={source} title="SwitchExample.svelte" layout="stack">
+	<SwitchExample client:load />
+</Live>
+
+It takes an [outcome](/guides/outcomes/). While a change is `pending` the switch stays where it was, says what was asked for and takes no other press. If it `failed`, it shows your reason and can be pressed again.
+
+## Keyboard
+
+| Key            | What it does        |
+| -------------- | ------------------- |
+| Tab            | Moves to it         |
+| Enter or Space | Asks for the change |
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="Switch" />

@@ -1,0 +1,41 @@
+# Publishes a pushed release tag to npm. `bun run release` on main makes the tag.
+#
+# npm trusts this file by name (trusted publishing), so there is no token. The npm environment
+# asks a maintainer to approve each run: Settings, Environments, npm, Required reviewers.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # The checkout keeps the tag as a plain commit; the release script compares the real one.
+      - run: git fetch --force --tags origin
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: bun install --frozen-lockfile
+      - run: node scripts/release.mjs --publish
+      - name: Write the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kind=$([[ "$GITHUB_REF_NAME" == *-* ]] && echo --prerelease || echo --latest)
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --verify-tag --title "Knead ${GITHUB_REF_NAME#v}" --notes "What changed: [core](https://github.com/justinthevoid/kneadui/blob/$GITHUB_REF_NAME/packages/core/CHANGELOG.md), [host](https://github.com/justinthevoid/kneadui/blob/$GITHUB_REF_NAME/packages/host/CHANGELOG.md), [theme](https://github.com/justinthevoid/kneadui/blob/$GITHUB_REF_NAME/packages/theme-knead/CHANGELOG.md)" $kind

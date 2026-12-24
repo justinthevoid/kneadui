@@ -1,0 +1,44 @@
+---
+title: Chip
+description: A small label, a filter that turns on and off, or a choice you can remove.
+group: Choosing and input
+notes:
+  label: 'Its words.'
+  removeLabel: 'The remove button''s name. It is "Remove" and the label unless you change it.'
+  selected: 'Whether it is on, for a chip with `onselect`.'
+  size: 'Its height.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import ChipExample from '../../../components/ChipExample.svelte';
+import source from '../../../components/ChipExample.svelte?raw';
+
+A `Chip` is one of three things, depending on what you pass:
+
+- With only a `label` it is text.
+- With `onselect` it is a toggle. You decide whether `selected` changes.
+- With `onremove` it has a remove button of its own.
+
+## Example
+
+<Live source={source} title="ChipExample.svelte" layout="row">
+	<ChipExample client:load />
+</Live>
+
+A chosen chip shows a check mark. `hideCheck` leaves that out so the chip keeps its width. The accent edge still shows the choice.
+
+## Keyboard
+
+| Key            | What it does                                      |
+| -------------- | ------------------------------------------------- |
+| Tab            | Moves to a toggle or a remove button. Skips text. |
+| Enter or Space | Turns the chip on or off, or removes it           |
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="Chip" />

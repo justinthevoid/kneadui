@@ -1,0 +1,41 @@
+---
+title: Tabs
+description: Switches between panels, one at a time.
+group: Choosing and input
+notes:
+  onchange: "Called with the new tab's `id`."
+  tabs: 'The tabs, in order.'
+  variant: '`pill` fills the chosen tab and `line` underlines it.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import TabsExample from '../../../components/TabsExample.svelte';
+import source from '../../../components/TabsExample.svelte?raw';
+
+Use `Tabs` for a few views of the same thing. For a setting that filters what is on screen, use a [SegmentedControl](/parts/segmented-control/).
+
+## Example
+
+<Live source={source} title="TabsExample.svelte" layout="stack">
+	<TabsExample client:load />
+</Live>
+
+Only the chosen panel is in the page. Name a tab in `keep` to leave its panel there, hidden, so a video or a half-written note survives.
+
+## Keyboard
+
+| Key          | What it does                                                         |
+| ------------ | -------------------------------------------------------------------- |
+| Tab          | Moves to the chosen tab, then into its panel                         |
+| Left, Right  | Moves to the next tab and shows it. They swap in right-to-left text. |
+| Home, End    | Goes to the first or last tab                                        |
+| Enter, Space | With `activation="manual"`, shows the tab in focus                   |
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="Tabs" />

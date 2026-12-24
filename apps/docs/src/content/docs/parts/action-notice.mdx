@@ -1,0 +1,36 @@
+---
+title: ActionNotice
+description: Explains a limit or a problem, with what to do next.
+group: Status and feedback
+notes:
+  description: 'What happened and what it means.'
+  title: 'The problem in a few words.'
+  tone: 'How serious it is. `error` and `warning` also have a mark.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import ActionNoticeExample from '../../../components/ActionNoticeExample.svelte';
+import source from '../../../components/ActionNoticeExample.svelte?raw';
+
+Use an `ActionNotice` in the place a problem affects, and leave it there until it is solved. For a passing result use a [Toast](/parts/toast/).
+
+## Example
+
+<Live source={source} title="ActionNoticeExample.svelte" layout="stack">
+	<ActionNoticeExample client:load />
+</Live>
+
+It doesn't announce itself. If it appears because of something a person just did, put it in an element with `role="alert"`.
+
+## Keyboard
+
+It takes no focus. Tab moves through the buttons you put in `actions`.
+
+## In a host
+
+It works the same in every host.
+
+## Reference
+
+<Reference of="ActionNotice" />

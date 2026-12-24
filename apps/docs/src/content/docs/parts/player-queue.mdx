@@ -1,0 +1,44 @@
+---
+title: PlayerQueue
+description: A music player with its controls and what plays next.
+group: Media
+notes:
+  onintent: 'Called with what someone asked for: play, pause, next, a track, a time, a move or a retry.'
+  onpreview: 'Called with a time while someone drags the bar, and with `null` when they stop.'
+  queueOpen: 'Whether the list is open.'
+  state: 'Everything it shows, from your player.'
+  label: 'Its name. Say which player it is when there are two.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import PlayerQueueExample from '../../../components/PlayerQueueExample.svelte';
+import source from '../../../components/PlayerQueueExample.svelte?raw';
+
+`PlayerQueue` shows a player's state and passes on what people ask for. It plays nothing itself.
+
+## Example
+
+<Live source={source} title="PlayerQueueExample.svelte" layout="stack">
+	<PlayerQueueExample client:load />
+</Live>
+
+Give it one `state` from your player. When someone presses a button, `onintent` tells you what they want. Ask the player, and pass the new state when it answers. Meanwhile put the request in `pending`, and a problem in `error`.
+
+Each entry has its own `id`, apart from the track's `trackId`, so the same track can be in the queue twice. Moving tracks needs a `queueContext` that says it is allowed.
+
+## Keyboard
+
+| Key            | What it does                                      |
+| -------------- | ------------------------------------------------- |
+| Tab            | Moves through the controls, the bar and the list  |
+| Enter or Space | Presses a control, or plays a track from the list |
+| Arrow keys     | On the bar, goes one second back or forward       |
+
+## In a host
+
+It works the same in every host. If the host blocks cover art, the player draws its own.
+
+## Reference
+
+<Reference of="PlayerQueue" />

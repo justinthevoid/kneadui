@@ -1,0 +1,35 @@
+---
+// The exports that belong to no single part, by the page they were given in the reference.
+import { reference } from 'virtual:knead-reference';
+import Definition from './Definition.astro';
+import Words from './Words.astro';
+
+interface Props {
+	of: string;
+	kind?: 'type' | 'function' | 'value';
+}
+const { of, kind } = Astro.props;
+const list = reference.exports.filter((one) => one.page === of && (!kind || one.kind === kind));
+if (!list.length) throw new Error(`<Exports of="${of}">: nothing belongs here.`);
+---
+
+<div class="knead-reference">
+	{
+		list.map((one) => (
+			<section data-public={`export ${one.name}`} id={one.name.toLowerCase()}>
+				<h3>
+					<code>{one.name}</code>
+				</h3>
+				<p class="type">
+					From <code>{one.from.join(', ')}</code>
+				</p>
+				{one.about && (
+					<p>
+						<Words text={one.about} />
+					</p>
+				)}
+				<Definition text={one.text} />
+			</section>
+		))
+	}
+</div>

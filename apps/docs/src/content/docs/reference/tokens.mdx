@@ -1,0 +1,34 @@
+---
+title: Tokens
+description: Every --knead-* custom property, with its value in the house theme.
+---
+
+import Tokens from '../../../reference/Tokens.astro';
+
+Every colour, size, shadow and time in Knead is a CSS custom property. Read them in your own layout, and set them to change how the parts look. The [theming guide](/guides/theming/) says where to set one.
+
+## The theme's tokens
+
+These come from `@kneadui/theme-knead`. A dark value is given where it differs.
+
+<Tokens kind="theme" />
+
+The five starter hues, clay, rose, teal, violet and moss, are colours for projects. You can also [name your own](/guides/theming/#colours-for-projects).
+
+## Yours to set
+
+A part reads these and nothing sets them. Without one, the part uses a default of its own.
+
+<Tokens kind="yours" />
+
+## Core's own
+
+Core sets these: the order things float in, touch sizes and the grain. Leave them as they are.
+
+<Tokens kind="core" />
+
+## Old names
+
+These work until 1.0. Each follows its new token.
+
+<Tokens kind="old" />

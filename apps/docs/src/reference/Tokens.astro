@@ -1,0 +1,65 @@
+---
+// The --knead-* tokens of one kind, each with its value in the theme.
+import { pages, reference } from 'virtual:knead-reference';
+
+interface Props {
+	/** `theme` has values from the theme, `yours` are hooks nothing sets, `core` are core's own. */
+	kind: 'theme' | 'yours' | 'core' | 'old';
+}
+const { kind } = Astro.props;
+type Token = (typeof reference.tokens)[number];
+const kindOf = (token: Token) =>
+	token.old ? 'old' : token.theme ? 'theme' : token.structure ? 'core' : 'yours';
+const tokens = reference.tokens.filter((token) => kindOf(token) === kind);
+const values = (token: Token) =>
+	token.old
+		? []
+		: [
+				['', token.light],
+				['Dark', token.dark]
+			].filter((value): value is [string, string] => Boolean(value[1]));
+---
+
+<div class="knead-reference">
+	<ul class="tokens">
+		{
+			tokens.map((token) => (
+				<li id={token.name.slice(2)} data-public={`token ${token.name}`}>
+					<p class="name">
+						<code>{token.name}</code>
+					</p>
+					<div>
+						{token.old && !token.replacement && <p>No new name yet.</p>}
+						{token.old && token.replacement && (
+							<p>
+								Use{' '}
+								<a href={`#${token.replacement.slice(2)}`}>
+									<code>{token.replacement}</code>
+								</a>
+							</p>
+						)}
+						{values(token).map(([mode, value]) => (
+							<p class="value">
+								{/^#[\da-f]{3,8}$/i.test(value) && (
+									<span class="swatch" style={`--swatch: ${value}`} data-dark={mode ? '' : undefined} />
+								)}
+								{mode} <code>{value}</code>
+							</p>
+						))}
+						{!token.theme && token.usedBy.length > 0 && (
+							<p>
+								Read by{' '}
+								{token.usedBy.map((name, at) => (
+									<>
+										{at > 0 && ', '}
+										<a href={pages.components[name]}>{name}</a>
+									</>
+								))}
+							</p>
+						)}
+					</div>
+				</li>
+			))
+		}
+	</ul>
+</div>

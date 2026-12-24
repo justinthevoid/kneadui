@@ -1,0 +1,46 @@
+---
+title: Select
+description: Picks one option from a list that opens.
+group: Choosing and input
+notes:
+  onchange: "Called with the option someone chose. It isn't shown until your app confirms it."
+  options: 'What to choose from.'
+  outcome: 'The value your app knows, and whether a change to it is waiting or failed.'
+  placeholder: 'What it says with nothing chosen.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import SelectExample from '../../../components/SelectExample.svelte';
+import source from '../../../components/SelectExample.svelte?raw';
+
+Use a `Select` when there are more options than fit on screen. With a few, a [SegmentedControl](/parts/segmented-control/) or [RadioGroup](/parts/radio-group/) shows them all.
+
+## Example
+
+<Live source={source} title="SelectExample.svelte" layout="stack">
+	<SelectExample client:load />
+</Live>
+
+It takes an [outcome](/guides/outcomes/), not a plain value. While a change is `pending` it still shows the old value, says what was asked for, and takes no other choice. If it `failed`, it shows your reason and lets people try again. For a choice that is only local, pass `confirmed` at once.
+
+An empty string means nothing is chosen. A saved value that is no longer an option still shows, marked as unavailable.
+
+## Keyboard
+
+| Key                  | What it does                             |
+| -------------------- | ---------------------------------------- |
+| Enter, Space or Down | Opens the list                           |
+| Up, Down             | Moves between options                    |
+| Home, End            | Goes to the first or last option         |
+| Letters              | Goes to the option that starts with them |
+| Enter                | Chooses the option                       |
+| Escape               | Closes the list and changes nothing      |
+
+## In a host
+
+Where a host allows no floating panels, and inside a dialog, the list opens in the page under the field.
+
+## Reference
+
+<Reference of="Select" />

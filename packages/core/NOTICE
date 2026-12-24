@@ -1,0 +1,15 @@
+Knead UI
+Copyright (c) 2026 justinthevoid
+
+Package: @kneadui/core
+Source: https://github.com/justinthevoid/kneadui
+
+Knead's own code is under the MIT license, in LICENSE beside this notice.
+
+This package also carries files from other projects (the Figtree font, Meteocons
+icons and the Menu and Tooltip ported from shadcn-svelte). licenses/ holds their
+license texts.
+
+THIRD_PARTY_LICENSES.md lists every package and file from others that a Knead
+release depends on or carries, with its license text, and the peers the app
+installs. The same list ships in every @kneadui package of a release.

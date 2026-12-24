@@ -1,0 +1,40 @@
+---
+title: ScrollArea
+description: A region of a set size whose content scrolls inside it.
+group: Content and data
+notes:
+  children: 'The content.'
+  orientation: 'Which way it scrolls.'
+  viewportRef: 'The element that scrolls, bindable.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import ScrollAreaExample from '../../../components/ScrollAreaExample.svelte';
+import source from '../../../components/ScrollAreaExample.svelte?raw';
+
+Use a `ScrollArea` for a long list inside a panel or a card. Give it a `maxHeight`, or a height from your own layout.
+
+## Example
+
+<Live source={source} title="ScrollAreaExample.svelte" layout="stack">
+	<ScrollAreaExample client:load />
+</Live>
+
+`label` names the region, since the keyboard stops on it. The scroll bars lie over the content, so leave some room at the edge.
+
+## Keyboard
+
+| Key                            | What it does             |
+| ------------------------------ | ------------------------ |
+| Tab                            | Moves to the region      |
+| Arrow keys, Page Up, Page Down | Scrolls it               |
+| Home, End                      | Goes to the start or end |
+
+## In a host
+
+It works the same in every host. Don't use one in a `WidgetBoard` tile. Open the full list in a panel instead.
+
+## Reference
+
+<Reference of="ScrollArea" />

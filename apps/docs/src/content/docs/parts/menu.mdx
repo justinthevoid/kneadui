@@ -1,0 +1,46 @@
+---
+title: Menu
+description: A list of actions behind a button.
+group: Actions and overlays
+notes:
+  'Menu.open': 'Whether it is open. Bind it to open or close it from your app.'
+  'MenuItem.children': "The item's words."
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import MenuExample from '../../../components/MenuExample.svelte';
+import source from '../../../components/MenuExample.svelte?raw';
+
+Use a `Menu` for actions that don't need to be on screen all the time. To pick a value and keep showing it, use a [Select](/parts/select/).
+
+## Example
+
+<Live source={source} title="MenuExample.svelte" layout="row">
+	<MenuExample client:load />
+</Live>
+
+Put `MenuItem`s inside, with a `MenuSeparator` between groups. For a few choices where one is on, give each item `checked` and wrap them in an element with `role="group"` and a name. `tone="danger"` marks one that destroys something. Its colour is only a hint, so say it in words too.
+
+An item reports a choice through `onSelect`. The menu doesn't know what happened after that.
+
+## Keyboard
+
+| Key                  | What it does                                    |
+| -------------------- | ----------------------------------------------- |
+| Enter, Space or Down | Opens it, on the first item                     |
+| Up, Down             | Moves between items and skips the disabled ones |
+| Home, End            | Goes to the first or last item                  |
+| A letter             | Goes to the next item that starts with it       |
+| Enter or Space       | Chooses the item and closes the menu            |
+| Escape               | Closes it, and gives focus back to the button   |
+
+## In a host
+
+Without floating panels, the list opens in the page, after its button. The keys are the same.
+
+## Reference
+
+<Reference of="Menu" named />
+<Reference of="MenuItem" named />
+<Reference of="MenuSeparator" named />

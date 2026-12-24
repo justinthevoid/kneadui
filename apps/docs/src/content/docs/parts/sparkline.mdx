@@ -1,0 +1,32 @@
+---
+title: Sparkline
+description: The shape of a short history, with no axes.
+group: Content and data
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import SparklineExample from '../../../components/SparklineExample.svelte';
+import source from '../../../components/SparklineExample.svelte?raw';
+
+Use a `Sparkline` beside a number, as a hint at how it got there. [TrendCard](/parts/trend-card/) has one built in. When people need to read values, draw a real chart.
+
+## Example
+
+<Live source={source} title="SparklineExample.svelte" layout="stack">
+	<SparklineExample client:load />
+</Live>
+
+Pass `points` oldest first and a `label` that says what they cover. The line runs between the lowest and highest point, evenly spaced, so gaps in time don't show. `dashed` marks a history that is out of date.
+
+## Keyboard
+
+It takes no focus.
+
+## In a host
+
+It works the same in every host. The line draws itself once. Reduced motion fades it in, and no motion shows it at once.
+
+## Reference
+
+<Reference of="Sparkline" />

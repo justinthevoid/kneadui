@@ -1,0 +1,83 @@
+---
+title: Dashboard
+description: A whole screen of number and table tiles, sized from the host.
+tableOfContents: false
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import DashboardExample from '../../../components/DashboardExample.svelte';
+import source from '../../../components/DashboardExample.svelte?raw';
+
+Use `Dashboard` when a screen's job is to show how things stand: a few numbers, then the lists behind them. It lays the tiles out for its container and keeps them clear of whatever the host puts over the bottom.
+
+## Example
+
+<Live source={source} title="WeekDashboard.svelte" layout="fill">
+	<DashboardExample client:load height="content" />
+</Live>
+
+The example is live, on the built package. Its numbers are made up.
+
+To start from it, save it as a component and replace the sample data. Import `@kneadui/core/structure.css` and `@kneadui/theme-knead/theme.css` once in the app, and put the screen in the app's `ThemeProvider`. The [install guide](/guides/install/) shows how.
+
+## Tiles
+
+Each tile has a stable `id`, a `content` snippet and an optional `span`.
+
+| Span                | Wide, from 960px     | Narrow                                 |
+| ------------------- | -------------------- | -------------------------------------- |
+| `quarter` (default) | A quarter of the row | Half the row, or all of it below 352px |
+| `half`              | Half the row         | The whole row                          |
+| `full`              | The whole row        | The whole row                          |
+
+Put one part in each tile, one that draws its own surface: a `TrendCard` with `layout="tile"` for a number, or a `Card` around a `Table`. The template draws no surface itself. Data never reorders the tiles, though a row grows when its content needs the height.
+
+## Detail
+
+Give a tile a `detail` when there is more behind it. A button appears in the tile's corner, and one detail is open at a time. The Revenue tile above has one.
+
+```svelte
+const tiles: DashboardTile[] = [
+	{ id: 'revenue', content: revenue, detail: { label: 'Revenue by day', content: byDay } },
+	{ id: 'orders', content: orders, detail: { label: 'Sources', content: sources, panel: 'popover' } }
+];
+```
+
+| Where                          | What opens                                        |
+| ------------------------------ | ------------------------------------------------- |
+| Wide                           | A drawer at the side, or the popover if you asked |
+| A phone, under 640px           | The bottom drawer, for both                       |
+| A host without floating panels | A region in place, under the tile's row, for both |
+
+`label` names the button and heads the detail. Focus moves into the detail, and back to the tile when it closes. New data never closes it. If its tile goes, it closes. Bind `openTile` to open or close one from the app: it holds the tile's `id`, or `null`. `onOpenTileChange` reports changes made on the screen.
+
+`TrendCard` and `Card` keep their first line clear of the button. Other content has to leave its top end corner free.
+
+## Height
+
+| `height`         | The least height it takes                                                                     |
+| ---------------- | --------------------------------------------------------------------------------------------- |
+| `host` (default) | The host's container, less the inset at the bottom. For a dashboard that is the whole screen. |
+| `content`        | Only what the tiles need. For a dashboard inside a longer page, like the one above.           |
+| A number         | That many pixels. For a dashboard under a bar or tabs.                                        |
+
+When the tiles need more than the height, the page scrolls and the last tile still clears the inset. Pass `reserveBottomInset={false}` when a surrounding shell already leaves room for it.
+
+For a board whose widgets shrink to fit without scrolling, use [WidgetBoard](/parts/widget-board/) instead.
+
+## Keyboard
+
+| Key            | What it does                                          |
+| -------------- | ----------------------------------------------------- |
+| Tab            | Moves through the header, the tiles and their buttons |
+| Enter or Space | On a tile's corner button, opens or closes its detail |
+| Escape         | Closes the detail, and gives focus back to its button |
+
+## In a host
+
+It fills the host's container and ends above whatever the host covers at the bottom. Without floating panels, a detail opens in the page under its tile's row, as the table above says. The width it reads is its own, so it also works in part of a page.
+
+## Reference
+
+<Reference of="Dashboard" />

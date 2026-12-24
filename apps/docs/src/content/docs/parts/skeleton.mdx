@@ -1,0 +1,37 @@
+---
+title: Skeleton
+description: A still shape that holds the place of content on its way.
+group: Status and feedback
+notes:
+  height: 'Its height, as a CSS length.'
+  lines: 'How many lines to draw.'
+  variant: 'The shape: lines of text, a block or a circle.'
+  width: 'Its width, as a CSS length.'
+---
+
+import Live from '../../../reference/Live.astro';
+import Reference from '../../../reference/Reference.astro';
+import SkeletonExample from '../../../components/SkeletonExample.svelte';
+import source from '../../../components/SkeletonExample.svelte?raw';
+
+Use a `Skeleton` when you know the shape of what is coming. Make it about the same size, so nothing jumps when the content arrives.
+
+## Example
+
+<Live source={source} title="SkeletonExample.svelte" layout="stack">
+	<SkeletonExample client:load />
+</Live>
+
+It is silent unless you give it a `label`, which is announced once. With several on screen, label one and leave the rest silent.
+
+## Keyboard
+
+It takes no focus.
+
+## In a host
+
+It works the same in every host. It shimmers once as it appears, and holds still under reduced motion.
+
+## Reference
+
+<Reference of="Skeleton" />
