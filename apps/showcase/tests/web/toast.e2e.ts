@@ -248,9 +248,11 @@ test('a host placement change retains focused action and remaining countdown', a
 	await expect(log(page)).toBeEmpty();
 	await page.getByRole('button', { name: 'Republish' }).focus();
 	await page.mouse.move(0, 0);
-	await page.clock.runFor(4900);
+	// Short of the 5 seconds left by more than a slow browser spends between these steps, because
+	// the clock also runs by itself.
+	await page.clock.runFor(3500);
 	await expect(log(page)).toBeEmpty();
-	await page.clock.runFor(200);
+	await page.clock.runFor(1600);
 	await expect(log(page)).toHaveText('save: timeout');
 });
 

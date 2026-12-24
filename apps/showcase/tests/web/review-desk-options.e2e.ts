@@ -421,10 +421,11 @@ test('in `fill` a vertical wheel moves the thumbnails sideways, except with Ctrl
 			init
 		);
 	expect(await wheel({ deltaY: 120, ctrlKey: true }), 'zoom is not prevented').toBe(true);
-	expect(await wheel({ deltaX: 120, deltaY: 10 }), 'sideways is the browser’s').toBe(true);
 	expect(await left()).toBe(from + 240);
 	await film.evaluate((element) => (element.scrollLeft = element.scrollWidth));
 	expect(await wheel({ deltaY: 120 }), 'the end lets go').toBe(true);
+	// Last, because Safari scrolls for a made-up sideways wheel too.
+	expect(await wheel({ deltaX: 120, deltaY: 10 }), 'sideways is the browser’s').toBe(true);
 
 	// Anywhere else the page may want the wheel.
 	await open(page, 390, 844, { fit: 'host' });

@@ -70,11 +70,15 @@ async function sizes(page: Page) {
 	return { ...inFrame, reported };
 }
 
-/** Waits until the frame has reported its document height and the host has sized it to that. */
-async function settled(page: Page) {
+/**
+ * Waits until the frame has reported its document height and the host has sized it to that. The
+ * frame is also settled just before it reacts, so `from` waits for a height other than that one.
+ */
+async function settled(page: Page, from?: number) {
 	await expect
 		.poll(async () => {
 			const now = await sizes(page);
+			if (now.document === from) return false;
 			return now.reported === now.document && now.viewport === now.document && now.scrolled === 0;
 		})
 		.toBe(true);
@@ -120,7 +124,7 @@ for (const host of ['chatgpt', 'codex', 'bare'] as const) {
 			name: 'A Knead popover'
 		});
 		await expect(dialog).toBeVisible();
-		const open = await settled(page);
+		const open = await settled(page, closed.document);
 		expect(open.document).toBeGreaterThan(closed.document);
 		await expect.poll(() => floatingInside(page)).toBe(true);
 		// Opened below its trigger: the frame grew rather than the popover flipping above.
@@ -140,7 +144,7 @@ for (const host of ['chatgpt', 'codex', 'bare'] as const) {
 
 		await page.keyboard.press('Escape');
 		await expect(dialog).toBeHidden();
-		const shut = await settled(page);
+		const shut = await settled(page, open.document);
 		expect(shut.document).toBe(closed.document);
 	});
 }
@@ -162,7 +166,7 @@ for (const query of ['host=claude', 'host=codex', 'host=chatgpt&mode=inline&mode
 		const dialog = root.getByRole('dialog', { name: 'A Knead popover' });
 		await expect(dialog).toBeVisible();
 		await expect(frame.locator('[data-knead="portal"] *')).toHaveCount(0);
-		const open = await settled(page);
+		const open = await settled(page, closed.document);
 		expect(open.document).toBeGreaterThan(closed.document);
 		await entered(dialog);
 		if (query === 'host=claude')
@@ -170,7 +174,7 @@ for (const query of ['host=claude', 'host=codex', 'host=chatgpt&mode=inline&mode
 
 		await frame.getByRole('button', { name: 'Close' }).click();
 		await expect(dialog).toBeHidden();
-		expect((await settled(page)).document).toBe(closed.document);
+		expect((await settled(page, open.document)).document).toBe(closed.document);
 	});
 
 test('the Button card shows each variant, size and state', async ({ page }) => {

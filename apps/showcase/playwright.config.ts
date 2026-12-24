@@ -26,6 +26,9 @@ export default defineConfig({
 	fullyParallel: false,
 	workers: 1,
 	retries: 0,
+	// Playwright's WebKit can take seconds over one redraw on Linux, so it gets longer.
+	timeout: browser === 'webkit' ? 90_000 : 30_000,
+	expect: { timeout: browser === 'webkit' ? 15_000 : 5000 },
 	reporter: 'list',
 	use: {
 		baseURL: `http://127.0.0.1:${testPort}`,
