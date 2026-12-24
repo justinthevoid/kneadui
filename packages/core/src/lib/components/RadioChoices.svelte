@@ -87,8 +87,9 @@
 	}
 
 	/**
-	 * Manual activation only: moves focus without choosing. Bits UI has no such option, and its own
-	 * arrow handling chooses once a value is set. Returns whether the key was a navigation key.
+	 * Moves focus without choosing, which is all manual activation wants. Bits UI has no such
+	 * option, and its own arrow handling chooses once a value is set. Returns whether the key was a
+	 * navigation key.
 	 */
 	function moveFocus(event: KeyboardEvent, from: ChoiceOption) {
 		if (event.ctrlKey || event.metaKey || event.altKey) return false;
@@ -106,6 +107,16 @@
 		event.preventDefault();
 		group?.querySelectorAll<HTMLElement>('input[type="radio"], [role="radio"]').item(next)?.focus();
 		return true;
+	}
+
+	/**
+	 * Arrows choose as they move, as native radios do. Safari's own stop at either end instead of
+	 * going round, so every browser gets the same handling.
+	 */
+	function moveChoice(event: KeyboardEvent, from: ChoiceOption) {
+		if (!event.key.startsWith('Arrow') || !moveFocus(event, from)) return;
+		const root = (event.currentTarget as HTMLElement).getRootNode() as Document | ShadowRoot;
+		(root.activeElement as HTMLElement | null)?.click();
 	}
 </script>
 
@@ -181,7 +192,7 @@
 											event.preventDefault();
 											event.currentTarget.click();
 										}
-									: undefined}
+									: (event) => moveChoice(event, option)}
 								onchange={() => select(option.value)}
 							/>
 							{@render choiceVisual(option, checked)}

@@ -258,6 +258,7 @@ test('host colors and forced colors preserve visible focus and error boundaries'
 });
 
 test('touch-sized named step buttons operate on a mobile-like context', async ({ browser }) => {
+	test.skip(browser.browserType().name() === 'firefox', 'Playwright’s Firefox has no phone mode');
 	const context = await browser.newContext({
 		viewport: { width: 390, height: 844 },
 		hasTouch: true,

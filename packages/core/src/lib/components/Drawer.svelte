@@ -489,6 +489,7 @@
 			cursor: grab;
 			/* The grip is the drag's input: the browser neither scrolls nor selects from it. */
 			touch-action: none;
+			-webkit-user-select: none;
 			user-select: none;
 		}
 		[data-dragging] > .grip {

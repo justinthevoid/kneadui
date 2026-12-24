@@ -82,6 +82,7 @@
 			background: var(--knead-surface-muted, Canvas);
 			border: 1px solid var(--knead-border, GrayText);
 			border-radius: var(--knead-radius-inner, 0.5rem);
+			-webkit-user-select: text;
 			user-select: text;
 		}
 

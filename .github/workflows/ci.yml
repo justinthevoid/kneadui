@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -40,12 +41,14 @@ jobs:
           node --test scripts/*.test.mjs
 
   browser:
-    name: Browser tests (${{ matrix.shard }} of 4)
+    name: ${{ matrix.browser }} tests (${{ matrix.shard }} of 4)
+    # A private repository pays for its minutes, so there Safari's engine and Firefox run only by hand.
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
+        browser: ${{ fromJSON((github.event.repository.private && github.event_name != 'workflow_dispatch') && '["chromium"]' || '["chromium", "firefox", "webkit"]') }}
         shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
@@ -56,15 +59,17 @@ jobs:
         with:
           node-version: 26
       - run: bun install --frozen-lockfile
-      - run: bun x playwright install --with-deps chromium
+      - run: bun x playwright install --with-deps ${{ matrix.browser }}
         working-directory: apps/showcase
       - run: bun run build
       - run: bun run build:harness
         working-directory: apps/showcase
       - run: bun x playwright test --shard=${{ matrix.shard }}/4
         working-directory: apps/showcase
+        env:
+          KNEAD_BROWSER: ${{ matrix.browser }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: browser-tests-${{ matrix.shard }}
+          name: ${{ matrix.browser }}-tests-${{ matrix.shard }}
           path: apps/showcase/test-results

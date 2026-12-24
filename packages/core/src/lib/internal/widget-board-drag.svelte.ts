@@ -216,7 +216,7 @@ export function useBoardDrag(options: BoardDragOptions): BoardDrag {
 		reflow.settle(slot);
 		shift = { x: 0, y: 0 };
 		scrolled = 0;
-		dwell = createDwell(motion.values(slot).reflowDwell);
+		dwell = createDwell(motion.values(slot).reflowDwell, lead);
 		order ??= slotsOf().map((each) => each.dataset.boardSlot!);
 		lifted = { id, height: slot.offsetHeight };
 		swallow = true;
@@ -357,6 +357,13 @@ export function useBoardDrag(options: BoardDragOptions): BoardDrag {
 		);
 	}
 
+	const slotIdAt = (target: EventTarget | null) =>
+		target instanceof Element
+			? target.closest<HTMLElement>('[data-board-slot]')?.dataset.boardSlot
+			: undefined;
+	/** The menu key went down and no contextmenu event has answered it yet. */
+	let menuKey = false;
+
 	const attach: Attachment<HTMLElement> = (area) => {
 		const view = area.ownerDocument.defaultView!;
 		const stop = new AbortController();
@@ -375,15 +382,45 @@ export function useBoardDrag(options: BoardDragOptions): BoardDrag {
 		area.addEventListener(
 			'contextmenu',
 			(event) => {
+				menuKey = false;
 				if (press) return event.preventDefault();
-				const id =
-					event.target instanceof Element &&
-					event.target.closest<HTMLElement>('[data-board-slot]')?.dataset.boardSlot;
+				const id = slotIdAt(event.target);
 				if (!id) return;
 				const { button, ctrlKey, clientX: x, clientY: y } = event;
 				// The menu key and Shift+F10 send it too, with no button.
 				if (options.onmenu(id, button === 2 || ctrlKey ? { x, y } : undefined))
 					event.preventDefault();
+			},
+			{ signal }
+		);
+		// Safari sends no contextmenu for the menu key or Shift+F10. Where none has come by the time
+		// the key is up, the key asks for the menu itself.
+		area.addEventListener(
+			'keydown',
+			(event) => {
+				menuKey = event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey);
+			},
+			{ signal }
+		);
+		area.addEventListener(
+			'keyup',
+			(event) => {
+				if (!menuKey || (event.key !== 'ContextMenu' && event.key !== 'F10')) return;
+				const id = slotIdAt(event.target);
+				// Windows sends it right after this event.
+				setTimeout(() => {
+					if (!menuKey || signal.aborted) return;
+					menuKey = false;
+					if (!id || press || !options.onmenu(id)) return;
+					// One that comes after all must not put the browser's own menu over this one.
+					const late = new AbortController();
+					setTimeout(() => late.abort(), 300);
+					view.addEventListener('contextmenu', (event) => event.preventDefault(), {
+						capture: true,
+						once: true,
+						signal: late.signal
+					});
+				});
 			},
 			{ signal }
 		);

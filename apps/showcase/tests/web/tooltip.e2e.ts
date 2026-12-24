@@ -147,8 +147,9 @@ for (const motion of ['system', 'reduced', 'none'] as const) {
 			let count = 0;
 			let duration = 0;
 			const properties = new Set<string>();
-			for (let i = 0; i < 8; i++) {
-				await new Promise(requestAnimationFrame);
+			for (let i = 0; i < 9; i++) {
+				// First before any frame: a slow browser can take longer over one than the fade lasts.
+				await new Promise<unknown>((next) => (i ? requestAnimationFrame(next) : setTimeout(next)));
 				for (const animation of document.querySelector('[role="tooltip"]')?.getAnimations() ?? []) {
 					if (animation.playState !== 'running') continue;
 					count++;

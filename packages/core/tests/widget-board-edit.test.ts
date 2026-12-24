@@ -67,6 +67,14 @@ test('what slides under the pointer is no target until the pointer has left it',
 	assert.equal(dwell.at('c', 1030), 'c');
 });
 
+test('the place that never slides counts even when the pointer gets there before the next frame', () => {
+	const dwell = createDwell(110, 'lead');
+	dwell.at('b', 0);
+	assert.equal(dwell.at('b', 110), 'b');
+	assert.equal(dwell.at('lead', 120), undefined);
+	assert.equal(dwell.at('lead', 230), 'lead');
+});
+
 test('the edges scroll within 64px, faster the nearer', () => {
 	assert.equal(edgeScroll(400, 0, 800), 0);
 	assert.equal(edgeScroll(64, 0, 800), 0);

@@ -92,8 +92,11 @@ const watchOpening = (page: Page, id: string, selector: string): Promise<Running
 			let most = 0;
 			let longest = 0;
 			const properties = new Set<string>();
-			for (let frame = 0; frame < 8; frame++) {
-				await new Promise(requestAnimationFrame);
+			for (let frame = 0; frame < 9; frame++) {
+				// First before any frame: a slow browser can take longer over one than the fade lasts.
+				await new Promise<unknown>((next) =>
+					frame ? requestAnimationFrame(next) : setTimeout(next)
+				);
 				const running = (document.querySelector(selector)?.getAnimations() ?? []).filter(
 					(animation) => animation.playState === 'running'
 				);

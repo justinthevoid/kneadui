@@ -478,7 +478,11 @@ test('text at twice the size stacks the board instead of cutting it off', async 
 	expect((await faults(page)).cut).toEqual([]);
 });
 
-test('widgets show even when the page gets no frames to play their entrance', async ({ page }) => {
+test('widgets show even when the page gets no frames to play their entrance', async ({
+	page,
+	browserName
+}) => {
+	test.skip(browserName !== 'chromium', 'Uses Chrome’s DevTools protocol');
 	await page.setViewportSize({ width: 1992, height: 996 });
 	await page.goto(
 		'/consumer/widget-board?host=chatgpt&width=1992&height=996&motion=system&loading=on'

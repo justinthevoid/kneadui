@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
+import { onPageError } from '../page-errors.ts';
 
 // Core's WeatherIcon on /consumer/weather-icon, which uses only the built package
 // (@kneadui/core/weather and @kneadui/core/weather/icons/<condition>): Meteocons' line icons play
@@ -11,7 +12,7 @@ let outside: string[] = [];
 test.beforeEach(async ({ page, baseURL }) => {
 	errors = [];
 	outside = [];
-	page.on('pageerror', (error) => errors.push(error.message));
+	onPageError(page, (message) => errors.push(message));
 	page.on('console', (message) => {
 		if (message.type() === 'error' || /hydration/i.test(message.text())) {
 			errors.push(message.text());
@@ -81,12 +82,11 @@ test('on arrival it plays three cycles, then rests with nothing running', async 
 	await expect(cloudy).toHaveAttribute('data-state', 'playing');
 	await listen(page, 'labelled');
 	// cloudy's one animation is a 3s loop: two repeats, then its end, then the resting frame.
-	await expect
-		.poll(() => log(page).then((entries) => entries.map((entry) => entry.type)), {
-			timeout: 15_000
-		})
-		.toEqual(['repeatEvent', 'repeatEvent', 'endEvent']);
-	await expect(cloudy).toHaveAttribute('data-state', 'resting');
+	// The end and the resting frame are due at once, and Firefox draws the frame first.
+	await expect(cloudy).toHaveAttribute('data-state', 'resting', { timeout: 15_000 });
+	const played = (await log(page)).map((entry) => entry.type);
+	expect(played.slice(0, 2)).toEqual(['repeatEvent', 'repeatEvent']);
+	expect(['endEvent', undefined]).toContain(played[2]);
 	await expect(animations(cloudy)).toHaveCount(0);
 	// It stays at rest: no new play starts on its own.
 	await page.waitForTimeout(1500);

@@ -316,6 +316,7 @@ test('on a touch phone every target in the lead is at least 44px high', async ({
 	browser,
 	baseURL
 }) => {
+	test.skip(browser.browserType().name() === 'firefox', 'Playwright’s Firefox has no phone mode');
 	const context = await browser.newContext({ baseURL, hasTouch: true, isMobile: true });
 	try {
 		const page = await context.newPage();

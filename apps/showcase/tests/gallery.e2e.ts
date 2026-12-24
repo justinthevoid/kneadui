@@ -9,6 +9,7 @@ import { catalog } from '../widget/catalog.ts';
 import { fullPreviewFrame, fullPreviewViewport, fullPreviewQuery } from './full-preview-frame.ts';
 import { origin, serveBuilt } from './serve.ts';
 import type {} from './harness/window.d.ts';
+import { onPageError } from './page-errors.ts';
 
 const evidence = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../evidence');
 
@@ -18,7 +19,7 @@ let pageErrors: string[] = [];
 test.beforeEach(async ({ context, page }) => {
 	({ outside } = await serveBuilt(context));
 	pageErrors = [];
-	page.on('pageerror', (error) => pageErrors.push(error.message));
+	onPageError(page, (message) => pageErrors.push(message));
 });
 
 test.afterEach(() => {
@@ -284,7 +285,7 @@ test("every part's panel shows each catalog state, captioned, in catalog order",
 	page
 }) => {
 	// Opens every part's panel in turn, so it grows with the catalog.
-	test.setTimeout(120_000);
+	test.setTimeout(300_000);
 	await page.setViewportSize({ width: 2000, height: 1010 });
 	const { frame } = await openGallery(page, 'host=chatgpt');
 	for (const part of catalog) {

@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
+import { onPageError } from '../page-errors.ts';
 
 // Core's Icon on /consumer/icon, which uses only the built package (@kneadui/core/icon) with
 // Lucide and Moving Icons imported one icon at a time: silent unless labelled, and an animated
@@ -22,7 +23,7 @@ let errors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
 	errors = [];
-	page.on('pageerror', (error) => errors.push(error.message));
+	onPageError(page, (message) => errors.push(message));
 	page.on('console', (message) => {
 		if (message.type() === 'error' || /hydration/i.test(message.text())) {
 			errors.push(message.text());

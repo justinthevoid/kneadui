@@ -70,6 +70,7 @@
 			color: var(--knead-text, CanvasText);
 			font-size: var(--knead-type-meta-size, 0.875rem);
 			overflow-wrap: anywhere;
+			-webkit-user-select: text;
 			user-select: text;
 		}
 

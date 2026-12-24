@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { origin, serveBuilt } from './serve.ts';
 import { fullPreviewViewport, fullPreviewQuery } from './full-preview-frame.ts';
 import type {} from './harness/window.d.ts';
+import { onPageError } from './page-errors.ts';
 
 const evidence = path.resolve(
 	path.dirname(fileURLToPath(import.meta.url)),
@@ -23,7 +24,7 @@ let pageErrors: string[] = [];
 test.beforeEach(async ({ context, page }) => {
 	({ outside } = await serveBuilt(context));
 	pageErrors = [];
-	page.on('pageerror', (error) => pageErrors.push(error.message));
+	onPageError(page, (message) => pageErrors.push(message));
 });
 
 test.afterEach(() => {
@@ -600,6 +601,7 @@ async function amplify(page: Page, png: Buffer): Promise<Buffer> {
 test('evidence: the ChatGPT stand-in, every tab, light and dark, desktop and phone', async ({
 	page
 }) => {
+	test.slow();
 	mkdirSync(evidence, { recursive: true });
 	const sizes = [
 		{ width: 1992, height: 996, viewport: { width: 2000, height: 1010 } },
@@ -685,6 +687,7 @@ const lookIcons = [
 test("the Look tab's Icons section shows DESIGN.md's eight icons; the gallery an Icon tile", async ({
 	page
 }) => {
+	test.slow();
 	mkdirSync(iconEvidence, { recursive: true });
 	await page.setViewportSize({ width: 2000, height: 1010 });
 	const widget = await openLook(page, 'host=chatgpt&theme=light');
@@ -941,10 +944,15 @@ test("the Look tab's Type section reads DESIGN.md's roles, corners and Figtree o
 		const section = frame.locator('[data-look-section="type"]');
 		await expect(section.getByRole('heading', { name: 'Type and corners' })).toBeVisible();
 		for (const [role, px] of Object.entries(expected[size]))
-			await expect(section.locator(`[data-look-role="${role}"]`), `${size} ${role}`).toHaveCSS(
-				'font-size',
-				px
-			);
+			await expect
+				.poll(
+					() =>
+						section
+							.locator(`[data-look-role="${role}"]`)
+							.evaluate((element) => parseFloat(getComputedStyle(element).fontSize)),
+					{ message: `${size} ${role}` }
+				)
+				.toBeCloseTo(parseFloat(px), 1);
 		await expect(section.locator('[data-look-role="number-l"]')).toHaveCSS(
 			'font-variant-numeric',
 			'tabular-nums'
@@ -975,7 +983,7 @@ test("the Look tab's Type section reads DESIGN.md's roles, corners and Figtree o
 		const family = await section
 			.locator('[data-look-role="body"]')
 			.evaluate((node) => getComputedStyle(node).fontFamily);
-		expect(family.startsWith('Figtree')).toBe(true);
+		expect(family.replace(/^['"]/, '').startsWith('Figtree')).toBe(true);
 		await section.evaluate((node) => node.scrollIntoView({ block: 'start' }));
 		await section.screenshot({ path: path.join(colourEvidence, `look-type-${size}.png`) });
 	}
@@ -1112,7 +1120,10 @@ test("the Look tab's Motion section runs DESIGN.md's values under system, reduce
 		}
 		return seen;
 	});
-	expect(places.some((at) => at > 0 && at < 120)).toBe(true);
+	expect(
+		places.some((at) => at > 0 && at < 120),
+		places.join(' ')
+	).toBe(true);
 	await expect.poll(x).toBeCloseTo(120, 0);
 	await run('spring');
 	await expect.poll(x).toBe(0);

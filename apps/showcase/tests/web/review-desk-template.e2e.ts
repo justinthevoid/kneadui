@@ -384,8 +384,11 @@ test('the picture grows into its gallery, fades when reduced and holds still wit
 		return page.evaluate(async () => {
 			const media = document.querySelector('[data-part="stage-media"]')!;
 			document.querySelector<HTMLElement>('[data-action="gallery"] button')!.click();
-			for (let frame = 0; frame < 8; frame++) {
-				await new Promise(requestAnimationFrame);
+			for (let frame = 0; frame < 9; frame++) {
+				// First before any frame: a slow browser can take longer over one than the fade lasts.
+				await new Promise<unknown>((next) =>
+					frame ? requestAnimationFrame(next) : setTimeout(next)
+				);
 				const [run] = media.getAnimations();
 				if (!run) continue;
 				const effect = run.effect as KeyframeEffect;

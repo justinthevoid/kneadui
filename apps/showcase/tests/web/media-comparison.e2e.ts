@@ -299,6 +299,7 @@ test('native emulated touch selects a local reveal without a media request', asy
 	browser,
 	baseURL
 }) => {
+	test.skip(browser.browserType().name() === 'firefox', 'Playwright’s Firefox has no phone mode');
 	const context = await browser.newContext({
 		baseURL,
 		hasTouch: true,

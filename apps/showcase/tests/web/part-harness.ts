@@ -1,8 +1,9 @@
 // Shared checks for a part's consumer page (/consumer/<part>), so each part tests the
 // same things the same way: open the page under a stub host, axe in light and dark, the ARIA
 // snapshot, which animations run under each motion setting, and the host's bottom inset.
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type FileChooser, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { onPageError } from '../page-errors.ts';
 
 /** The viewport every part page opens in: tall enough for the low fixtures' 250 px gap. */
 export const viewport = { width: 1280, height: 900 } as const;
@@ -22,7 +23,7 @@ export interface PartQuery {
 /** Collects uncaught page errors; expect the list empty after each test. */
 export function watchErrors(page: Page): string[] {
 	const errors: string[] = [];
-	page.on('pageerror', (error) => errors.push(error.message));
+	onPageError(page, (message) => errors.push(message));
 	return errors;
 }
 
@@ -34,6 +35,20 @@ export const hydrated = (page: Page) =>
 	page.locator('main[data-ready="true"]').waitFor({ state: 'attached' });
 
 /** Opens /consumer/<part> with the query and waits until it has hydrated. */
+/**
+ * The file chooser that `press` opens. Headless Chrome sometimes drops one that comes soon after
+ * another, for a bare file input too, so a press that opened nothing is made again.
+ */
+export async function chooserFrom(page: Page, press: () => Promise<void>): Promise<FileChooser> {
+	for (let tries = 0; tries < 5; tries++) {
+		const opened = page.waitForEvent('filechooser', { timeout: 3000 }).catch(() => undefined);
+		await press();
+		const chooser = await opened;
+		if (chooser) return chooser;
+	}
+	throw new Error('five presses opened no file chooser');
+}
+
 export async function openPart(page: Page, part: string, query: PartQuery = {}) {
 	const params = new URLSearchParams(
 		Object.entries(query).filter((entry): entry is [string, string] => entry[1] !== undefined)
@@ -82,7 +97,7 @@ export interface Running {
 }
 
 /**
- * Clicks the button named `trigger` from inside the page and watches `selector` for eight frames,
+ * Clicks the button named `trigger` from inside the page and watches `selector` for a few frames,
  * reporting the running animations on it.
  */
 export function runningOnOpen(page: Page, trigger: string, selector: string): Promise<Running> {
@@ -95,8 +110,11 @@ export function runningOnOpen(page: Page, trigger: string, selector: string): Pr
 			let most = 0;
 			const properties = new Set<string>();
 			let longest = 0;
-			for (let frame = 0; frame < 8; frame++) {
-				await new Promise(requestAnimationFrame);
+			for (let frame = 0; frame < 9; frame++) {
+				// First before any frame: a slow browser can take longer over one than a fade lasts.
+				await new Promise<unknown>((next) =>
+					frame ? requestAnimationFrame(next) : setTimeout(next)
+				);
 				const content = document.querySelector(selector);
 				const running = content
 					? content.getAnimations().filter((animation) => animation.playState === 'running')

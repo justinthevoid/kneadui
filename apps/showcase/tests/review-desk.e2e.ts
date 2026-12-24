@@ -4,6 +4,7 @@
 import { expect, test } from '@playwright/test';
 import { origin, serveBuilt } from './serve.ts';
 import type {} from './harness/window.d.ts';
+import { onPageError } from './page-errors.ts';
 
 test('the review desk fills the frame above the message box, and goes back', async ({
 	context,
@@ -11,7 +12,7 @@ test('the review desk fills the frame above the message box, and goes back', asy
 }) => {
 	const { outside } = await serveBuilt(context);
 	const errors: string[] = [];
-	page.on('pageerror', (error) => errors.push(error.message));
+	onPageError(page, (message) => errors.push(message));
 
 	for (const [width, height] of [
 		[1748, 1014],

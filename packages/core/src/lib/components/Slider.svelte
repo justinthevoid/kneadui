@@ -60,6 +60,8 @@
 		context: EditContext;
 		down: boolean;
 		invalid: boolean;
+		/** Let go after it was called off, while Firefox still sends that press's last value. */
+		settling: boolean;
 		ambiguousBlur: boolean;
 		focusFallback: EventTarget | null;
 		lastFocusEvent: FocusEvent | null;
@@ -128,6 +130,7 @@
 			context: readContext(),
 			down: true,
 			invalid: false,
+			settling: false,
 			ambiguousBlur: false,
 			focusFallback: null,
 			lastFocusEvent: null
@@ -137,6 +140,10 @@
 		const gesture = pointer;
 		if (!gesture || gesture.id !== event.pointerId) return;
 		gesture.down = false;
+		if (gesture.invalid) {
+			gesture.settling = true;
+			setTimeout(() => (gesture.settling = false), 0);
+		}
 		// A native range can lose element focus during a WebKit mouse press, before
 		// pointerup/mouseup/change. Only the native change may commit the draft.
 		// If no change follows the release, abandon the ambiguous focus loss.
@@ -231,7 +238,7 @@
 			return;
 		}
 		if (pointer && (pointer.invalid || !sameContext(pointer.context, context))) {
-			if (pointer.down) {
+			if (pointer.down || pointer.settling) {
 				cancel();
 				return;
 			}
@@ -267,26 +274,51 @@
 		// Native input/change can arrive before a render. Restore even if displayed never changed.
 		restoreInput();
 	}
+	/** The keys a native range answers. */
+	const steps = [
+		'ArrowLeft',
+		'ArrowRight',
+		'ArrowUp',
+		'ArrowDown',
+		'Home',
+		'End',
+		'PageUp',
+		'PageDown'
+	];
 	function keydown(event: KeyboardEvent) {
 		if (event.key === 'Escape' && draft !== null) {
 			event.preventDefault();
 			cancel();
-		} else if (
-			[
-				'ArrowLeft',
-				'ArrowRight',
-				'ArrowUp',
-				'ArrowDown',
-				'Home',
-				'End',
-				'PageUp',
-				'PageDown'
-			].includes(event.key)
-		) {
+		} else if (steps.includes(event.key)) {
 			if (pointer?.ambiguousBlur || (draft && !sameContext(draft.context, readContext()))) cancel();
 			pointer = null;
 			// Let the browser emit input/change for keyboard edits; never commit here.
+			mirrorArrows(event);
 		}
+	}
+	/**
+	 * Firefox sends no change event when a key brings back a value it has already reported, such as
+	 * the same step again after the app refused it. By key up, a draft still open is that step.
+	 */
+	function keyup(event: KeyboardEvent) {
+		if (draft !== null && pointer === null && steps.includes(event.key)) commit(event);
+	}
+	/**
+	 * Safari keeps Left as "less" in a right-to-left layout, though it mirrors the track. This steps
+	 * the native input the way it looks, and sends the events the browser would have.
+	 */
+	function mirrorArrows(event: KeyboardEvent) {
+		if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+		if (event.ctrlKey || event.metaKey || event.altKey) return;
+		const input = event.currentTarget as HTMLInputElement;
+		if (getComputedStyle(input).direction !== 'rtl') return;
+		event.preventDefault();
+		const before = input.value;
+		if (event.key === 'ArrowLeft') input.stepUp();
+		else input.stepDown();
+		if (input.value === before) return;
+		input.dispatchEvent(new Event('input', { bubbles: true }));
+		input.dispatchEvent(new Event('change', { bubbles: true }));
 	}
 
 	$effect.pre(() => {
@@ -338,6 +370,7 @@
 			onpointerdown={pointerDown}
 			onblur={blur}
 			onkeydown={keydown}
+			onkeyup={keyup}
 		/>
 	</div>
 </div>

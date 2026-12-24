@@ -26,16 +26,26 @@ const forbiddenShare = 0.01;
 
 const distance = (a: Rgb, b: Rgb) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
-/** The system colours as the target's theme root resolves them (they follow its color-scheme). */
+/**
+ * The system colours as the target's theme root resolves them (they follow its color-scheme). Linux
+ * has a see-through Highlight, so each is what it paints over Canvas.
+ */
 function systemColours(target: Locator): Promise<Record<SystemName, Rgb>> {
 	return target.evaluate((node, names) => {
 		const probe = document.createElement('span');
 		probe.style.forcedColorAdjust = 'none';
 		(node.closest('[data-knead-theme]') ?? document.body).append(probe);
 		const colours: Record<string, number[]> = {};
-		for (const name of names) {
+		const read = (name: string) => {
 			probe.style.color = name;
-			colours[name] = getComputedStyle(probe).color.match(/\d+/g)!.slice(0, 3).map(Number);
+			return getComputedStyle(probe)
+				.color.match(/[\d.]+/g)!
+				.map(Number);
+		};
+		const canvas = read('Canvas');
+		for (const name of names) {
+			const [red, green, blue, alpha = 1] = read(name);
+			colours[name] = [red, green, blue].map((part, i) => part * alpha + canvas[i] * (1 - alpha));
 		}
 		probe.remove();
 		return colours as Record<SystemName, Rgb>;
@@ -107,6 +117,8 @@ async function expectPaint(
 }
 
 const schemes = ['light', 'dark'] as const;
+
+test.skip(({ browserName }) => browserName === 'webkit', 'Safari has no forced colours');
 /** Inset of a Button's visual that drops its rounded corners and border. */
 const visualInset = { x: 14, y: 2 };
 

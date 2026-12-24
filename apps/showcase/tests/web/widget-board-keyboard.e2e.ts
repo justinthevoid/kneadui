@@ -522,7 +522,7 @@ test('a result is only said once the app shows it', async ({ page }) => {
 		const view = window as unknown as EditPage & { early: number };
 		const { intents } = view.kneadBoard;
 		const look = () => {
-			if (!intents.length) return void requestAnimationFrame(look);
+			if (!intents.length) return void setTimeout(look);
 			view.early = view.said.length;
 		};
 		look();

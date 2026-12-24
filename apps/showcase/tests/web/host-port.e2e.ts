@@ -12,6 +12,7 @@ import {
 	kneadHostStubProfiles,
 	type KneadHostStubName
 } from '../../../../packages/host/src/lib/stubs/profiles.ts';
+import { onPageError } from '../page-errors.ts';
 
 declare global {
 	interface Window {
@@ -23,7 +24,7 @@ let pageErrors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
 	pageErrors = [];
-	page.on('pageerror', (error) => pageErrors.push(error.message));
+	onPageError(page, (message) => pageErrors.push(message));
 	await page.setViewportSize({ width: 1280, height: 900 });
 });
 

@@ -182,9 +182,10 @@ export function boxAt(boxes: readonly BoardBox[], x: number, y: number): string 
 /**
  * Turns what the pointer is over into a target once it has stayed there for the dwell. After the
  * board reflows, whatever slid under the pointer is not a target until the pointer has left it, so
- * a small widget dragged over a large one doesn't swap back and forth.
+ * a small widget dragged over a large one doesn't swap back and forth. `still` names the one place
+ * that never slides, so a pointer that reached it before the next frame did go there itself.
  */
-export function createDwell(dwell: number) {
+export function createDwell(dwell: number, still?: string) {
 	let over: string | undefined;
 	let since = 0;
 	let reflowed = false;
@@ -194,7 +195,7 @@ export function createDwell(dwell: number) {
 		at(under: string | undefined, now: number): string | undefined {
 			if (reflowed) {
 				reflowed = false;
-				ignored = under;
+				ignored = under === still ? undefined : under;
 			}
 			if (under !== ignored) ignored = undefined;
 			if (under === undefined || under === ignored) {

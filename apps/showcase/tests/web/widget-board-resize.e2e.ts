@@ -335,8 +335,8 @@ test('an app that saves later is told once, and the toast waits for it', async (
 		[...document.querySelectorAll('button')]
 			.find((node) => node.textContent?.trim() === 'Reset')!
 			.click();
-		await new Promise(requestAnimationFrame);
-		await new Promise(requestAnimationFrame);
+		await new Promise((resolve) => setTimeout(resolve));
+		await new Promise((resolve) => setTimeout(resolve));
 		return document.querySelectorAll('[data-toast-id]').length;
 	});
 	expect(early).toBe(0);
@@ -422,6 +422,9 @@ test('in an inline ChatGPT card Edit asks for fullscreen and edits there', async
 
 	expect(await calls(page, 'requestDisplayMode')).toEqual([]);
 	await editButton(page).focus();
+	// Firefox counts it as keyboard focus only when the keyboard got there.
+	await page.keyboard.press('Tab');
+	await page.keyboard.press('Shift+Tab');
 	await page.keyboard.press('Enter');
 	await expect(root(page)).toHaveAttribute('data-editing', 'true');
 	expect(await calls(page, 'requestDisplayMode')).toEqual(['fullscreen']);
@@ -464,8 +467,11 @@ const morph = (page: Page, widget: string, size: string) =>
 				.querySelector<HTMLElement>(`[aria-label="${label} size"] [aria-label="${name}"]`)!
 				.click();
 			let copies = 0;
-			for (let frame = 0; frame < 6; frame++) {
-				await new Promise(requestAnimationFrame);
+			for (let frame = 0; frame < 7; frame++) {
+				// First before any frame: a slow browser can take longer over one than the runs last.
+				await new Promise<unknown>((next) =>
+					frame ? requestAnimationFrame(next) : setTimeout(next)
+				);
 				copies = Math.max(
 					copies,
 					document.querySelectorAll('.tile-content:not([data-board-content])').length
@@ -728,6 +734,10 @@ test('forced colours keep an edge on the controls and mark the size', async ({ p
 
 test.describe('touch', () => {
 	test.use({ hasTouch: true, isMobile: true });
+	test.skip(
+		({ browserName }) => browserName === 'firefox',
+		'Playwright’s Firefox has no phone mode'
+	);
 
 	test('taps resize and hide on the phone, on 44px targets that no neighbour covers', async ({
 		page

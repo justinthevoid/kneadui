@@ -1,13 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { origin, serveBuilt } from './serve.ts';
 import type {} from './harness/window.d.ts';
+import { onPageError } from './page-errors.ts';
 
 let outside: string[] = [];
 let errors: string[] = [];
 test.beforeEach(async ({ context, page }) => {
 	({ outside } = await serveBuilt(context));
 	errors = [];
-	page.on('pageerror', (error) => errors.push(error.message));
+	onPageError(page, (message) => errors.push(message));
 });
 test.afterEach(() => {
 	expect(outside).toEqual([]);

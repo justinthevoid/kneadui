@@ -6,6 +6,7 @@
 import { expect, test, type Frame, type Page } from '@playwright/test';
 import { origin, serveBuilt } from './serve.ts';
 import type {} from './harness/window.d.ts';
+import { onPageError } from './page-errors.ts';
 
 let outside: string[] = [];
 let pageErrors: string[] = [];
@@ -13,7 +14,7 @@ let pageErrors: string[] = [];
 test.beforeEach(async ({ context, page }) => {
 	({ outside } = await serveBuilt(context));
 	pageErrors = [];
-	page.on('pageerror', (error) => pageErrors.push(error.message));
+	onPageError(page, (message) => pageErrors.push(message));
 });
 
 test.afterEach(() => {

@@ -11,6 +11,15 @@ if (!Number.isInteger(testPort) || testPort < 1024 || testPort > 65535) {
 	throw new Error('KNEAD_TEST_PORT must be a valid unprivileged local port.');
 }
 
+// One browser a run: chromium unless KNEAD_BROWSER says webkit (Safari's engine) or firefox.
+const browsers = {
+	chromium: devices['Desktop Chrome'],
+	webkit: devices['Desktop Safari'],
+	firefox: devices['Desktop Firefox']
+};
+const browser = (process.env.KNEAD_BROWSER ?? 'chromium') as keyof typeof browsers;
+if (!(browser in browsers)) throw new Error('KNEAD_BROWSER must be chromium, webkit or firefox.');
+
 export default defineConfig({
 	testDir: './tests',
 	testMatch: '**/*.e2e.ts',
@@ -23,7 +32,7 @@ export default defineConfig({
 		trace: 'retain-on-failure',
 		screenshot: 'only-on-failure'
 	},
-	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+	projects: [{ name: browser, use: { ...browsers[browser] } }],
 	webServer: {
 		command: `node web/serve.ts --port ${testPort}`,
 		url: `http://127.0.0.1:${testPort}`,

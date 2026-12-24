@@ -1647,6 +1647,7 @@
 			border-radius: var(--knead-radius-full, 999px);
 			cursor: col-resize;
 			touch-action: none;
+			-webkit-user-select: none;
 			user-select: none;
 		}
 		.resizer:focus-visible {

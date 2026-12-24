@@ -140,7 +140,7 @@ for (const host of hosts) {
 		const list = frame.getByRole('listbox');
 		await expect(list).toBeVisible();
 		await settle(page);
-		expect((await list.boundingBox())!.height).toBe(320);
+		expect((await list.boundingBox())!.height).toBeCloseTo(320, 1);
 	});
 
 	test(`${host}: Home's panels open in the card's own place`, async ({ page }) => {

@@ -109,7 +109,11 @@ for (const mode of ['light', 'dark'] as const) {
 	});
 }
 
-test('forced-colors radio selection stays visible with keyboard focus', async ({ page }) => {
+test('forced-colors radio selection stays visible with keyboard focus', async ({
+	page,
+	browserName
+}) => {
+	test.skip(browserName === 'webkit', 'Safari has no forced colours');
 	await page.emulateMedia({ forcedColors: 'active' });
 	await openPart(page, 'choices');
 	const radio = page.getByRole('radiogroup', { name: 'Review outcome' });

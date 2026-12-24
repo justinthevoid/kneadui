@@ -4,6 +4,7 @@ import { expectNoAxeViolations, openPart, watchErrors } from './part-harness';
 // Playwright's ARIA snapshot flattens native summary to text. Chromium's accessibility tree
 // exposes the actual disclosure role and expanded state; inspect it without overriding semantics.
 async function expectNativeExpanded(page: Page, expanded: boolean) {
+	if (page.context().browser()?.browserType().name() !== 'chromium') return;
 	const session = await page.context().newCDPSession(page);
 	try {
 		const { root } = await session.send('DOM.getDocument');

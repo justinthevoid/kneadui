@@ -265,13 +265,22 @@ for (const how of ['Escape', 'a lost pointer', 'the app ending edit mode']) {
 	test(`${how} puts a held widget back, and the order is unchanged`, async ({ page }) => {
 		await open(page);
 		await editButton(page).click();
+		await page.evaluate(() =>
+			window.addEventListener('pointerdown', (event) => {
+				(window as unknown as { held: number }).held = event.pointerId;
+			})
+		);
 		await lift(page, 'weather');
 		await over(page, 'projects');
 		await expect.poll(async () => (await order(page))[0]).toBe('projects');
 		if (how === 'Escape') await page.keyboard.press('Escape');
 		else if (how === 'a lost pointer')
 			await page.evaluate(() =>
-				window.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1 }))
+				window.dispatchEvent(
+					new PointerEvent('pointercancel', {
+						pointerId: (window as unknown as { held: number }).held
+					})
+				)
 			);
 		else await setEditing(page, false);
 		await expect(root(page).locator('[data-lifted]')).toHaveCount(0);
@@ -548,6 +557,8 @@ test.describe('touch', () => {
 			touchPoints: point ? [{ ...point, id: 1 }] : []
 		});
 	const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
+	test.skip(({ browserName }) => browserName !== 'chromium', 'Uses Chrome’s DevTools protocol');
+
 	const openPhone = async (page: Page) => {
 		const errors = await open(page, { host: 'telegram' }, [390, 844]);
 		return { errors, session: await page.context().newCDPSession(page) };

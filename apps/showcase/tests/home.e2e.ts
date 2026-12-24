@@ -3,6 +3,7 @@
 import { expect, test } from '@playwright/test';
 import { origin, serveBuilt } from './serve.ts';
 import type {} from './harness/window.d.ts';
+import { onPageError } from './page-errors.ts';
 
 for (const [host, width, height] of [
 	['chatgpt', 1748, 1014],
@@ -16,7 +17,7 @@ for (const [host, width, height] of [
 	}) => {
 		const { outside } = await serveBuilt(context);
 		const errors: string[] = [];
-		page.on('pageerror', (error) => errors.push(error.message));
+		onPageError(page, (message) => errors.push(message));
 		await page.setViewportSize({ width: width + 8, height: height + 14 });
 		await page.goto(
 			`${origin}/harness/index.html?host=${host}&theme=light&maxWidth=${width}&maxHeight=${height}`

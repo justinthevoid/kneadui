@@ -3,6 +3,7 @@
 // render, the built gallery is at /gallery/, unknown paths are plain 404s, static files carry
 // their type, and each page links only the CSS its own modules import.
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { onPageError } from '../page-errors.ts';
 
 const paths = [
 	'/consumer/actions',
@@ -60,7 +61,7 @@ function watch(page: Page) {
 	page.on('console', (message) => {
 		if (/hydrat/i.test(message.text())) problems.push(message.text());
 	});
-	page.on('pageerror', (error) => problems.push(error.message));
+	onPageError(page, (message) => problems.push(message));
 	return problems;
 }
 

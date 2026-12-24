@@ -68,7 +68,7 @@ test('the panel resizes by pointer between its limits, and only as the app agree
 	// Past a limit it stops there.
 	await page.mouse.move(x - 700, y);
 	await expect.poll(async () => (await box(panel)).width).toBe(480);
-	await page.mouse.move(x + 700, y);
+	await page.mouse.move(1430, y);
 	await expect.poll(async () => (await box(panel)).width).toBe(292);
 	await page.mouse.up();
 	expect((await heard(page)).at(-1)).toBe('panel:292:settled');

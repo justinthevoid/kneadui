@@ -77,6 +77,7 @@
 			border-radius: calc(var(--knead-radius-page, 0.85rem) - var(--knead-space-2, 0.5rem));
 			color: var(--knead-text, #292825);
 			cursor: default;
+			-webkit-user-select: none;
 			user-select: none;
 			outline: none;
 			transition: background-color var(--knead-duration-fast, 120ms) var(--knead-ease, ease);

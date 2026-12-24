@@ -1,7 +1,7 @@
 // The control gaps a phone app found. /consumer/phone-controls renders the built parts
 // at touch density with the app's own labels, buttons and file status.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { expectNoAxeViolations, settled, watchErrors } from './part-harness';
+import { chooserFrom, expectNoAxeViolations, settled, watchErrors } from './part-harness';
 
 const phone = { width: 390, height: 844 };
 
@@ -61,6 +61,7 @@ test('a coarse pointer gets the same targets at any density; a mouse keeps the o
 	browser,
 	page
 }) => {
+	test.skip(browser.browserType().name() === 'firefox', 'Playwright’s Firefox has no phone mode');
 	const context = await browser.newContext({ viewport: phone, hasTouch: true, isMobile: true });
 	try {
 		const touch = await context.newPage();
@@ -267,6 +268,9 @@ test('a compact Checkbox is one row, and pending stays distinct from checked', a
 	expect(words.height).toBeGreaterThan(60);
 	expect(tick.y + tick.height / 2 - words.y).toBeLessThan(24);
 	await keep.focus();
+	// Firefox rings only what the keyboard reached.
+	await page.keyboard.press('Shift+Tab');
+	await page.keyboard.press('Tab');
 	await page.keyboard.press('Space');
 	await expect(keep).toHaveText('Apart');
 	await expect(mark).toHaveCSS('outline-style', 'none');
@@ -329,11 +333,9 @@ test("a required FileInput opens from the app's button and leaves the status to 
 	await expect(file.getByRole('group')).toHaveCount(0);
 
 	const choose = async (name: string, chosen: string) => {
-		const pending = page.waitForEvent('filechooser');
 		await file.getByRole('button', { name }).focus();
-		await page.keyboard.press('Enter');
 		await (
-			await pending
+			await chooserFrom(page, () => page.keyboard.press('Enter'))
 		).setFiles({ name: chosen, mimeType: 'image/png', buffer: Buffer.from('fixture') });
 	};
 	await choose('Choose photo', 'dusk.png');

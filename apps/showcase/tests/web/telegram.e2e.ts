@@ -7,6 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
 import type { TelegramConnection } from '@kneadui/host/telegram';
 import type { TelegramStub } from '@kneadui/host/stubs';
 import { kneadHostCapabilities } from '../../../../packages/core/src/lib/host/normalise.ts';
+import { onPageError } from '../page-errors.ts';
 
 declare global {
 	interface Window {
@@ -26,7 +27,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 	problems = [];
 	warnings = [];
 	outside = [];
-	page.on('pageerror', (error) => problems.push(error.message));
+	onPageError(page, (message) => problems.push(message));
 	page.on('console', (message) => {
 		if (message.type() === 'error') problems.push(message.text());
 		if (message.type() === 'warning') warnings.push(message.text());
@@ -475,6 +476,7 @@ test('a page of any other site around the app hears nothing and is not believed'
 	expect(await got()).toEqual([]);
 	await expect(app.locator('[data-field="height"]')).toHaveText(/^measured/);
 	// The browser says so for each message it didn't deliver.
-	expect(problems.every((text) => text.includes("Failed to execute 'postMessage'"))).toBe(true);
+	const undelivered = /Failed to execute .postMessage.|Unable to post message|target origin/;
+	expect(problems.filter((text) => !undelivered.test(text))).toEqual([]);
 	problems = [];
 });

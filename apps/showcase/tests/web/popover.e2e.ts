@@ -5,12 +5,13 @@
 // under a restricting motion policy.
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { onPageError } from '../page-errors.ts';
 
 let pageErrors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
 	pageErrors = [];
-	page.on('pageerror', (error) => pageErrors.push(error.message));
+	onPageError(page, (message) => pageErrors.push(message));
 	await page.setViewportSize({ width: 1280, height: 900 });
 });
 

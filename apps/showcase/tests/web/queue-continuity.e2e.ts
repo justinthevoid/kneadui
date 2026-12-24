@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { onPageError } from '../page-errors.ts';
 
 const initialOrder = [
 	'entry-dusk',
@@ -575,7 +576,7 @@ test('built-package consumers keep reorder results and motion policy independent
 	page
 }) => {
 	const errors: string[] = [];
-	page.on('pageerror', (error) => errors.push(error.message));
+	onPageError(page, (message) => errors.push(message));
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await gotoApp(page, '/consumer');
 	const first = page.getByRole('region', { name: 'First package instance', exact: true });

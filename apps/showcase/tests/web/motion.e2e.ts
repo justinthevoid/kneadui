@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
+import { onPageError } from '../page-errors.ts';
 
 // Core's motion module drives every animation by one policy. These run on /consumer/motion, which
 // uses only the built package: parts inside one ThemeProvider, and an island with no provider.
@@ -26,7 +27,7 @@ let errors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
 	errors = [];
-	page.on('pageerror', (error) => errors.push(error.message));
+	onPageError(page, (message) => errors.push(message));
 	page.on('console', (message) => {
 		if (message.type() === 'error' || /hydration/i.test(message.text())) {
 			errors.push(message.text());
@@ -292,8 +293,19 @@ test('under full motion the same triggers do animate, so the counts above mean s
 		expect(await running(part), name).toBeGreaterThan(0);
 		await page.mouse.up();
 	}
-	await page.getByTestId('sheet-open').click();
-	expect(await running(page.locator(openOverlay)), 'bottom sheet').toBeGreaterThan(0);
+	const sheetRuns = await page.evaluate(async (selector) => {
+		document.querySelector<HTMLElement>('[data-testid="sheet-open"]')!.click();
+		let most = 0;
+		for (let frame = 0; frame < 4; frame++) {
+			await new Promise<unknown>((next) =>
+				frame ? requestAnimationFrame(next) : setTimeout(next)
+			);
+			const sheet = document.querySelector(selector);
+			if (sheet) most = Math.max(most, window.knead.running(sheet));
+		}
+		return most;
+	}, openOverlay);
+	expect(sheetRuns, 'bottom sheet').toBeGreaterThan(0);
 	await page.keyboard.press('Escape');
 	await expect(page.locator(openOverlay)).toHaveCount(0);
 	const counts = await area.evaluate(async (root) => {
@@ -836,8 +848,10 @@ test('settling a run that a later run partly took over leaves the later value', 
 
 for (const preference of ['reduced', 'none'] as const) {
 	test(`cross-root: tightening to ${preference} settles active runs but not an unrelated island`, async ({
-		page
+		page,
+		browserName
 	}) => {
+		test.skip(browserName !== 'chromium', 'Uses Chrome’s DevTools protocol');
 		await open(page);
 		const nested = page.getByTestId('nested-holder');
 		const number = page.getByTestId('nested-number');
@@ -1277,8 +1291,10 @@ test('an endless animation registered on an already detached target cannot survi
 });
 
 test('NumberFlow follows a restriction on its own element rather than only the original parent', async ({
-	page
+	page,
+	browserName
 }) => {
+	test.skip(browserName !== 'chromium', 'Uses Chrome’s DevTools protocol');
 	await open(page);
 	const flow = page.getByTestId('nested-flow');
 	const number = page.getByTestId('nested-number');

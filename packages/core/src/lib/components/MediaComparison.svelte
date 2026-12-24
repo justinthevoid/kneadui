@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-	import { onMount, untrack, type Snippet } from 'svelte';
+	import { onMount, tick, untrack, type Snippet } from 'svelte';
 	import MediaFrame, { validMediaRatio } from './MediaFrame.svelte';
 	import SegmentedControl from './SegmentedControl.svelte';
 	import Slider from './Slider.svelte';
@@ -87,6 +87,11 @@
 				(includeMedia && root?.querySelector('.bed')?.contains(focused)))
 		) {
 			layoutControls?.focus();
+			// The layout is about to change height, and Safari doesn't keep what has focus in place.
+			void tick().then(() => {
+				if (layoutControls && activeElement() === layoutControls)
+					layoutControls.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+			});
 		}
 	}
 	// The integrated controls are native inputs. Comparison choices and reveal are local

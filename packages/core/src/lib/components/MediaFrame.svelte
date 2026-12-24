@@ -39,7 +39,6 @@
 			box-sizing: border-box;
 			inline-size: 100%;
 			min-inline-size: 0;
-			aspect-ratio: var(--frame-ratio);
 			border-radius: var(--knead-radius-inner);
 			/* Viewing reference, not branded chrome: identical neutral grayscale in both modes. */
 			background: #202020;
@@ -48,11 +47,20 @@
 			grid-template-columns: minmax(0, 1fr);
 			align-items: center;
 		}
+		/* The ratio, in the same cell as the content, so taller content grows the frame. On the
+		   frame itself, Safari keeps the ratio's height and the content spills out. */
+		.knead-media-frame::before {
+			content: '';
+			grid-area: 1 / 1;
+			inline-size: 100%;
+			aspect-ratio: var(--frame-ratio);
+		}
 		.knead-media-frame:focus-within {
 			outline: 2px solid var(--knead-focus, Highlight);
 			outline-offset: 2px;
 		}
 		.content {
+			grid-area: 1 / 1;
 			display: grid;
 			place-items: center;
 			min-inline-size: 0;

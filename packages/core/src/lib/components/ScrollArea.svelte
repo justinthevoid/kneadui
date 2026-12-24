@@ -186,6 +186,7 @@
 			box-sizing: border-box;
 			touch-action: none;
 			z-index: 1;
+			-webkit-user-select: none;
 			user-select: none;
 			padding: 2px;
 			background: var(--knead-surface-muted, Canvas);

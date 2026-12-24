@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { onPageError } from '../page-errors.ts';
 
 const player = (page: Page) => page.locator('[data-knead="player-queue"]').first();
 const entry = (page: Page, id: string) => player(page).locator(`[data-entry-id="${id}"]`);
@@ -187,7 +188,7 @@ test('restricted motion settles a held press and keeps selection intact', async 
 
 test('built package instances isolate state and inherited policy', async ({ page }) => {
 	const errors: string[] = [];
-	page.on('pageerror', (error) => errors.push(error.message));
+	onPageError(page, (message) => errors.push(message));
 	await gotoApp(page, '/consumer');
 	const first = page.getByRole('region', { name: 'First package instance', exact: true });
 	const second = page.getByRole('region', { name: 'Second package instance', exact: true });
@@ -223,7 +224,7 @@ test('server-rendered identity and native disclosure work before hydration', asy
 	await expect(player(page)).toContainText('As the city slows');
 	const disclosure = player(page).locator('details[data-knead="disclosure"]');
 	await disclosure.locator(':scope > summary').click();
-	await expect(disclosure).toHaveJSProperty('open', false);
+	await expect(disclosure).not.toHaveAttribute('open');
 	await context.close();
 });
 

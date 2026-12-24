@@ -804,7 +804,8 @@
 			'keydown',
 			(event) => {
 				if (event.key !== 'Escape' || event.isComposing) return;
-				// An open dialog or menu closes itself first.
+				// An open dialog or menu closes itself first, the board's own even before focus is in it.
+				if (move.id === undefined && menuOpen) return;
 				const layer =
 					event.target instanceof Element &&
 					event.target.closest('[role$="dialog"], [role="menu"], [role="listbox"]');

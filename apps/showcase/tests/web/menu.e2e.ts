@@ -72,12 +72,9 @@ test('chatgpt: Enter opens it in the portal target with the first item focused',
 	await expect(item(page, 'Rename')).toBeFocused();
 	await expectAriaSnapshot(menu, menuSnapshot);
 	// Positioned by Bits, through its floating wrapper, at the menu's place in the shared order.
-	const wrapper = await menu.evaluate((element) => {
-		const style = getComputedStyle(element.parentElement!);
-		return { position: style.position, zIndex: style.zIndex };
-	});
-	expect(['fixed', 'absolute']).toContain(wrapper.position);
-	expect(wrapper.zIndex).toBe('100');
+	const wrapper = menu.locator('..');
+	await expect(wrapper).toHaveCSS('position', /^(fixed|absolute)$/);
+	await expect(wrapper).toHaveCSS('z-index', '100');
 
 	await page.keyboard.press('Escape');
 	await expect(menu).toBeHidden();

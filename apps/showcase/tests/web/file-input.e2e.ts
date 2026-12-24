@@ -1,6 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
-import { expectNoAxeViolations, openPart, watchErrors } from './part-harness';
+import { chooserFrom, expectNoAxeViolations, openPart, watchErrors } from './part-harness';
 
 const picker = (page: Page) => page.locator('#inspiration');
 const rows = (page: Page) =>
@@ -21,9 +21,7 @@ async function nativePick(
 	page: Page,
 	files: ReturnType<typeof image> | ReturnType<typeof image>[]
 ) {
-	const pending = page.waitForEvent('filechooser');
-	await picker(page).click();
-	const chooser = await pending;
+	const chooser = await chooserFrom(page, () => picker(page).click());
 	await chooser.setFiles(files);
 }
 
@@ -164,9 +162,7 @@ test('same file can be selected again; row reselect keeps occurrence and role', 
 		exact: true
 	});
 	await reselect.focus();
-	const pending = page.waitForEvent('filechooser');
-	await page.keyboard.press('Enter');
-	const chooser = await pending;
+	const chooser = await chooserFrom(page, () => page.keyboard.press('Enter'));
 	expect(chooser.isMultiple()).toBe(false);
 	await chooser.setFiles(image('replacement.png'));
 	await expect(events(page)).toHaveText('3');
@@ -191,9 +187,9 @@ test('same file can be selected again; row reselect keeps occurrence and role', 
 test('cancel leaves the queue intact and does not leak replacement target', async ({ page }) => {
 	await openPart(page, 'file-input');
 	await nativePick(page, image());
-	const pending = page.waitForEvent('filechooser');
-	await page.getByRole('button', { name: 'Reselect file 1: reference.png' }).click();
-	await pending;
+	await chooserFrom(page, () =>
+		page.getByRole('button', { name: 'Reselect file 1: reference.png' }).click()
+	);
 	// Browser automation cannot press the OS dialog Cancel button; inject its native event.
 	await picker(page).dispatchEvent('cancel');
 	await expect(events(page)).toHaveText('1');
@@ -354,9 +350,7 @@ test('native chooser keyboard path and same on-disk file can be used twice', asy
 	const input = picker(page);
 	for (let i = 0; i < 2; i += 1) {
 		await input.focus();
-		const pending = page.waitForEvent('filechooser');
-		await page.keyboard.press('Space');
-		await (await pending).setFiles(path);
+		await (await chooserFrom(page, () => page.keyboard.press('Space'))).setFiles(path);
 		await expect(events(page)).toHaveText(String(i + 1));
 		expect(await last(page)).toMatchObject({
 			origin: 'picker',
@@ -375,10 +369,8 @@ test('rejected keyboard replacement announces owner error without changing selec
 	await nativePick(page, image());
 	const reselect = page.getByRole('button', { name: 'Reselect file 1: reference.png' });
 	await reselect.focus();
-	const pending = page.waitForEvent('filechooser');
-	await page.keyboard.press('Enter');
 	await (
-		await pending
+		await chooserFrom(page, () => page.keyboard.press('Enter'))
 	).setFiles({ name: 'invalid.txt', mimeType: 'text/plain', buffer: Buffer.from('synthetic') });
 	await expect(events(page)).toHaveText('2');
 	await expect(rows(page)).toHaveCount(1);
@@ -451,6 +443,7 @@ test('the full visible well contains drops, including edges, without global list
 test('coarse pointer targets remain at least 44px and read-only queue remains announced', async ({
 	browser
 }) => {
+	test.skip(browser.browserType().name() === 'firefox', 'Playwright’s Firefox has no phone mode');
 	const context = await browser.newContext({
 		viewport: { width: 390, height: 844 },
 		hasTouch: true,

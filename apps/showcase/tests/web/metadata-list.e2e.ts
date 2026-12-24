@@ -50,7 +50,11 @@ test('copy intent preserves exact row and visible focus through refusal', async 
 	await expect(page.getByTestId('intent-payload')).toHaveText(JSON.stringify(proofFacts[0]));
 	await expect(page.getByText('Clipboard unavailable.', { exact: false })).toBeVisible();
 	await expect(copy).toBeFocused();
-	await expect(copy.locator('..')).toHaveCSS('user-select', 'text');
+	const selects = await copy.locator('..').evaluate((element) => {
+		const style = getComputedStyle(element);
+		return [style.userSelect, style.webkitUserSelect];
+	});
+	expect(selects).toContain('text');
 	await page.getByRole('button', { name: 'Reverse facts' }).click();
 	const terms = page.getByRole('region', { name: 'Proof readouts' }).locator('dt');
 	await expect(terms).toHaveText(['Throughput', 'Elapsed', 'Seed']);

@@ -210,6 +210,7 @@
 		line-height: 1.15;
 		letter-spacing: -0.035em;
 		margin: 0.6rem 0 0;
+		overflow-wrap: anywhere;
 	}
 	.intro {
 		color: #625d5a;

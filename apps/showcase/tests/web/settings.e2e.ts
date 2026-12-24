@@ -380,6 +380,10 @@ for (const host of ['chatgpt', 'claude-fullscreen']) {
 	test(
 		host + ': touch tap opens once, chooses once and preserves pending observation',
 		async ({ browser }) => {
+			test.skip(
+				browser.browserType().name() === 'firefox',
+				'Playwright’s Firefox has no phone mode'
+			);
 			const context = await browser.newContext({
 				viewport: { width: 390, height: 844 },
 				hasTouch: true,
@@ -655,6 +659,10 @@ for (const host of ['chatgpt', 'claude-fullscreen']) {
 	test(
 		host + ': disabled touch option cannot replace active descendant or emit an intent',
 		async ({ browser }) => {
+			test.skip(
+				browser.browserType().name() === 'firefox',
+				'Playwright’s Firefox has no phone mode'
+			);
 			const context = await browser.newContext({
 				viewport: { width: 390, height: 844 },
 				hasTouch: true,
