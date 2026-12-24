@@ -2,7 +2,7 @@
 // same things the same way: open the page under a stub host, axe in light and dark, the ARIA
 // snapshot, which animations run under each motion setting, and the host's bottom inset.
 import { expect, type FileChooser, type Locator, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './axe.ts';
 import { onPageError } from '../page-errors.ts';
 
 /** The viewport every part page opens in: tall enough for the low fixtures' 250 px gap. */

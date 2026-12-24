@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './axe.ts';
 
 test('built package preserves media identity, selection and detailed navigation', async ({
 	page

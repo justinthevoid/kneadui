@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './axe.ts';
 
 // /consumer/parts imports Button and Card from @kneadui/core/button and @kneadui/core/card, the
 // built package, beside the root exports.

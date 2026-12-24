@@ -2,7 +2,7 @@
 // the live region says, and where focus is after each step. Real keys and real mouse buttons.
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './axe.ts';
 import { expect, test, type Page } from '@playwright/test';
 import { expectAriaSnapshot, expectNoAxeViolations, settled, watchErrors } from './part-harness';
 

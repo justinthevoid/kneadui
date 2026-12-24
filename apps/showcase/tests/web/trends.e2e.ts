@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './axe.ts';
 import { hydrated } from './part-harness';
 
 const trend = (scope: Locator | Page, name: string) =>

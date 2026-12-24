@@ -4,7 +4,7 @@
 // content carries its own provider's scope, keeps clear of the host's bottom inset, and holds still
 // under a restricting motion policy.
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './axe.ts';
 import { onPageError } from '../page-errors.ts';
 
 let pageErrors: string[] = [];

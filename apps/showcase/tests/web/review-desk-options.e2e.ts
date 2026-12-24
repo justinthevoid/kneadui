@@ -246,6 +246,8 @@ test('the app picks the width where the panel goes below', async ({ page }) => {
 test('`fill` takes its parent’s height and never scrolls the page, however short', async ({
 	page
 }) => {
+	// Thirty page loads.
+	test.slow();
 	for (const edges of ['cards', 'flush'])
 		for (const [width, height] of [
 			[1440, 900],

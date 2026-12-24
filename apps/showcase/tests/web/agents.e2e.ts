@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './axe.ts';
 
 test('packaged task components preserve preparation, uncertain outcomes and keyboard actions', async ({
 	page

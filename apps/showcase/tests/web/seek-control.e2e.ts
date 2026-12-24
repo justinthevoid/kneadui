@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './axe.ts';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const first = (page: Page) => page.getByRole('region', { name: 'Observed timeline example' });

@@ -1,5 +1,5 @@
 import { test, expect, type Locator } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import AxeBuilder from './axe.ts';
 import { hydrated } from './part-harness';
 
 const tones = ['neutral', 'info', 'success', 'warning', 'danger', 'stale'];
