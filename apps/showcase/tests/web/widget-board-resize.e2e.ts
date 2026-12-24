@@ -593,6 +593,17 @@ for (const motion of ['system', 'reduced', 'none'] as const) {
 	}) => {
 		await edit(page, { motion }, tight);
 		await page.waitForTimeout(500);
+		// Entering edit mode fades the size controls in, for longer than that in a slow browser.
+		await expect
+			.poll(() =>
+				root(page).evaluate(
+					(board) =>
+						[...board.querySelectorAll('[data-board-control]')].flatMap((control) =>
+							control.getAnimations()
+						).length
+				)
+			)
+			.toBe(0);
 		const { seen } = await morph(page, 'Weather', 'Large');
 		await expect(refused(page)).toBeVisible();
 		if (motion === 'system')

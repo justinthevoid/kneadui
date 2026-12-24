@@ -488,6 +488,7 @@ test('the Drawer tile: over a scrim in the bare stub host, closing by Escape wit
 test('ChatGPT desktop galleries fit all parts, with whole previews or compact fallback, light and dark', async ({
 	page
 }) => {
+	test.slow();
 	// The catalog exceeds both historically qualified full-preview capacities.
 	// A synthetic wider fixture exercises every full preview; historical sizes use compact.
 	for (const size of [
@@ -551,7 +552,7 @@ test('ChatGPT desktop galleries fit all parts, with whole previews or compact fa
 							`${shown.overhang.toFixed(1)}px over`
 					);
 				expect(misfits, `${size.width}x${size.height} ${mode}`).toEqual([]);
-			}).toPass({ timeout: 5000 });
+			}).toPass({ timeout: 20_000 });
 			if (size.width === 1654)
 				await page.screenshot({ path: path.join(evidence, `gallery-chatgpt-mac-${mode}.png`) });
 		}

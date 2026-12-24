@@ -411,23 +411,31 @@ for (const motion of ['system', 'reduced', 'none'] as const) {
 		await expect(root(page)).toHaveAttribute('aria-busy', 'true');
 		await expect(root(page).locator('[data-part="placeholder"]')).toHaveCount(5);
 		await expect(tile(page, 'weather')).toHaveText('Weather');
-		const run = () =>
-			page.evaluate(async () => {
-				await new Promise(requestAnimationFrame);
-				return [...document.querySelectorAll('[data-board-tile]')].flatMap((node) =>
-					node
-						.getAnimations()
-						.filter((animation) => !(animation instanceof CSSTransition))
-						.map((animation) => {
-							const effect = animation.effect as KeyframeEffect;
-							const { delay, duration, iterations } = effect.getTiming();
-							const moves = effect.getKeyframes().some((frame) => 'transform' in frame);
-							return { delay, duration, iterations, moves };
-						})
-				);
-			});
+		// What animates in the first moments, looking before any frame too: a slow browser can take
+		// longer over one than the runs last.
+		const run = (load = false) =>
+			page.evaluate(async (load) => {
+				if (load) window.kneadBoard.loaded();
+				for (let frame = 0; frame < 4; frame++) {
+					await new Promise<unknown>((next) =>
+						frame ? requestAnimationFrame(next) : setTimeout(next)
+					);
+					const runs = [...document.querySelectorAll('[data-board-tile]')].flatMap((node) =>
+						node
+							.getAnimations()
+							.filter((animation) => !(animation instanceof CSSTransition))
+							.map((animation) => {
+								const effect = animation.effect as KeyframeEffect;
+								const { delay, duration, iterations } = effect.getTiming();
+								const moves = effect.getKeyframes().some((frame) => 'transform' in frame);
+								return { delay, duration, iterations, moves };
+							})
+					);
+					if (runs.length) return runs;
+				}
+				return [];
+			}, load);
 		expect(await run()).toEqual([]);
-		await page.evaluate(() => window.kneadBoard.loaded());
 		const expected = {
 			system: [0, 40, 80, 120, 160].map((delay) => ({
 				delay,
@@ -438,7 +446,7 @@ for (const motion of ['system', 'reduced', 'none'] as const) {
 			reduced: Array(5).fill({ delay: 0, duration: 120, iterations: 1, moves: false }),
 			none: []
 		};
-		expect(await run()).toEqual(expected[motion]);
+		expect(await run(true)).toEqual(expected[motion]);
 		await expect(root(page)).toHaveAttribute('aria-busy', 'false');
 		await settled(tile(page, 'earlier'));
 		// Once: neither data nor a refit plays it again.

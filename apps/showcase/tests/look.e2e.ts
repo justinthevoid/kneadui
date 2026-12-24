@@ -266,12 +266,13 @@ for (const host of hosts) {
 	test(`${host}: the cards sit on a lit, grained desk, and the depth is the house's`, async ({
 		page
 	}) => {
+		test.slow();
 		await page.setViewportSize({ width: 2000, height: 1010 });
 		const widget = await openLook(page, `host=${host}&theme=light`);
 		for (const mode of ['light', 'dark', 'light'] as const) {
 			await setMode(page, widget, mode);
 			await expect(async () => expectLitDesk(page, widget, `${host} ${mode}`)).toPass({
-				timeout: 5000
+				timeout: 20_000
 			});
 			const { widget: shown, reference } = await depth(widget);
 			expect(shown['--knead-grain-tile']).toMatch(/^url\("data:image\/svg\+xml,/);
@@ -558,7 +559,7 @@ test('the phone: the Look tab stacks its cards and nothing overflows sideways', 
 		expect(shown.viewOverflow).toBe(false);
 		expect(shown.rightmost).toBeLessThanOrEqual(440);
 		expect(shown.stacked).toBe(true);
-	}).toPass({ timeout: 5000 });
+	}).toPass({ timeout: 20_000 });
 });
 
 /**

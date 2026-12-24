@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Locator } from '@playwright/test';
+import { devices, expect, test, type Page, type Locator } from '@playwright/test';
 import { expectNoAxeViolations, openPart, watchErrors, portalOf } from './part-harness';
 
 const model = (p: Page) => p.getByRole('combobox', { name: 'Generation model', exact: true });
@@ -387,7 +387,11 @@ for (const host of ['chatgpt', 'claude-fullscreen']) {
 			const context = await browser.newContext({
 				viewport: { width: 390, height: 844 },
 				hasTouch: true,
-				isMobile: true
+				isMobile: true,
+				// So it chooses at finger-up, as an iPhone does, instead of waiting for a click.
+				...(browser.browserType().name() === 'webkit' && {
+					userAgent: devices['iPhone 15'].userAgent
+				})
 			});
 			try {
 				const page = await context.newPage();
@@ -666,7 +670,11 @@ for (const host of ['chatgpt', 'claude-fullscreen']) {
 			const context = await browser.newContext({
 				viewport: { width: 390, height: 844 },
 				hasTouch: true,
-				isMobile: true
+				isMobile: true,
+				// So it chooses at finger-up, as an iPhone does, instead of waiting for a click.
+				...(browser.browserType().name() === 'webkit' && {
+					userAgent: devices['iPhone 15'].userAgent
+				})
 			});
 			try {
 				const page = await context.newPage();

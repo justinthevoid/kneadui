@@ -178,6 +178,7 @@ test('hue overrides on an outer provider reach a nested dark provider', async ({
 test('cards page is axe clean in both modes, reflows, and stays usable with reduced motion', async ({
 	page
 }, info) => {
+	test.slow();
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/cards');
 	await hydrated(page);

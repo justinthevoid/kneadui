@@ -50,7 +50,8 @@ test('copy intent preserves exact row and visible focus through refusal', async 
 	await expect(page.getByTestId('intent-payload')).toHaveText(JSON.stringify(proofFacts[0]));
 	await expect(page.getByText('Clipboard unavailable.', { exact: false })).toBeVisible();
 	await expect(copy).toBeFocused();
-	const selects = await copy.locator('..').evaluate((element) => {
+	// On the list, where the rule is: Firefox reports auto for what is inside it.
+	const selects = await copy.locator('xpath=ancestor::dl').evaluate((element) => {
 		const style = getComputedStyle(element);
 		return [style.userSelect, style.webkitUserSelect];
 	});

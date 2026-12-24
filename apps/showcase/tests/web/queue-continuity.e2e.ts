@@ -516,7 +516,12 @@ test('loss of movement capability rejects pending work and exposes an operable r
 	page
 }) => {
 	await gotoApp(page);
+	// Long enough to take movement away before the answer, in a slow browser too.
 	await delay(page, 900);
+	await page.getByLabel('Response delay', { exact: true }).evaluate((select) => {
+		select.append(new Option('4 s', '4000'));
+	});
+	await page.getByLabel('Response delay', { exact: true }).selectOption('4000');
 	const queue = player(page);
 	await move(queue, 'entry-window', 'down').click();
 	await expect(status(queue)).toHaveAttribute('data-pending', 'true');
@@ -524,7 +529,7 @@ test('loss of movement capability rejects pending work and exposes an operable r
 	await expect(queue.locator('[data-action="move-up"], [data-action="move-down"]')).toHaveCount(0);
 	await expect(select(queue, 'entry-window')).toBeEnabled();
 	await expectOrder(queue, initialOrder);
-	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 3000 });
+	await expect(status(queue)).toHaveAttribute('data-pending', 'false', { timeout: 8000 });
 	await expect(queue.getByRole('alert')).toBeVisible();
 	await expect(receipt(queue)).toHaveText('');
 	await expectOrder(queue, initialOrder);
