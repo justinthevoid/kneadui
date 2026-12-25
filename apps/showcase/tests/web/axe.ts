@@ -11,17 +11,23 @@ export default class SettledAxeBuilder extends AxeBuilder {
 	}
 
 	override async analyze() {
+		// Firefox can leave a transition waiting to start for good, so after a while only what has
+		// started counts.
+		const started = Date.now();
+		const firefox = this.#page.context().browser()?.browserType().name() === 'firefox';
 		await expect
 			.poll(() =>
 				this.#page.evaluate(
-					() =>
+					(early) =>
 						document
 							.getAnimations()
 							.filter(
 								(each) =>
 									each.playState === 'running' &&
+									(early || !each.pending) &&
 									each.effect?.getComputedTiming().iterations !== Infinity
-							).length
+							).length,
+					!firefox || Date.now() - started < 1000
 				)
 			)
 			.toBe(0);
