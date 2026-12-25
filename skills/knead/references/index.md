@@ -6,7 +6,7 @@ These are names only. The reference for each one is its types, where the comment
 
 `node_modules/@kneadui/core/dist/components/<Name>.svelte.d.ts`
 
-Knead's release when this was written: 0.1.0-next.15. A name here that the installed package lacks came in a later release.
+Knead's release when this was written: 0.1.0-next.16. A name here that the installed package lacks came in a later release.
 
 The links go to Knead's docs site, where each page has a live example, a keyboard map and what every prop does. If a link doesn't open, the types are enough.
 

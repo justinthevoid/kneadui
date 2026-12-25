@@ -1,5 +1,12 @@
 # @kneadui/host
 
+## 0.1.0-next.16
+
+### Patch Changes
+
+- Updated dependencies [d211711]
+  - @kneadui/core@0.1.0-next.16
+
 ## 0.1.0-next.15
 
 ### Minor Changes

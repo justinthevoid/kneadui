@@ -1,6 +1,6 @@
 {
 	"name": "@kneadui/core",
-	"version": "0.1.0-next.15",
+	"version": "0.1.0-next.16",
 	"scripts": {
 		"build": "bun run package",
 		"package": "svelte-package && publint",
