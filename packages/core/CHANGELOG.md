@@ -1,5 +1,16 @@
 # @kneadui/core
 
+## 0.1.0-next.15
+
+### Minor Changes
+
+- aa55e7c: **MIT.** Every `@kneadui` package is now under the MIT license, with the text in `LICENSE`.
+- aa55e7c: **The five starter hues have plain names:** `clay`, `rose`, `teal`, `violet` and `moss`, in `KneadStarterHue` and as `--knead-starter-hue-<name>`. Their colours are unchanged. An app that passes its own `hues` to `ThemeProvider` needs no change; one that used an old starter name passes that name and colour in `hues`, or takes a new one.
+
+### Patch Changes
+
+- 8ceb6a2: Fixes found by running every test in Safari's engine and Firefox. In Safari, arrow keys now go round a segmented control or radio group, move a right-to-left slider the way it looks, and the menu key or Shift+F10 opens a widget's menu; a media frame grows with its fallback words; and a comparison that loses its wipe keeps the focused control on screen. In Firefox, a slider sends the same step again after the app refused it, and a drag called off with Escape stays called off. In every browser, a widget carried quickly to the lead goes back to its place, and Escape closes a widget's menu without leaving edit mode.
+
 ## 0.1.0-next.14
 
 ### Patch Changes

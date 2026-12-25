@@ -1,5 +1,18 @@
 # @kneadui/host
 
+## 0.1.0-next.15
+
+### Minor Changes
+
+- aa55e7c: **MIT.** Every `@kneadui` package is now under the MIT license, with the text in `LICENSE`.
+
+### Patch Changes
+
+- Updated dependencies [aa55e7c]
+- Updated dependencies [8ceb6a2]
+- Updated dependencies [aa55e7c]
+  - @kneadui/core@0.1.0-next.15
+
 ## 0.1.0-next.14
 
 ### Patch Changes

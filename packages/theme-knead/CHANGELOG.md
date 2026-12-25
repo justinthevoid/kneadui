@@ -1,5 +1,12 @@
 # @kneadui/theme-knead
 
+## 0.1.0-next.15
+
+### Minor Changes
+
+- aa55e7c: **MIT.** Every `@kneadui` package is now under the MIT license, with the text in `LICENSE`.
+- aa55e7c: **The five starter hues have plain names:** `clay`, `rose`, `teal`, `violet` and `moss`, in `KneadStarterHue` and as `--knead-starter-hue-<name>`. Their colours are unchanged. An app that passes its own `hues` to `ThemeProvider` needs no change; one that used an old starter name passes that name and colour in `hues`, or takes a new one.
+
 ## 0.1.0-next.14
 
 No changes in this release.
