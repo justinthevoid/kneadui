@@ -90,7 +90,7 @@
 			outline-offset: -2px;
 		}
 		.knead-menu-item[data-tone='danger'] {
-			color: var(--knead-danger, #b3261e);
+			color: var(--knead-tone-danger-text, #b3261e);
 		}
 		.check {
 			display: inline-flex;

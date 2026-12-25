@@ -282,7 +282,7 @@
 			border: 2px dashed var(--knead-tone-info-edge, #0068cc);
 		}
 		[data-layout='inline'] .toggle[aria-invalid='true'] .mark {
-			border: 2px solid var(--knead-danger, #a52d2b);
+			border: 2px solid var(--knead-tone-danger-text, #a52d2b);
 		}
 		[data-layout='inline'] .toggle:disabled .mark {
 			opacity: 0.55;

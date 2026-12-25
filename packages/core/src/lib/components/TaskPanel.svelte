@@ -39,8 +39,8 @@
 			min-inline-size: 0;
 			padding: clamp(1rem, 3cqi, 2rem);
 			border: 1px solid var(--knead-border, #d9d4cb);
-			border-radius: var(--knead-radius-lg, 1.25rem);
-			background: var(--knead-surface, #faf8f3);
+			border-radius: var(--knead-radius-page, 1.25rem);
+			background: var(--knead-surface-resting, #faf8f3);
 			color: var(--knead-text, #292825);
 			font-family: var(--knead-font-body, inherit);
 		}
@@ -69,13 +69,13 @@
 			letter-spacing: 0.08em;
 			font-weight: 650;
 			text-transform: uppercase;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			margin: 0 0 0.65rem;
 		}
 		.description {
 			font-size: 0.875rem;
 			line-height: 1.65;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			margin: 0.6rem 0 0;
 			max-inline-size: 65ch;
 			overflow-wrap: anywhere;

@@ -396,7 +396,7 @@
 			box-sizing: border-box;
 			padding: var(--knead-space-2, 0.5rem);
 			border: 1px solid var(--knead-border, #d2cbc0);
-			border-radius: var(--knead-radius-md, 1rem);
+			border-radius: var(--knead-radius-container, 1rem);
 			background: var(--knead-surface-raised, #fff);
 			color: var(--knead-text, #292620);
 			font-family: var(--knead-font-body, inherit);
@@ -411,7 +411,7 @@
 			inline-size: max-content;
 			max-inline-size: min(24rem, var(--bits-select-content-available-width, calc(100vw - 16px)));
 			max-block-size: min(20rem, var(--bits-select-content-available-height, 50vh));
-			background: var(--knead-elevation-floating-surface, #fffefa);
+			background: var(--knead-surface-floating, #fffefa);
 			box-shadow: var(--knead-elevation-floating, 0 12px 32px #0000002e);
 		}
 		.options.inline {

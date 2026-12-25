@@ -355,7 +355,7 @@
 							{/if}
 							<Button
 								size="sm"
-								variant="ghost"
+								variant="quiet"
 								data-control="dismiss"
 								aria-label={'Dismiss ' + item.title}
 								onclick={(event) => dismiss(item.id, event.currentTarget)}>Dismiss</Button
@@ -424,7 +424,7 @@
 			color: var(--knead-text);
 			background: var(--knead-surface-raised);
 			box-shadow: var(--knead-elevation-raised);
-			animation-duration: var(--knead-duration-normal);
+			animation-duration: var(--knead-duration-medium);
 			animation-timing-function: var(--knead-ease);
 		}
 		.floating .toast {

@@ -390,7 +390,7 @@
 			overflow-wrap: anywhere;
 		}
 		.label-row span {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-variant-numeric: var(--knead-font-numeric, tabular-nums);
 			text-align: end;
 		}
@@ -408,7 +408,7 @@
 			inset-block: 0;
 			margin-block: auto;
 			block-size: 0.35rem;
-			border-radius: var(--knead-radius-pill, 999px);
+			border-radius: var(--knead-radius-full, 999px);
 			background: var(--knead-surface-muted, #e5e0d7);
 			overflow: hidden;
 			pointer-events: none;
@@ -461,7 +461,7 @@
 			border: 2px solid var(--knead-accent, #745845);
 			border-radius: 50%;
 			background: var(--knead-surface-raised, #fffefa);
-			box-shadow: var(--knead-shadow-sm, 0 1px 3px #0002);
+			box-shadow: var(--knead-shadow-resting, 0 1px 3px #0002);
 		}
 		input::-moz-range-thumb {
 			block-size: 0.9rem;

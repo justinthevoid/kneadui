@@ -75,7 +75,7 @@
 	let headingTag = $derived(`h${Math.min(6, Math.max(2, Math.trunc(headingLevel) || 2))}`);
 	let hueColor = $derived(
 		hue && isHueName(hue)
-			? `var(--knead-hue-${hue}, var(--knead-starter-hue-${hue}, var(--knead-text-secondary, var(--knead-text-muted))))`
+			? `var(--knead-hue-${hue}, var(--knead-starter-hue-${hue}, var(--knead-text-secondary)))`
 			: undefined
 	);
 	// Without a project there is no line above the title, so the title keeps the tone's words.
@@ -134,7 +134,7 @@
 			--card-tone-text: var(--knead-tone-neutral-text, #4f483f);
 			--card-tone-border: var(--knead-tone-neutral-border, var(--knead-border, #d2cbc0));
 			/* The card's layer: its surface, its sheen, its shadow (rim and drop) and its grain. */
-			--card-surface: var(--knead-surface-raised, var(--knead-elevation-raised-surface, #ffffff));
+			--card-surface: var(--knead-surface-raised, #ffffff);
 			--card-sheen: var(--knead-sheen-raised, none);
 			--card-elevation: var(--knead-elevation-raised, none);
 			--card-grain: var(--knead-grain-raised, 0);
@@ -145,7 +145,7 @@
 			min-inline-size: 0;
 			/* A neutral card has no rail: its start edge is the same 1px border as its other sides. */
 			border: 1px solid var(--knead-border, #d2cbc0);
-			border-radius: var(--knead-radius-container, var(--knead-radius-md, 1rem));
+			border-radius: var(--knead-radius-container, 1rem);
 			/* The light falls across the surface: the sheen over the surface colour, the grain on top. */
 			background-color: var(--card-surface);
 			background-image: var(--card-sheen);
@@ -157,16 +157,13 @@
 		}
 		[data-elevation='resting'],
 		[data-elevation='flat'] {
-			--card-surface: var(--knead-surface-resting, var(--knead-elevation-flat-surface, #fcfaf6));
+			--card-surface: var(--knead-surface-resting, #fcfaf6);
 			--card-sheen: var(--knead-sheen-resting, none);
-			--card-elevation: var(--knead-elevation-resting, var(--knead-elevation-flat, none));
+			--card-elevation: var(--knead-elevation-resting, none);
 			--card-grain: var(--knead-grain-resting, 0);
 		}
 		[data-elevation='floating'] {
-			--card-surface: var(
-				--knead-surface-floating,
-				var(--knead-elevation-floating-surface, #ffffff)
-			);
+			--card-surface: var(--knead-surface-floating, #ffffff);
 			--card-sheen: var(--knead-sheen-floating, none);
 			--card-elevation: var(--knead-elevation-floating, none);
 			--card-grain: var(--knead-grain-floating, 0);
@@ -240,12 +237,8 @@
 			background-color: var(--card-tint);
 			background-image: var(--card-sheen);
 			/* Follow the card's rounded top corners without clipping the card's content. */
-			border-start-start-radius: calc(
-				var(--knead-radius-container, var(--knead-radius-md, 1rem)) - 1px
-			);
-			border-start-end-radius: calc(
-				var(--knead-radius-container, var(--knead-radius-md, 1rem)) - 1px
-			);
+			border-start-start-radius: calc(var(--knead-radius-container, 1rem) - 1px);
+			border-start-end-radius: calc(var(--knead-radius-container, 1rem) - 1px);
 			border-block-end: 1px solid var(--knead-border, #d2cbc0);
 		}
 		/* Untinted headers sit on the card, so there is no band and no divider to set them apart. */
@@ -303,7 +296,7 @@
 		/* Without a tinted header the project name is plain muted text; the tone stays in the label. */
 		[data-tint='card'] .hue-label,
 		[data-tint='none'] .hue-label {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 		}
 		.title {
 			flex: 1 1 auto;
@@ -325,7 +318,7 @@
 			max-inline-size: 100%;
 			padding: 0.0625rem 0.5rem;
 			border: 1px solid var(--card-edge);
-			border-radius: var(--knead-radius-full, var(--knead-radius-pill, 999px));
+			border-radius: var(--knead-radius-full, 999px);
 			color: var(--card-tone-text);
 			font-size: var(--knead-type-label-size, 0.75rem);
 			font-weight: var(--knead-type-label-weight, 650);
@@ -343,7 +336,7 @@
 			overflow-wrap: anywhere;
 		}
 		[data-tint='none'] .meta {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 		}
 		.body {
 			min-inline-size: 0;
@@ -352,7 +345,7 @@
 		}
 		/* Stale text is muted through colour tokens, never opacity or filters, so it stays readable. */
 		[data-tone='stale'] .body {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 		}
 		footer {
 			display: flex;

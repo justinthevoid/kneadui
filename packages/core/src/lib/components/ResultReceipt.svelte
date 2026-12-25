@@ -130,8 +130,8 @@
 		[data-compact='false'] {
 			padding: 1.125rem;
 			border: 1px solid var(--knead-border, #d9d4cb);
-			border-radius: var(--knead-radius-md, 0.85rem);
-			background: var(--knead-surface, #faf8f3);
+			border-radius: var(--knead-radius-container, 0.85rem);
+			background: var(--knead-surface-resting, #faf8f3);
 		}
 		.heading {
 			display: flex;
@@ -146,7 +146,7 @@
 		.identity {
 			font-size: 0.75rem;
 			line-height: 1.5;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			overflow-wrap: anywhere;
 		}
 		.summary {
@@ -162,7 +162,7 @@
 			border-inline-start: 2px solid var(--knead-border, #d9d4cb);
 			font-size: 0.8rem;
 			line-height: 1.65;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			overflow-wrap: anywhere;
 		}
 		[data-outcome='unknown'] .followup,
@@ -172,7 +172,7 @@
 		}
 		[data-outcome='rejected'] .followup,
 		[data-outcome='failed'] .followup {
-			border-color: var(--knead-danger, #913d32);
+			border-color: var(--knead-tone-danger-text, #913d32);
 		}
 		.actions {
 			display: flex;

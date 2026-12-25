@@ -138,7 +138,7 @@
 		}
 		.supporting {
 			font-size: 0.78rem;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 		}
 		.title-action {
 			color: inherit;
@@ -173,12 +173,12 @@
 		}
 		.marker {
 			border: 1px solid var(--knead-border, #d9d4cb);
-			border-radius: var(--knead-radius-pill, 999px);
+			border-radius: var(--knead-radius-full, 999px);
 			padding: 0.15rem 0.5rem;
 			font-size: 0.7rem;
 			line-height: 1.4;
 			font-weight: 650;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 		}
 		[data-marker='current'] {
 			border-color: var(--knead-accent, #745845);

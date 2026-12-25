@@ -85,7 +85,7 @@
 			color: var(--knead-text, #292825);
 			background: var(--knead-surface-raised, #fffefa);
 			border: 1px solid var(--knead-border, #d9d4cb);
-			border-radius: var(--knead-radius-md, 0.85rem);
+			border-radius: var(--knead-radius-container, 0.85rem);
 			resize: vertical;
 		}
 		textarea:focus-visible {
@@ -93,14 +93,14 @@
 			outline-offset: 3px;
 		}
 		textarea::placeholder {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			opacity: 1;
 		}
 		p {
 			margin: 0.6rem 0;
 			font-size: 0.75rem;
 			line-height: 1.6;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 		}
 		.submit {
 			display: flex;

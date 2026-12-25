@@ -58,7 +58,7 @@
 		[data-size='H'] {
 			flex-direction: row;
 			align-items: center;
-			color: var(--knead-text-secondary, var(--knead-text-muted, inherit));
+			color: var(--knead-text-secondary, inherit);
 			font-size: var(--knead-type-meta-size, 0.8rem);
 			font-variant-numeric: var(--knead-font-numeric, normal);
 		}

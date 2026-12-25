@@ -122,7 +122,7 @@
 		}
 		.required-mark {
 			font-weight: 400;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 		}
 		.description,
 		.error {
@@ -133,7 +133,7 @@
 		}
 		.description {
 			margin-block-start: calc(var(--knead-space-1, 0.25rem) * -1);
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 		}
 		.control {
 			display: flex;
@@ -150,22 +150,22 @@
 				var(--knead-text-secondary, #696158) 85%,
 				var(--knead-border, #d2cbc0)
 			);
-			border-radius: var(--knead-radius-md, 1rem);
+			border-radius: var(--knead-radius-container, 1rem);
 			background: var(--knead-surface-raised, #fff);
 			cursor: text;
 		}
 		[data-variant='search'] .control {
-			border-radius: var(--knead-radius-pill, 999px);
+			border-radius: var(--knead-radius-full, 999px);
 		}
 		[data-knead='text-area'] .control {
-			border-radius: var(--knead-radius-element, var(--knead-radius-md, 1rem));
+			border-radius: var(--knead-radius-element, var(--knead-radius-container, 1rem));
 		}
 		.control:focus-within {
 			outline: 3px solid var(--knead-focus, #805229);
 			outline-offset: 2px;
 		}
 		[data-invalid='true'] .control {
-			border-color: var(--knead-danger, #a52d2b);
+			border-color: var(--knead-tone-danger-text, #a52d2b);
 			border-width: 2px;
 			padding-inline: calc(var(--knead-space-3, 0.75rem) - 1px);
 		}
@@ -178,7 +178,7 @@
 			display: flex;
 			align-items: baseline;
 			gap: var(--knead-space-2, 0.5rem);
-			color: var(--knead-danger, #a52d2b);
+			color: var(--knead-tone-danger-text, #a52d2b);
 			font-weight: 600;
 		}
 		.error-mark {

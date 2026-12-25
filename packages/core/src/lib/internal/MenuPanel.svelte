@@ -136,14 +136,14 @@
 			padding: var(--knead-space-2, 0.5rem);
 			border: 1px solid var(--knead-border, #d9d4cb);
 			/* A floating panel takes the page corner (DESIGN.md). */
-			border-radius: var(--knead-radius-page, var(--knead-radius-md, 0.85rem));
+			border-radius: var(--knead-radius-page, var(--knead-radius-container, 0.85rem));
 			color: var(--knead-text, #292825);
 			font-family: var(--knead-font-body, inherit);
 			font-size: var(--knead-type-body-size, 1rem);
 			line-height: var(--knead-type-body-leading, 1.5);
 			overflow-wrap: anywhere;
 			/* Resolve public timing tokens through CSS without assigning an animation name. */
-			animation-duration: var(--knead-duration-normal, 200ms);
+			animation-duration: var(--knead-duration-medium, 200ms);
 			animation-timing-function: var(--knead-ease, ease);
 		}
 		.floating {
@@ -153,7 +153,7 @@
 			max-inline-size: min(22rem, var(--bits-dropdown-menu-content-available-width, 100vw));
 			max-block-size: var(--bits-dropdown-menu-content-available-height, none);
 			overflow-y: auto;
-			background-color: var(--knead-elevation-floating-surface, #fffefa);
+			background-color: var(--knead-surface-floating, #fffefa);
 			background-image: var(--knead-sheen-floating, none);
 			box-shadow: var(--knead-elevation-floating, 0 12px 32px #0000002e);
 			transform-origin: var(--bits-dropdown-menu-content-transform-origin, top left);
@@ -162,7 +162,7 @@
 			position: static;
 			min-inline-size: min(12rem, 100%);
 			max-inline-size: min(22rem, 100%);
-			background-color: var(--knead-elevation-raised-surface, #fffefa);
+			background-color: var(--knead-surface-raised, #fffefa);
 			background-image: var(--knead-sheen-raised, none);
 			box-shadow: var(--knead-elevation-raised, 0 1px 3px #0000001f);
 			transform-origin: top left;

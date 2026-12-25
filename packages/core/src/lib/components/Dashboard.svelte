@@ -188,7 +188,7 @@
 									title={detail.label}
 									icon={Maximize2}
 									iconOnly
-									variant="ghost"
+									variant="quiet"
 									size="sm"
 									align="end"
 									{closeLabel}
@@ -200,7 +200,7 @@
 									label={detail.label}
 									icon={Maximize2}
 									iconOnly
-									variant="ghost"
+									variant="quiet"
 									size="sm"
 									aria-haspopup={floating ? 'dialog' : undefined}
 									aria-expanded={open}

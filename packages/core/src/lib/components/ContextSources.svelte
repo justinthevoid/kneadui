@@ -70,7 +70,7 @@
 			gap: 0.75rem;
 			padding: 0.75rem;
 			border: 1px solid var(--knead-border, #d9d4cb);
-			border-radius: var(--knead-radius-sm, 0.5rem);
+			border-radius: var(--knead-radius-element, 0.5rem);
 			min-block-size: 3rem;
 			overflow-wrap: anywhere;
 		}
@@ -89,14 +89,14 @@
 			display: block;
 			font-size: 0.75rem;
 			line-height: 1.6;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			white-space: pre-wrap;
 		}
 		img {
 			inline-size: 3rem;
 			block-size: 3rem;
 			object-fit: cover;
-			border-radius: var(--knead-radius-sm, 0.5rem);
+			border-radius: var(--knead-radius-element, 0.5rem);
 			flex: none;
 		}
 		input {
@@ -114,7 +114,7 @@
 		.empty {
 			font-size: 0.8rem;
 			line-height: 1.6;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 		}
 	}
 </style>

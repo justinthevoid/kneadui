@@ -476,7 +476,7 @@
 				{#if confirm}
 					{#if dismissible}
 						<Button
-							variant="ghost"
+							variant="quiet"
 							aria-disabled={!canDismiss || undefined}
 							onclick={() => {
 								if (canDismiss) requestClose('programmatic');
@@ -640,8 +640,8 @@
 			min-inline-size: 0;
 			max-block-size: min(calc(100dvh - var(--inset, 0px) - 2rem), 48rem);
 			border: 1px solid var(--knead-border, #d2cbc0);
-			border-radius: var(--knead-radius-page, var(--knead-radius-lg, 1.75rem));
-			background: var(--knead-elevation-floating-surface, var(--knead-surface));
+			border-radius: var(--knead-radius-page, 1.75rem);
+			background: var(--knead-surface-floating, var(--knead-surface-resting));
 			background-image: var(--knead-sheen-floating, none);
 			box-shadow: var(--knead-elevation-floating, 0 12px 32px #0000002e);
 			overflow-wrap: anywhere;
@@ -667,8 +667,8 @@
 		}
 		.inline .surface {
 			max-block-size: none;
-			border-radius: var(--knead-radius-container, var(--knead-radius-md, 1rem));
-			background: var(--knead-elevation-raised-surface, var(--knead-surface));
+			border-radius: var(--knead-radius-container, 1rem);
+			background: var(--knead-surface-raised, var(--knead-surface-resting));
 			background-image: var(--knead-sheen-raised, none);
 			box-shadow: var(--knead-elevation-raised, 0 1px 3px #0000001f);
 		}
@@ -745,7 +745,7 @@
 			padding-block-end: var(--knead-space-3, 0.75rem);
 		}
 		.feedback[data-outcome='failed'] {
-			color: var(--knead-danger, var(--knead-text));
+			color: var(--knead-tone-danger-text, var(--knead-text));
 		}
 		footer {
 			display: flex;

@@ -98,7 +98,7 @@
 			display: block;
 			font-size: 0.7rem;
 			font-weight: 400;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			margin-block-start: 0.15rem;
 		}
 		[data-state='current'] .number {

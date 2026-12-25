@@ -56,7 +56,7 @@
 			padding: var(--knead-space-4, 1rem);
 			min-inline-size: 0;
 			border: 1px dashed var(--knead-border, #d9d4cb);
-			border-radius: var(--knead-radius-md, 0.85rem);
+			border-radius: var(--knead-radius-container, 0.85rem);
 			background: var(--knead-surface-muted, #eeebe4);
 			color: var(--knead-text, #292825);
 			font-family: var(--knead-font-body, inherit);
@@ -68,8 +68,8 @@
 			block-size: 2.5rem;
 			flex: none;
 			border-radius: var(--knead-radius-inner, 8px);
-			background: var(--knead-surface, #faf8f3);
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			background: var(--knead-surface-resting, #faf8f3);
+			color: var(--knead-text-secondary, #6f6a61);
 		}
 		.symbol svg {
 			inline-size: 1.7rem;
@@ -91,7 +91,7 @@
 			margin: var(--knead-space-1, 0.25rem) 0 0;
 			font-size: var(--knead-type-meta-size, 0.875rem);
 			line-height: var(--knead-type-body-leading, 1.45);
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			overflow-wrap: anywhere;
 		}
 		.actions {
@@ -102,7 +102,8 @@
 		}
 		[data-kind='error'] {
 			border-style: solid;
-			border-inline-start: 3px solid var(--knead-tone-danger-edge, var(--knead-danger, #913d32));
+			border-inline-start: 3px solid
+				var(--knead-tone-danger-edge, var(--knead-tone-danger-text, #913d32));
 		}
 		@container (max-width: 280px) {
 			.empty-state {

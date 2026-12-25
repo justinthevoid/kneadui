@@ -149,7 +149,7 @@
 			align-items: baseline;
 			justify-content: space-between;
 			gap: 0.5rem;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.72rem;
 			font-variant-numeric: tabular-nums;
 			line-height: 1.5;
@@ -163,7 +163,7 @@
 		}
 		.explanation,
 		.unavailable {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.72rem;
 			line-height: 1.5;
 			overflow-wrap: anywhere;

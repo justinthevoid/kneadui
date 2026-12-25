@@ -98,7 +98,7 @@
 			padding: 0;
 			border: 0;
 			/* Buttons are pills (DESIGN.md), labelled at the meta size. */
-			border-radius: var(--knead-radius-full, var(--knead-radius-md, 0.85rem));
+			border-radius: var(--knead-radius-full, var(--knead-radius-container, 0.85rem));
 			background: transparent;
 			color: var(--knead-text, #292825);
 			font: inherit;
@@ -124,7 +124,7 @@
 			border: 1px solid var(--knead-border, #d9d4cb);
 			border-radius: inherit;
 			background: var(--knead-surface-raised, #fffefa);
-			box-shadow: var(--knead-shadow-sm, 0 1px 2px #0000000a);
+			box-shadow: var(--knead-shadow-resting, 0 1px 2px #0000000a);
 			transform-origin: center;
 			transition:
 				transform var(--knead-duration-fast, 120ms) var(--knead-ease, ease),

@@ -17,8 +17,6 @@
 		}
 	},
 	"tokens": {
-		"--knead-accent": "--knead-text",
-		"--knead-accent-hover": null,
 		"--knead-bg": "--knead-surface-desk",
 		"--knead-danger": "--knead-tone-danger-text",
 		"--knead-danger-surface": "--knead-tone-danger-surface",
@@ -27,7 +25,6 @@
 		"--knead-elevation-flat-surface": "--knead-surface-resting",
 		"--knead-elevation-floating-surface": "--knead-surface-floating",
 		"--knead-elevation-raised-surface": "--knead-surface-raised",
-		"--knead-on-accent": "--knead-surface-desk",
 		"--knead-radius-lg": "--knead-radius-page",
 		"--knead-radius-md": "--knead-radius-container",
 		"--knead-radius-pill": "--knead-radius-full",
@@ -35,7 +32,6 @@
 		"--knead-shadow-md": "--knead-shadow-raised",
 		"--knead-shadow-sm": "--knead-shadow-resting",
 		"--knead-surface": "--knead-surface-resting",
-		"--knead-surface-muted": "--knead-surface-sunk",
 		"--knead-text-muted": "--knead-text-secondary"
 	}
 }

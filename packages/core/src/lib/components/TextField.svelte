@@ -147,7 +147,7 @@
 			line-height: 1.4;
 		}
 		input::placeholder {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			opacity: 1;
 		}
 		input::-webkit-search-cancel-button,
@@ -161,7 +161,7 @@
 			display: inline-flex;
 			flex: none;
 			align-items: center;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			font-size: 0.875rem;
 		}
 		/* The drawn circle stays 2rem. Its target grows around it for touch, into the field's own
@@ -181,7 +181,7 @@
 			border: 0;
 			outline: none;
 			background: transparent;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			cursor: pointer;
 		}
 		.clear-mark {
@@ -190,7 +190,7 @@
 			justify-content: center;
 			inline-size: 2rem;
 			block-size: 2rem;
-			border-radius: var(--knead-radius-pill, 999px);
+			border-radius: var(--knead-radius-full, 999px);
 		}
 		.clear:focus-visible .clear-mark {
 			outline: 3px solid var(--knead-focus, #805229);

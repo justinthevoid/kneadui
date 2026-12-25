@@ -130,9 +130,9 @@
 			min-inline-size: 0;
 			/* Normal and empty have no rail: the start edge is the same 1px border as the other sides. */
 			border: 1px solid var(--knead-border, #d2cbc0);
-			border-radius: var(--knead-radius-md, 1rem);
+			border-radius: var(--knead-radius-container, 1rem);
 			/* A resting surface, with the light falling across it. */
-			background-color: var(--knead-elevation-flat-surface, var(--knead-surface, #fcfaf6));
+			background-color: var(--knead-surface-resting, #fcfaf6);
 			background-image: var(--knead-sheen-resting, none);
 			color: var(--knead-text, #292620);
 			font-family: var(--knead-font-body, inherit);
@@ -253,10 +253,7 @@
 		}
 		.label {
 			min-inline-size: 0;
-			color: var(
-				--knead-trend-label,
-				var(--knead-text-secondary, var(--knead-text-muted, #696158))
-			);
+			color: var(--knead-trend-label, var(--knead-text-secondary, #696158));
 			font-size: var(--knead-trend-label-size, 1rem);
 			font-weight: 600;
 			line-height: 1.35;
@@ -283,17 +280,14 @@
 		.change {
 			grid-area: change;
 			min-inline-size: 0;
-			color: var(
-				--knead-trend-label,
-				var(--knead-text-secondary, var(--knead-text-muted, #696158))
-			);
+			color: var(--knead-trend-label, var(--knead-text-secondary, #696158));
 			font-size: var(--knead-trend-change-size, 1rem);
 			line-height: 1.4;
 		}
 		.extra {
 			grid-area: extra;
 			min-inline-size: 0;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			font-size: var(--knead-trend-extra-size, 0.875rem);
 			line-height: 1.35;
 		}
@@ -303,7 +297,7 @@
 		}
 		.empty {
 			grid-area: value;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			font-size: var(--knead-trend-change-size, 1rem);
 			line-height: 1.4;
 		}
@@ -317,7 +311,7 @@
 			flex: none;
 			padding: 0.0625rem 0.625rem;
 			border: 1px dashed var(--knead-trend-stale-tag-border, var(--knead-tone-stale-edge, #8f877d));
-			border-radius: var(--knead-radius-pill, 999px);
+			border-radius: var(--knead-radius-full, 999px);
 			color: var(--knead-tone-stale-text, #5c564e);
 			font-size: var(--knead-trend-tag-size, 0.8rem);
 			font-weight: 650;

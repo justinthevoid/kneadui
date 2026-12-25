@@ -289,7 +289,7 @@
 			min-inline-size: 0;
 			padding: var(--knead-space-1, 0.25rem);
 			border: 1px solid var(--knead-border, #d2cbc0);
-			border-radius: var(--knead-radius-md, 1rem);
+			border-radius: var(--knead-radius-container, 1rem);
 			background: var(--knead-surface-muted, #e9e4dc);
 		}
 		.segment {
@@ -305,7 +305,7 @@
 			padding: 0;
 			background: transparent;
 			font: inherit;
-			border-radius: calc(var(--knead-radius-md, 1rem) - 0.25rem);
+			border-radius: calc(var(--knead-radius-container, 1rem) - 0.25rem);
 			cursor: pointer;
 			touch-action: manipulation;
 		}
@@ -332,7 +332,7 @@
 			line-height: 1.3;
 			text-align: center;
 			overflow-wrap: anywhere;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			/* The button owns focus and pointer activation. */
 			pointer-events: none;
 			transition:
@@ -355,7 +355,7 @@
 		.native input:checked + .visual {
 			border-color: var(--knead-border, #d2cbc0);
 			background: var(--knead-surface-raised, #fff);
-			box-shadow: var(--knead-shadow-sm, none);
+			box-shadow: var(--knead-shadow-resting, none);
 			color: var(--knead-text, #292620);
 			font-weight: 700;
 		}

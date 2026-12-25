@@ -233,7 +233,7 @@
 			inline-size: 100%;
 			border-spacing: 0;
 			text-align: start;
-			background: var(--knead-surface, Canvas);
+			background: var(--knead-surface-resting, Canvas);
 			overflow-wrap: anywhere;
 		}
 		caption {
@@ -242,7 +242,7 @@
 			font-size: var(--knead-type-meta-size, 0.875rem);
 			font-weight: var(--knead-type-meta-weight, 450);
 			color: var(--knead-text-secondary, GrayText);
-			background: var(--knead-surface, Canvas);
+			background: var(--knead-surface-resting, Canvas);
 		}
 		thead.sticky {
 			position: sticky;
@@ -250,7 +250,7 @@
 			z-index: 1;
 		}
 		thead {
-			background: var(--knead-elevation-raised-surface, var(--knead-surface, Canvas));
+			background: var(--knead-surface-raised, var(--knead-surface-resting, Canvas));
 		}
 		thead th {
 			font-size: var(--knead-type-meta-size, 0.875rem);
