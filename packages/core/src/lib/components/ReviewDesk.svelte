@@ -1383,7 +1383,7 @@
 			border: 1px solid var(--knead-border, GrayText);
 			border-radius: var(--knead-radius-full, 999px);
 			background: var(--knead-surface-raised, Canvas);
-			box-shadow: var(--knead-shadow-sm, none);
+			box-shadow: var(--knead-shadow-resting, none);
 			color: var(--knead-text, CanvasText);
 		}
 		:is(.back-link, .resizer):focus-visible {
@@ -1722,7 +1722,7 @@
 			position: absolute;
 			display: flex;
 			border-radius: var(--knead-radius-full, 999px);
-			background: var(--knead-elevation-floating-surface, Canvas);
+			background: var(--knead-surface-floating, Canvas);
 			box-shadow: var(--knead-elevation-raised, none);
 		}
 		.corner {
@@ -1834,7 +1834,7 @@
 			block-size: 17px;
 			border-radius: 50%;
 			background: var(--knead-text, CanvasText);
-			color: var(--knead-bg, Canvas);
+			color: var(--knead-surface-desk, Canvas);
 		}
 
 		.panel {
@@ -1967,7 +1967,7 @@
 			border-radius: var(--knead-radius-full, 999px);
 			outline: 3px solid var(--knead-focus, Highlight);
 			outline-offset: 2px;
-			background: var(--knead-elevation-floating-surface, Canvas);
+			background: var(--knead-surface-floating, Canvas);
 			color: var(--knead-text, CanvasText);
 			font: inherit;
 			font-size: var(--knead-type-meta-size, 0.875rem);

@@ -235,7 +235,7 @@
 		.hint {
 			max-inline-size: 100%;
 			color: var(--knead-text-secondary, GrayText);
-			background-color: var(--knead-bg, Canvas);
+			background-color: var(--knead-surface-desk, Canvas);
 			padding: var(--knead-space-1, 0.25rem) var(--knead-space-2, 0.5rem);
 			border-radius: var(--knead-radius-inner, 0.5rem);
 		}
@@ -265,7 +265,7 @@
 			border: 1px solid var(--knead-border, GrayText);
 			border-radius: var(--knead-radius-inner, 0.5rem);
 			color: var(--knead-text, CanvasText);
-			background-color: var(--knead-elevation-floating-surface, Canvas);
+			background-color: var(--knead-surface-floating, Canvas);
 			background-image: var(--knead-sheen-floating, none);
 			box-shadow: var(--knead-elevation-floating, none);
 			animation-duration: var(--knead-duration-fast, 120ms);

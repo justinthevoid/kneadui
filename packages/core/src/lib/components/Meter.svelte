@@ -167,7 +167,7 @@
 			align-items: center;
 			gap: var(--knead-space-2, 0.5rem);
 			font-variant-numeric: tabular-nums;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 		}
 		.readout > span {
 			min-inline-size: 0;
@@ -179,7 +179,11 @@
 		}
 		/* A step toward the text colour, so the word reads at 4.5:1 on the desk too. */
 		[data-level='critical'] .status {
-			color: color-mix(in srgb, var(--knead-danger, #a52d2b) 88%, var(--knead-text, #292620));
+			color: color-mix(
+				in srgb,
+				var(--knead-tone-danger-text, #a52d2b) 88%,
+				var(--knead-text, #292620)
+			);
 		}
 		/* Shape carries the level as well as color: diamond for suboptimal, triangle for critical. */
 		.marker {
@@ -196,7 +200,7 @@
 		[data-level='critical'] .marker {
 			inline-size: 0.7rem;
 			block-size: 0.65rem;
-			color: var(--knead-danger, #a52d2b);
+			color: var(--knead-tone-danger-text, #a52d2b);
 			clip-path: polygon(50% 0, 100% 100%, 0 100%);
 		}
 		.track {
@@ -204,7 +208,7 @@
 			block-size: 0.625rem;
 			overflow: hidden;
 			border: 1px solid var(--knead-border, #d2cbc0);
-			border-radius: var(--knead-radius-pill, 999px);
+			border-radius: var(--knead-radius-full, 999px);
 			background: var(--knead-surface-muted, #e9e4dc);
 		}
 		[data-size='sm'] .track {
@@ -215,7 +219,7 @@
 			max-inline-size: 100%;
 			border-radius: inherit;
 			background: var(--knead-accent, #684936);
-			transition: inline-size var(--knead-duration-normal, 200ms) var(--knead-ease, ease);
+			transition: inline-size var(--knead-duration-medium, 200ms) var(--knead-ease, ease);
 		}
 		/* Progress is a measurement, not a completion animation; never trail a lower value. */
 		[data-kind='progress'] .fill {
@@ -228,8 +232,8 @@
 		[data-level='critical'] .fill {
 			background: repeating-linear-gradient(
 				135deg,
-				var(--knead-danger, #a52d2b) 0 0.3rem,
-				color-mix(in srgb, var(--knead-danger, #a52d2b) 70%, transparent) 0.3rem 0.5rem
+				var(--knead-tone-danger-text, #a52d2b) 0 0.3rem,
+				color-mix(in srgb, var(--knead-tone-danger-text, #a52d2b) 70%, transparent) 0.3rem 0.5rem
 			);
 		}
 		[data-indeterminate='true'] .fill {
@@ -248,7 +252,7 @@
 			margin: 0;
 			font-size: 0.8rem;
 			line-height: 1.5;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			overflow-wrap: anywhere;
 		}
 		/* Without motion, a static faded bar plus the progressbar role still reports work in progress. */

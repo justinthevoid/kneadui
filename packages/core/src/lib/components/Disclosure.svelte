@@ -127,7 +127,7 @@
 			gap: var(--knead-space-4, 1rem);
 			min-block-size: var(--knead-control-size, 2.75rem);
 			padding-block: var(--knead-space-3, 0.75rem);
-			border-radius: var(--knead-radius-sm, 0.5rem);
+			border-radius: var(--knead-radius-element, 0.5rem);
 			list-style: none;
 			font-size: var(--knead-type-meta-size, 0.85rem);
 			font-weight: var(--knead-type-label-weight, 650);
@@ -149,8 +149,8 @@
 		}
 		.chevron {
 			display: flex;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
-			transition: transform var(--knead-duration-normal, 200ms) var(--knead-ease, ease);
+			color: var(--knead-text-secondary, #6f6a61);
+			transition: transform var(--knead-duration-medium, 200ms) var(--knead-ease, ease);
 		}
 		details[open] .chevron {
 			transform: rotate(180deg);
@@ -158,7 +158,7 @@
 		.content {
 			min-inline-size: 0;
 			/* Resolve public timing tokens through CSS without assigning an animation name. */
-			animation-duration: var(--knead-duration-normal, 200ms);
+			animation-duration: var(--knead-duration-medium, 200ms);
 			animation-timing-function: var(--knead-ease, ease);
 		}
 		@media (prefers-reduced-motion: reduce) {

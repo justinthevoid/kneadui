@@ -70,13 +70,17 @@
 		--knead-island-accent: #86aeff;
 		--knead-island-track: #ffffff29;
 		--knead-edit-guide: #18181b24;
-		/* Old colour names, kept until 1.0 (AD-15): each follows its new token. */
-		--knead-text-muted: var(--knead-text-secondary);
+		/* A quiet opaque fill: tracks, chips, hovered rows. A sunk well is the see-through one. */
 		--knead-surface-muted: color-mix(in srgb, var(--knead-surface-resting), #1c1914 4.3%);
-		/* The primary action is ink with desk-coloured letters (DESIGN.md button-primary). */
+		/*
+		 * The primary action is ink with desk-coloured letters (DESIGN.md button-primary). A theme
+		 * with a colour of its own sets these three.
+		 */
 		--knead-accent: var(--knead-text);
 		--knead-accent-hover: color-mix(in srgb, var(--knead-text), var(--knead-surface-desk) 16%);
 		--knead-on-accent: var(--knead-surface-desk);
+		/* Old colour names, kept until 1.0 (AD-15): each follows its new token. */
+		--knead-text-muted: var(--knead-text-secondary);
 		--knead-danger: var(--knead-tone-danger-text);
 		--knead-danger-surface: var(--knead-tone-danger-surface);
 		/* Corner roles (DESIGN.md): inner things, elements, containers, pages, pills. */

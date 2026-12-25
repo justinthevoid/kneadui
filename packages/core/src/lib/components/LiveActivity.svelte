@@ -404,7 +404,7 @@
 						>{/if}
 					{#if record.link}
 						<Button
-							variant="ghost"
+							variant="quiet"
 							size="sm"
 							data-part="activity-link"
 							disabled={!port.can('openLink')}
@@ -447,7 +447,7 @@
 				title="Running operations"
 				{label}
 				class="activity-popover"
-				variant="ghost"
+				variant="quiet"
 				align="center"
 			>
 				{#snippet trigger()}{@render summary(first!)}{/snippet}
@@ -473,7 +473,7 @@
 			{#if open}
 				<section id={uid + '-details'} aria-label="Running operations" {@attach escapeWithin}>
 					{@render details()}
-					<Button variant="ghost" size="sm" onclick={closeInline}>Close</Button>
+					<Button variant="quiet" size="sm" onclick={closeInline}>Close</Button>
 				</section>
 			{/if}
 		{/if}
@@ -711,7 +711,7 @@
 		}
 		.inline section {
 			padding: var(--knead-space-2);
-			background-color: var(--knead-elevation-raised-surface, Canvas);
+			background-color: var(--knead-surface-raised, Canvas);
 			color: var(--knead-text, CanvasText);
 			border: 1px solid var(--knead-border);
 			border-radius: var(--knead-radius-container);

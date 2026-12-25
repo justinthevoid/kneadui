@@ -108,7 +108,7 @@
 			max-inline-size: 100%;
 			min-inline-size: 0;
 			border: 1px solid var(--knead-border, #d2cbc0);
-			border-radius: var(--knead-radius-pill, 999px);
+			border-radius: var(--knead-radius-full, 999px);
 			background: var(--knead-surface-raised, #fff);
 			color: var(--knead-text, #292620);
 			font-family: var(--knead-font-body, inherit);
@@ -176,7 +176,7 @@
 			border: 0;
 			border-radius: inherit;
 			background: transparent;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			cursor: pointer;
 		}
 		[data-size='sm'] .remove {

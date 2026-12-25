@@ -1076,7 +1076,7 @@
 			background-color: var(--knead-surface-resting, Canvas);
 		}
 		.slot strong {
-			color: var(--knead-text-secondary, var(--knead-text-muted, inherit));
+			color: var(--knead-text-secondary, inherit);
 			font-size: var(--knead-type-label-size, 0.75rem);
 			font-weight: var(--knead-type-label-weight, 650);
 			letter-spacing: var(--knead-type-label-tracking, 0.08em);

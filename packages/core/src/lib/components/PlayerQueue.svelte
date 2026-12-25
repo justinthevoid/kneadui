@@ -256,7 +256,7 @@
 	<div class="transport" role="group" aria-label="Playback controls">
 		<Button
 			iconOnly
-			variant="ghost"
+			variant="quiet"
 			aria-label="Previous track"
 			data-action="previous"
 			disabled={!current || currentIndex === 0}
@@ -279,7 +279,7 @@
 		</Button>
 		<Button
 			iconOnly
-			variant="ghost"
+			variant="quiet"
 			aria-label="Next track"
 			data-action="next"
 			disabled={!current || currentIndex === snapshot.entries.length - 1}
@@ -485,9 +485,9 @@
 			/* Let available width bound spacing before it squeezes enlarged text. */
 			padding: min(var(--knead-player-padding, 1.25rem), 5%);
 			border: 1px solid var(--knead-border, #d9d4cb);
-			border-radius: var(--knead-radius-lg, 1.5rem);
-			background: var(--knead-surface, #f9f7f2);
-			box-shadow: var(--knead-shadow-md, 0 8px 28px #3325140b);
+			border-radius: var(--knead-radius-page, 1.5rem);
+			background: var(--knead-surface-resting, #f9f7f2);
+			box-shadow: var(--knead-shadow-raised, 0 8px 28px #3325140b);
 			color: var(--knead-text, #292825);
 		}
 		.identity {
@@ -495,7 +495,7 @@
 			grid-template-columns: min(5rem, 96px) minmax(0, 1fr);
 			align-items: center;
 			gap: var(--knead-space-4, 1rem);
-			transition: grid-template-columns var(--knead-duration-normal, 200ms) var(--knead-ease, ease);
+			transition: grid-template-columns var(--knead-duration-medium, 200ms) var(--knead-ease, ease);
 		}
 		.identity[data-expanded='true'] {
 			grid-template-columns: min(7rem, 128px) minmax(0, 1fr);
@@ -507,7 +507,7 @@
 			aspect-ratio: 1;
 			padding: 0;
 			border: 0;
-			border-radius: var(--knead-radius-md, 0.85rem);
+			border-radius: var(--knead-radius-container, 0.85rem);
 			background: transparent;
 			cursor: pointer;
 			touch-action: manipulation;
@@ -573,7 +573,7 @@
 		}
 		.eyebrow {
 			margin: 0 0 0.4rem;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.68rem;
 			font-weight: 650;
 			text-transform: uppercase;
@@ -589,7 +589,7 @@
 		}
 		.artist {
 			margin: 0.4rem 0 0;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.85rem;
 			line-height: 1.45;
 			overflow-wrap: anywhere;
@@ -599,8 +599,8 @@
 			grid-template-rows: 0fr;
 			opacity: 0;
 			transition:
-				grid-template-rows var(--knead-duration-normal, 200ms) var(--knead-ease, ease),
-				opacity var(--knead-duration-normal, 200ms) ease;
+				grid-template-rows var(--knead-duration-medium, 200ms) var(--knead-ease, ease),
+				opacity var(--knead-duration-medium, 200ms) ease;
 		}
 		.artwork-details.expanded {
 			grid-template-rows: 1fr;
@@ -617,7 +617,7 @@
 			gap: 1rem;
 			margin: 1rem 0 0;
 			padding: 0.8rem 1rem;
-			border-radius: var(--knead-radius-md, 0.85rem);
+			border-radius: var(--knead-radius-container, 0.85rem);
 			background: var(--knead-surface-muted, #eeebe4);
 			font-size: 0.8rem;
 		}
@@ -625,7 +625,7 @@
 			min-inline-size: 0;
 		}
 		dt {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.72rem;
 		}
 		dd {
@@ -651,7 +651,7 @@
 			/* Keep the ordinary pending/result lines from shifting a queue that is still settling. */
 			min-block-size: 2.5rem;
 			padding-block-end: 0.75rem;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.72rem;
 			line-height: 1.5;
 			overflow-wrap: anywhere;
@@ -689,9 +689,9 @@
 			gap: 0.75rem;
 			margin-block-end: 1rem;
 			padding: 0.85rem;
-			border: 1px solid var(--knead-danger, #a54438);
-			border-radius: var(--knead-radius-md, 0.85rem);
-			background: var(--knead-danger-surface, #fbefeb);
+			border: 1px solid var(--knead-tone-danger-text, #a54438);
+			border-radius: var(--knead-radius-container, 0.85rem);
+			background: var(--knead-tone-danger-surface, #fbefeb);
 			font-size: 0.8rem;
 			line-height: 1.45;
 		}
@@ -706,10 +706,10 @@
 		.error .error-title {
 			margin-block-end: 0.25rem;
 			font-weight: 650;
-			color: var(--knead-danger, #a54438);
+			color: var(--knead-tone-danger-text, #a54438);
 		}
 		.queue-count {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.75rem;
 			font-weight: 450;
 		}
@@ -727,7 +727,7 @@
 			gap: 0.3rem;
 			min-inline-size: 0;
 			/* This keyed wrapper is the only owner of the reorder transform. */
-			animation-duration: var(--knead-duration-normal, 200ms);
+			animation-duration: var(--knead-duration-medium, 200ms);
 			animation-timing-function: var(--knead-ease, ease);
 		}
 		.queue-entry {
@@ -741,7 +741,7 @@
 			min-block-size: max(var(--knead-control-size, 2.75rem), 3.7rem);
 			padding: 0.6rem;
 			border: 1px solid transparent;
-			border-radius: var(--knead-radius-md, 0.85rem);
+			border-radius: var(--knead-radius-container, 0.85rem);
 			background: transparent;
 			color: inherit;
 			font: inherit;
@@ -781,7 +781,7 @@
 			min-block-size: var(--knead-control-size, 2.75rem);
 			padding: 0.4rem;
 			border: 1px solid var(--knead-border, #d9d4cb);
-			border-radius: var(--knead-radius-sm, 0.5rem);
+			border-radius: var(--knead-radius-element, 0.5rem);
 			background: var(--knead-surface-raised, #fffefa);
 			color: var(--knead-text, #292825);
 			font: inherit;
@@ -791,7 +791,7 @@
 			touch-action: manipulation;
 		}
 		.queue-move[aria-disabled='true'] {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			background: transparent;
 			border-style: dashed;
 			cursor: default;
@@ -816,14 +816,14 @@
 			white-space: nowrap;
 		}
 		.queue-number {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.68rem;
 			font-variant-numeric: tabular-nums;
 		}
 		.queue-cover {
 			inline-size: 2.5rem;
 			block-size: 2.5rem;
-			border-radius: var(--knead-radius-sm, 0.5rem);
+			border-radius: var(--knead-radius-element, 0.5rem);
 			background:
 				radial-gradient(ellipse at 15% 25%, #ffffff7a, transparent 60%),
 				linear-gradient(145deg, var(--art-from), var(--art-to));
@@ -841,7 +841,7 @@
 			overflow-wrap: anywhere;
 		}
 		.queue-artist {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.72rem;
 			line-height: 1.35;
 			overflow-wrap: anywhere;
@@ -854,7 +854,7 @@
 			padding-inline-start: 0.2rem;
 		}
 		.queue-duration {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.72rem;
 			font-variant-numeric: tabular-nums;
 		}
@@ -867,7 +867,7 @@
 		.empty {
 			margin: 0;
 			padding: 0.5rem 0 1rem;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 			font-size: 0.85rem;
 			line-height: 1.6;
 		}

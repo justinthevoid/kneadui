@@ -191,7 +191,7 @@
 			resize: none;
 		}
 		textarea::placeholder {
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			opacity: 1;
 		}
 		textarea:disabled {

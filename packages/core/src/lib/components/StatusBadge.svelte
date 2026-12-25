@@ -117,7 +117,7 @@
 			border-radius: 1px;
 		}
 		[data-tone='error'] .dot {
-			color: var(--knead-danger, #913d32);
+			color: var(--knead-tone-danger-text, #913d32);
 		}
 		[data-state='saved'] .dot,
 		[data-state='live'] .dot {

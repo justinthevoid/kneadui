@@ -414,14 +414,14 @@
 			inline-size: 100%;
 			min-inline-size: 0;
 			border: 1px solid var(--knead-border, #d2cbc0);
-			border-radius: var(--knead-radius-page, var(--knead-radius-lg, 1.75rem));
+			border-radius: var(--knead-radius-page, 1.75rem);
 			font-size: var(--knead-type-body-size, 1rem);
 			line-height: var(--knead-type-body-leading, 1.5);
 			overflow-wrap: anywhere;
 		}
 		/* Floating: the floating layer over the scrim, its sheen and its still grain (DESIGN.md). */
 		.floating .surface {
-			background-color: var(--knead-elevation-floating-surface, #ffffff);
+			background-color: var(--knead-surface-floating, #ffffff);
 			background-image: var(--knead-sheen-floating, none);
 			box-shadow: var(--knead-elevation-floating, 0 12px 32px #0000002e);
 		}
@@ -464,7 +464,7 @@
 			}
 			.floating[data-side='bottom'] .surface {
 				border-block-end-width: 1px;
-				border-radius: var(--knead-radius-page, var(--knead-radius-lg, 1.75rem));
+				border-radius: var(--knead-radius-page, 1.75rem);
 			}
 		}
 		/* Inline: a raised panel in the page's flow. */
@@ -474,8 +474,8 @@
 			max-inline-size: 36rem;
 		}
 		.inline .surface {
-			border-radius: var(--knead-radius-container, var(--knead-radius-md, 1rem));
-			background-color: var(--knead-elevation-raised-surface, #ffffff);
+			border-radius: var(--knead-radius-container, 1rem);
+			background-color: var(--knead-surface-raised, #ffffff);
 			background-image: var(--knead-sheen-raised, none);
 			box-shadow: var(--knead-elevation-raised, 0 1px 3px #0000001f);
 		}
@@ -500,7 +500,7 @@
 			inline-size: 2.5rem;
 			block-size: 0.3rem;
 			margin-block-start: var(--knead-space-2, 0.5rem);
-			border-radius: var(--knead-radius-full, var(--knead-radius-pill, 999px));
+			border-radius: var(--knead-radius-full, 999px);
 			background: var(--knead-border, #d2cbc0);
 		}
 		.header {
@@ -522,7 +522,7 @@
 		}
 		.description {
 			margin: var(--knead-space-1, 0.25rem) 0 0;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			font-size: var(--knead-type-meta-size, 0.875rem);
 			line-height: 1.5;
 		}
@@ -536,7 +536,7 @@
 			border: 0;
 			border-radius: var(--knead-radius-full, 999px);
 			background: transparent;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			cursor: pointer;
 		}
 		.close-visual {

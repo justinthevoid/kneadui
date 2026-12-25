@@ -76,10 +76,7 @@
 			overflow: visible;
 			animation-duration: var(--knead-duration-slow, 420ms);
 			animation-timing-function: var(--knead-ease, ease);
-			color: var(
-				--knead-sparkline-stroke,
-				var(--knead-text-secondary, var(--knead-text-muted, #696158))
-			);
+			color: var(--knead-sparkline-stroke, var(--knead-text-secondary, #696158));
 		}
 		.line {
 			fill: none;

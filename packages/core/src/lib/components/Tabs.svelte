@@ -203,9 +203,9 @@
 			min-block-size: var(--knead-control-size, 2.75rem);
 			padding: 0;
 			border: 0;
-			border-radius: var(--knead-radius-pill, 999px);
+			border-radius: var(--knead-radius-full, 999px);
 			background: transparent;
-			color: var(--knead-text-secondary, var(--knead-text-muted, #696158));
+			color: var(--knead-text-secondary, #696158);
 			font: inherit;
 			font-size: var(--knead-type-meta-size, 0.875rem);
 			font-weight: 600;
@@ -240,7 +240,7 @@
 			border-block-end: 1px solid var(--knead-border, #d2cbc0);
 		}
 		[data-variant='line'] .tab {
-			border-radius: var(--knead-radius-sm, 0.625rem) var(--knead-radius-sm, 0.625rem) 0 0;
+			border-radius: var(--knead-radius-element, 0.625rem) var(--knead-radius-element, 0.625rem) 0 0;
 		}
 		[data-variant='line'] .visual {
 			padding-inline: var(--knead-space-2, 0.5rem);
@@ -263,7 +263,7 @@
 		}
 		.panel {
 			min-inline-size: 0;
-			border-radius: var(--knead-radius-sm, 0.625rem);
+			border-radius: var(--knead-radius-element, 0.625rem);
 		}
 		/* Consumers may set display:flex/grid on every tabpanel, including our hidden shells.
 		   Preserve the selected-only layout contract even against unlayered application styles. */

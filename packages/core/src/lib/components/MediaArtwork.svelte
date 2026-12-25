@@ -72,19 +72,19 @@
 			flex: none;
 			overflow: hidden;
 			border: 1px solid var(--knead-border, #d9d4cb);
-			border-radius: var(--knead-radius-md, 0.85rem);
+			border-radius: var(--knead-radius-container, 0.85rem);
 			background: var(--knead-surface-muted, #eeebe4);
-			color: var(--knead-text-secondary, var(--knead-text-muted, #6f6a61));
+			color: var(--knead-text-secondary, #6f6a61);
 		}
 		[data-size='sm'] {
 			--knead-artwork-size: 3.25rem;
-			border-radius: var(--knead-radius-sm, 0.5rem);
+			border-radius: var(--knead-radius-element, 0.5rem);
 		}
 		[data-size='lg'] {
 			--knead-artwork-size: 8rem;
 		}
 		[data-shape='square'] {
-			border-radius: var(--knead-radius-sm, 0.5rem);
+			border-radius: var(--knead-radius-element, 0.5rem);
 		}
 		img {
 			inline-size: 100%;
