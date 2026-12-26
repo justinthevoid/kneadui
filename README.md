@@ -52,7 +52,7 @@ The [install guide](https://knead.justinthevoid.com/guides/install/) covers the 
 | [`@kneadui/theme-knead`](packages/theme-knead) | The house look, as CSS variables                                                        |
 | [`@kneadui/host`](packages/host)               | Adapters for ChatGPT and other MCP Apps hosts, and for Telegram. Only needed inside one |
 
-All three share one version. Keep them the same in your app.
+All three share one version. Keep them the same in your app. Knead follows [semantic versioning](https://semver.org): a renamed name keeps working until the next major version.
 
 ## With a coding agent
 
