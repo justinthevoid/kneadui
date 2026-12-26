@@ -73,7 +73,7 @@
     },
     "packages/core": {
       "name": "@kneadui/core",
-      "version": "0.1.0-next.17",
+      "version": "1.0.0",
       "dependencies": {
         "@jis3r/icons": "^2.9.0",
         "@lucide/svelte": "^1.73.0",
@@ -102,7 +102,7 @@
     },
     "packages/host": {
       "name": "@kneadui/host",
-      "version": "0.1.0-next.17",
+      "version": "1.0.0",
       "dependencies": {
         "@modelcontextprotocol/client": "2.4.0",
         "@modelcontextprotocol/core": "2.4.0",
@@ -126,7 +126,7 @@
     },
     "packages/theme-knead": {
       "name": "@kneadui/theme-knead",
-      "version": "0.1.0-next.17",
+      "version": "1.0.0",
       "devDependencies": {
         "prettier": "^3.8.3",
         "publint": "^0.3.21",
