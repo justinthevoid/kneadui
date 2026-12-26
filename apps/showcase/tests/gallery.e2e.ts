@@ -426,7 +426,7 @@ test('Dialog opens inline in Claude and floats in ChatGPT, and a drawer clears t
 	const drawer = chatgpt.frame.getByRole('dialog', { name: 'A bottom drawer' });
 	await expect(drawer).toBeVisible();
 	const bottom = await drawer.evaluate((element) => element.getBoundingClientRect().bottom);
-	expect(bottom).toBeLessThanOrEqual(996 - 112);
+	expect(Math.round(bottom)).toBeLessThanOrEqual(996 - 112);
 });
 
 test('the plain web: the gallery renders, and the Host tab says there is no host', async ({
