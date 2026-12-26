@@ -70,7 +70,7 @@ Comments in the code cite these by number (AD-5, AD-16). The docs site's rules p
 - **Prevents:** cycles, core growing host or app knowledge, and duplicate copies that split Svelte context or Bits UI's focus and layer stacks.
 - **Rule:** Core never depends on host or any app.
   - The theme depends on nothing.
-  - Core depends on the motion engines and the icon sets; `svelte` and `bits-ui` are its peer dependencies.
+  - Core depends on the motion engines, the icon sets and `esm-env`, which keeps development-only warnings out of production builds; `svelte` and `bits-ui` are its peer dependencies.
   - Host depends on ext-apps, and peers on core at the same exact version.
   - An app resolves one copy of `svelte`, `bits-ui` and each `@kneadui` package.
 
