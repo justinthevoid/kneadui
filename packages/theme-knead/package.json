@@ -1,6 +1,6 @@
 {
 	"name": "@kneadui/theme-knead",
-	"version": "0.1.0-next.16",
+	"version": "0.1.0-next.17",
 	"description": "Knead's house look: the --knead-* token values for @kneadui/core, in @layer knead.theme.",
 	"type": "module",
 	"style": "./theme.css",

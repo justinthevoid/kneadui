@@ -1,6 +1,6 @@
 {
 	"name": "@kneadui/host",
-	"version": "0.1.0-next.16",
+	"version": "0.1.0-next.17",
 	"description": "Host adapters for @kneadui/core's host port: MCP Apps (ext-apps 2) for ChatGPT and other hosts, Telegram Mini Apps, and a stub of each host for tests.",
 	"type": "module",
 	"scripts": {
