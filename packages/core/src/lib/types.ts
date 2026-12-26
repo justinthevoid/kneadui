@@ -14,10 +14,9 @@ export type KneadCardTint = 'header' | 'card' | 'none';
 export type KneadTrendLayout = 'row' | 'tile';
 /**
  * Elevation layers, each with a `--knead-surface-<layer>` surface, a `--knead-elevation-<layer>`
- * shadow (rim and drop shadow) and a `--knead-grain-<layer>` grain. `flat` is the old name of
- * `resting`, kept until 1.0.
+ * shadow (rim and drop shadow) and a `--knead-grain-<layer>` grain.
  */
-export type KneadElevation = 'resting' | 'flat' | 'raised' | 'floating';
+export type KneadElevation = 'resting' | 'raised' | 'floating';
 /** Starter project hues; consumers may add their own `--knead-hue-<name>`. */
 export type KneadStarterHue = 'clay' | 'rose' | 'teal' | 'violet' | 'moss';
 export type KneadHue = KneadStarterHue | (string & {});

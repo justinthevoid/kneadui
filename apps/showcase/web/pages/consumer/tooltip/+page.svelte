@@ -123,7 +123,7 @@
 		padding: 1rem;
 		min-inline-size: 0;
 		color: var(--knead-text);
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 	}
 	section {
 		display: flex;
@@ -139,7 +139,7 @@
 	}
 	dialog {
 		color: var(--knead-text);
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 		border: 1px solid var(--knead-border);
 	}
 </style>

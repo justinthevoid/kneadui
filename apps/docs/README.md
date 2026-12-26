@@ -17,7 +17,7 @@ bun run --cwd apps/docs test:e2e      # every page in a browser, by keyboard
 | The live examples                                          | `src/components/*Example.svelte`                                   |
 | Props, events, snippets, tokens, `data-part` values, types | Read from the built packages by `scripts/knead-reference.mjs`      |
 | What a prop is for, when the package has no comment on it  | `notes` at the top of a page, or `src/reference/common-notes.json` |
-| Names kept until 1.0, and what replaces them               | `packages/core/old-names.json`                                     |
+| Names on their way out, and what replaces them             | `packages/core/old-names.json`                                     |
 | The rules a guide cites                                    | `rules.md`                                                         |
 
 A note for a prop that the package already describes fails the build, so there is one source.

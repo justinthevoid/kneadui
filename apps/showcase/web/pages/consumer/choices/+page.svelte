@@ -163,7 +163,7 @@
 		padding: var(--knead-space-3);
 		min-inline-size: 0;
 		color: var(--knead-text);
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 	}
 	form {
 		margin-block-start: var(--knead-space-4);

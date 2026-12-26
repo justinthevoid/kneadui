@@ -6,17 +6,12 @@ test('new and legacy Button forms, names, variants and intent', async ({ page })
 	await openPart(page, 'actions');
 	await expect(page.getByTestId('exports')).toContainText('true');
 	const quiet = page.getByRole('button', { name: 'Quiet', exact: true });
-	const ghost = page.getByRole('button', { name: 'Ghost', exact: true });
 	await expect(quiet).toHaveAttribute('data-variant', 'quiet');
 	await expect(quiet).toMatchAriaSnapshot('- button "Quiet"');
-	await expect(ghost).toMatchAriaSnapshot('- button "Ghost"');
 	await expect(page.getByRole('button', { name: 'Remove item' })).toMatchAriaSnapshot(
 		'- button "Remove item"'
 	);
-	await expect(quiet.locator('.visual')).toHaveCSS(
-		'background-color',
-		await ghost.locator('.visual').evaluate((el) => getComputedStyle(el).backgroundColor)
-	);
+	await expect(quiet.locator('.visual')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 	const copy = page.getByRole('button', { name: 'Copy item' });
 	await expect(copy).toHaveAccessibleName('Copy item');
 	await expect(page.getByRole('button', { name: 'Fallback name' })).toHaveAccessibleName(
@@ -146,11 +141,10 @@ test('danger and status markers remain legible in forced colors', async ({ page 
 	await expect(danger).toHaveAccessibleName('Remove item');
 	const quiet = page.getByRole('button', { name: 'Quiet', exact: true });
 	await expect(quiet).toHaveAttribute('aria-busy', 'true');
-	const ghost = page.getByRole('button', { name: 'Ghost', exact: true });
 	await page.getByRole('button', { name: 'Secondary', exact: true }).focus();
-	for (const button of [ghost, quiet]) {
+	for (const button of [quiet]) {
 		await expect(button).toHaveAttribute('aria-busy', 'true');
-		await expect(button).toHaveAccessibleName(button === quiet ? 'Quiet' : 'Ghost');
+		await expect(button).toHaveAccessibleName('Quiet');
 		await page.keyboard.press('Tab');
 		await expect(button).toBeFocused();
 		await expect(button).toHaveCSS('outline-style', 'solid');
@@ -168,7 +162,7 @@ test('danger and status markers remain legible in forced colors', async ({ page 
 		expect(border.color).not.toBe(border.background);
 	}
 	await page.getByRole('button', { name: 'Toggle disabled' }).click();
-	for (const button of [ghost, quiet]) {
+	for (const button of [quiet]) {
 		await expect(button).toBeDisabled();
 		await expect(button.locator('.visual')).toHaveCSS('border-top-width', '1px');
 		const border = await button

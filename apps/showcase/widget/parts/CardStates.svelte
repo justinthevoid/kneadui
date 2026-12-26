@@ -17,7 +17,7 @@
 			<p>A card groups one thing's content with its actions.</p>
 			{#snippet actions()}
 				<Button variant="primary">Open</Button>
-				<Button variant="ghost">Dismiss</Button>
+				<Button variant="quiet">Dismiss</Button>
 			{/snippet}
 		</Card>
 	</State>
@@ -31,9 +31,9 @@
 			<p>With a card tint the tone fills the whole card.</p>
 		</Card>
 	</State>
-	<State name="flat" wide>
-		<Card title="A flat card" elevation="flat" headingLevel={3}>
-			<p>Flat sits on the page with an edge and no shadow.</p>
+	<State name="resting" wide>
+		<Card title="A resting card" elevation="resting" headingLevel={3}>
+			<p>Resting sits close to the page, with the smallest shadow.</p>
 		</Card>
 	</State>
 	<State name="floating" wide>

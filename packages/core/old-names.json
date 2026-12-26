@@ -1,37 +1,5 @@
 {
-	"exports": {
-		"BottomSheet": "Drawer with side=\"bottom\""
-	},
-	"subpaths": {
-		"./theme.css": "./structure.css"
-	},
-	"values": {
-		"Button.variant": {
-			"ghost": "quiet"
-		},
-		"Dialog.variant": {
-			"sheet": "Drawer with side=\"bottom\""
-		},
-		"KneadElevation": {
-			"flat": "resting"
-		}
-	},
-	"tokens": {
-		"--knead-bg": "--knead-surface-desk",
-		"--knead-danger": "--knead-tone-danger-text",
-		"--knead-danger-surface": "--knead-tone-danger-surface",
-		"--knead-duration-normal": "--knead-duration-medium",
-		"--knead-elevation-flat": "--knead-elevation-resting",
-		"--knead-elevation-flat-surface": "--knead-surface-resting",
-		"--knead-elevation-floating-surface": "--knead-surface-floating",
-		"--knead-elevation-raised-surface": "--knead-surface-raised",
-		"--knead-radius-lg": "--knead-radius-page",
-		"--knead-radius-md": "--knead-radius-container",
-		"--knead-radius-pill": "--knead-radius-full",
-		"--knead-radius-sm": "--knead-radius-element",
-		"--knead-shadow-md": "--knead-shadow-raised",
-		"--knead-shadow-sm": "--knead-shadow-resting",
-		"--knead-surface": "--knead-surface-resting",
-		"--knead-text-muted": "--knead-text-secondary"
-	}
+	"exports": {},
+	"values": {},
+	"tokens": {}
 }

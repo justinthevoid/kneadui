@@ -123,7 +123,7 @@ for (const [mode, forced] of [
 		if (forced) await page.emulateMedia({ forcedColors: 'active', colorScheme: mode });
 		await open(page, 'mode=' + mode);
 		const buttons = section(page, 'selected');
-		for (const variant of ['secondary', 'ghost', 'quiet', 'primary', 'danger']) {
+		for (const variant of ['secondary', 'quiet', 'primary', 'danger']) {
 			const off = buttons.getByRole('button', { name: variant + ' off' });
 			const on = buttons.getByRole('button', { name: variant + ' on' });
 			await page.mouse.move(0, 0);

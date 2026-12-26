@@ -4,7 +4,7 @@
 	import type { IconProps } from './Icon.svelte';
 
 	export interface ButtonProps extends Omit<HTMLButtonAttributes, 'children'> {
-		variant?: 'primary' | 'secondary' | 'ghost' | 'quiet' | 'danger';
+		variant?: 'primary' | 'secondary' | 'quiet' | 'danger';
 		size?: 'sm' | 'md' | 'lg';
 		busy?: boolean;
 		children?: Snippet;
@@ -135,12 +135,7 @@
 			background: var(--knead-accent, #745845);
 			color: var(--knead-on-accent, #fff);
 		}
-		:global(
-				.knead-button:is([data-variant='ghost'], [data-variant='quiet']):where(
-						[data-knead='button']
-					)
-			)
-			.visual {
+		:global(.knead-button[data-variant='quiet']:where([data-knead='button'])) .visual {
 			border-color: transparent;
 			background: transparent;
 			box-shadow: none;
@@ -230,20 +225,10 @@
 			.visual {
 				border: 1px solid ButtonText;
 			}
-			:global(
-					.knead-button:is([data-variant='ghost'], [data-variant='quiet']):where(
-							[data-knead='button']
-						)
-				)
-				.visual {
+			:global(.knead-button[data-variant='quiet']:where([data-knead='button'])) .visual {
 				border-color: ButtonText;
 			}
-			:global(
-					.knead-button:is([data-variant='ghost'], [data-variant='quiet']):disabled:where(
-							[data-knead='button']
-						)
-				)
-				.visual {
+			:global(.knead-button[data-variant='quiet']:disabled:where([data-knead='button'])) .visual {
 				border-color: GrayText;
 			}
 			/* A primary fill keeps its system pair without the forced text backplate, so labels and

@@ -8,5 +8,5 @@ A Svelte 5 component system: `packages/core` (parts, templates, motion, host por
 - No raw colours or sizes in a part, no Tailwind in a package, and every stylesheet opens with the layer line.
 - Animate only through `packages/core/src/lib/motion`, and leave a usable state when motion is off or interrupted.
 - Keep native semantics, visible focus and keyboard access.
-- A renamed or removed public name fails a test on purpose. Re-record it with `bun run --cwd packages/core surface` only when the change is meant.
+- A renamed or removed public name fails a test on purpose. Re-record it with `bun run --cwd packages/core surface` (or `packages/host`, `packages/theme-knead`) only when the change is meant.
 - Before finishing: `bun run build`, `check`, `lint`, `check:single-copy` and `test`, and a changeset when a package changed.

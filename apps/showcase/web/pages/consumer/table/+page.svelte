@@ -237,7 +237,7 @@
 		gap: var(--knead-space-3);
 		min-inline-size: 0;
 		padding: var(--knead-space-3);
-		background: var(--knead-surface);
+		background: var(--knead-surface-resting);
 		color: var(--knead-text);
 	}
 	.controls {
@@ -264,7 +264,7 @@
 	.row-action {
 		min-block-size: 44px;
 		color: inherit;
-		background: var(--knead-surface);
+		background: var(--knead-surface-resting);
 		border: 1px solid var(--knead-border);
 		border-radius: var(--knead-radius-inner);
 		padding: var(--knead-space-2);

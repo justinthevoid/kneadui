@@ -92,7 +92,7 @@
 		gap: var(--knead-space-4);
 		padding: var(--knead-space-4);
 		color: var(--knead-text);
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 		border-radius: var(--knead-radius-container);
 	}
 	section {

@@ -137,7 +137,7 @@ test('size, inset and colour changes arrive live, one change event each', async 
 	expect(await token('--knead-accent')).toBe('#ff8800');
 	expect(await token('--knead-surface-raised')).toBe('#17212b');
 	// What isn't a colour is dropped for the neutral fallback.
-	expect(await token('--knead-text-muted')).toBe('#b4b4b4');
+	expect(await token('--knead-tone-neutral-text')).toBe('#b4b4b4');
 	await expect(changes(page).last()).toHaveText('theme, colors');
 });
 

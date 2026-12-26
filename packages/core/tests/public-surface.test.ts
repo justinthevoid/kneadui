@@ -10,7 +10,7 @@ test('every recorded public name is still part of core (AD-15)', () => {
 	assert.deepEqual(
 		missing,
 		[],
-		`Public names disappeared: ${missing.join(', ')}. Keep a working alias until 1.0, ` +
+		`Public names disappeared: ${missing.join(', ')}. Keep a working alias until the next major version, ` +
 			'or regenerate public-surface.json deliberately with `bun run surface`.'
 	);
 });
@@ -19,7 +19,7 @@ test('a dropped export, prop or token is named, and an added name is not', () =>
 	const current = readSurface();
 	const reduced = structuredClone(current);
 	reduced.exports = reduced.exports.filter((name) => name !== 'ThemeProvider');
-	reduced.subpaths = reduced.subpaths.filter((name) => name !== './theme.css');
+	reduced.subpaths = reduced.subpaths.filter((name) => name !== './structure.css');
 	reduced.props.Button = reduced.props.Button.filter((name) => name !== 'variant');
 	reduced.tokens = reduced.tokens.filter((name) => name !== '--knead-accent');
 	reduced.templates.exports = reduced.templates.exports.filter((name) => name !== 'DashboardTile');
@@ -29,7 +29,7 @@ test('a dropped export, prop or token is named, and an added name is not', () =>
 
 	assert.deepEqual(missingNames(current, reduced), [
 		'exports ThemeProvider',
-		'subpaths ./theme.css',
+		'subpaths ./structure.css',
 		'tokens --knead-accent',
 		'prop Button.variant',
 		'templates DashboardTile',

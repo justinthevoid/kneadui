@@ -135,7 +135,7 @@
 		}
 		section {
 			min-inline-size: 0;
-			background: var(--knead-bg, Canvas);
+			background: var(--knead-surface-desk, Canvas);
 			color: var(--knead-text, CanvasText);
 			display: grid;
 			gap: var(--knead-space-3);

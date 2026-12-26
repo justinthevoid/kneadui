@@ -43,17 +43,6 @@ test('a prop has its type, default, kind and binding from the package', () => {
 	);
 });
 
-test('names kept until 1.0 are marked, with what replaces them', () => {
-	assert.match(reference.components.BottomSheet.replacement, /Drawer/);
-	const token = reference.tokens.find(({ name }) => name === '--knead-bg');
-	assert.equal(token.old, true);
-	assert.equal(token.replacement, '--knead-surface-desk');
-	assert.equal(
-		reference.components.Button.props.find(({ name }) => name === 'variant').old.ghost,
-		'quiet'
-	);
-});
-
 test('every part has a page in a group of the sidebar, and every template has one', () => {
 	const pages = docsPages(contents);
 	for (const name of Object.keys(recorded)) assert.ok(pages.components[name], name);

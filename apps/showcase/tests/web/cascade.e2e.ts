@@ -27,7 +27,7 @@ test('the ChatGPT preview maps host colours and keeps the house depth', async ({
 		depth: await depth(page),
 		raised: await token(page, '--knead-elevation-raised'),
 		floating: await token(page, '--knead-elevation-floating'),
-		radius: await token(page, '--knead-radius-lg'),
+		radius: await token(page, '--knead-radius-page'),
 		surface: await player(page).evaluate((node) => getComputedStyle(node).backgroundColor)
 	};
 	expect(standalone.depth.shadow).not.toBe('none');
@@ -54,7 +54,7 @@ test('the ChatGPT preview maps host colours and keeps the house depth', async ({
 			return color;
 		}, name);
 	expect(await painted('--knead-surface-raised')).toBe('rgb(255, 255, 255)');
-	expect(await painted('--knead-bg')).toMatch(
+	expect(await painted('--knead-surface-desk')).toMatch(
 		/^(rgb\(236, 236, 236\)|color\(srgb 0\.925 0\.925 0\.925\))$/
 	);
 
@@ -62,7 +62,7 @@ test('the ChatGPT preview maps host colours and keeps the house depth', async ({
 	expect(await depth(page)).toEqual(standalone.depth);
 	expect(await token(page, '--knead-elevation-raised')).toBe(standalone.raised);
 	expect(await token(page, '--knead-elevation-floating')).toBe(standalone.floating);
-	expect(await token(page, '--knead-radius-lg')).toBe(standalone.radius);
+	expect(await token(page, '--knead-radius-page')).toBe(standalone.radius);
 });
 
 test("an app's unlayered rule beats a part's rule of higher specificity", async ({ page }) => {
@@ -77,12 +77,12 @@ test('reduced motion beats an expressive character (structure over theme)', asyn
 	await gotoApp(page);
 	await page.getByLabel('Motion character', { exact: true }).selectOption('expressive');
 	await expect(provider(page)).toHaveAttribute('data-character', 'expressive');
-	expect((await token(page, '--knead-duration-normal')).trim()).toBe('280ms');
+	expect((await token(page, '--knead-duration-medium')).trim()).toBe('280ms');
 
 	// Reduced: every duration is the 120ms fade (DESIGN.md), whatever the character.
 	await page.getByLabel('Motion preference', { exact: true }).selectOption('reduced');
 	await expect(provider(page)).toHaveAttribute('data-motion', 'reduced');
-	expect((await token(page, '--knead-duration-normal')).trim()).toBe('120ms');
+	expect((await token(page, '--knead-duration-medium')).trim()).toBe('120ms');
 	expect((await token(page, '--knead-duration-slow')).trim()).toBe('120ms');
 	expect((await token(page, '--knead-press-scale')).trim()).toBe('1');
 });
@@ -94,7 +94,7 @@ test('a provider following the system reduced-motion query beats an expressive c
 	await page.getByLabel('Motion character', { exact: true }).selectOption('expressive');
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await expect(provider(page)).toHaveAttribute('data-character', 'expressive');
-	expect((await token(page, '--knead-duration-normal')).trim()).toBe('120ms');
+	expect((await token(page, '--knead-duration-medium')).trim()).toBe('120ms');
 });
 
 test("structure's own prefers-reduced-motion rule turns a root that sets no data-motion to fades", async ({
@@ -118,7 +118,7 @@ test("structure's own prefers-reduced-motion rule turns a root that sets no data
 		bare.evaluate((node) => {
 			const child = getComputedStyle(node.firstElementChild!);
 			return {
-				duration: getComputedStyle(node).getPropertyValue('--knead-duration-normal').trim(),
+				duration: getComputedStyle(node).getPropertyValue('--knead-duration-medium').trim(),
 				pressScale: getComputedStyle(node).getPropertyValue('--knead-press-scale').trim(),
 				transition: child.transitionProperty,
 				transitionDuration: child.transitionDuration,

@@ -16,7 +16,6 @@
 		<Button variant="secondary">Secondary</Button>
 		<Button aria-pressed={favourite} onclick={() => (favourite = !favourite)}>Favourite</Button>
 	</State>
-	<State name="ghost"><Button variant="ghost">Ghost</Button></State>
 	<State name="small"><Button size="sm">Small</Button></State>
 	<State name="large"><Button size="lg">Large</Button></State>
 	<State name="disabled"><Button variant="primary" disabled>Disabled</Button></State>

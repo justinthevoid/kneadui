@@ -66,7 +66,7 @@ test('every recorded token and subpath is still part of the theme (AD-15)', () =
 	assert.deepEqual(
 		missing,
 		[],
-		`Public names disappeared: ${missing.join(', ')}. Keep a working alias until 1.0, ` +
+		`Public names disappeared: ${missing.join(', ')}. Keep a working alias until the next major version, ` +
 			'or regenerate public-surface.json deliberately with `bun run surface`.'
 	);
 });
@@ -91,10 +91,12 @@ test('the theme opens with the layer order and keeps its values in knead.theme (
 });
 
 test('an unlayered rule after the theme block, or a second layer, is named', () => {
-	const unlayered = layerProblems(`${css}\n[data-knead-theme] { --knead-bg: red; }\n`);
-	assert.deepEqual(unlayered, ['outside knead.theme: [data-knead-theme] { --knead-bg: red; }']);
-	const layered = layerProblems(`${css}\n@layer knead.host { a { --knead-bg: red; } }\n`);
-	assert.deepEqual(layered, ['outside knead.theme: @layer knead.host { a { --knead-bg: red; } }']);
+	const unlayered = layerProblems(`${css}\n[data-knead-theme] { --knead-text: red; }\n`);
+	assert.deepEqual(unlayered, ['outside knead.theme: [data-knead-theme] { --knead-text: red; }']);
+	const layered = layerProblems(`${css}\n@layer knead.host { a { --knead-text: red; } }\n`);
+	assert.deepEqual(layered, [
+		'outside knead.theme: @layer knead.host { a { --knead-text: red; } }'
+	]);
 	const nested = css.replace(
 		'@layer knead.theme {',
 		'@layer knead.theme {\n\t@layer x { a { b: c; } }'

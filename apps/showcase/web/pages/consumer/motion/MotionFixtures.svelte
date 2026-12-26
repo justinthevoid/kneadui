@@ -84,7 +84,7 @@
 	function moveAndFade() {
 		if (!partialBox) return;
 		remember(
-			animate(motion, partialBox, { x: 200, opacity: 0.5 }, { duration: 1.5, ease: 'linear' })
+			animate(motion, partialBox, { x: 200, opacity: 0.5 }, { duration: 6, ease: 'linear' })
 		);
 	}
 

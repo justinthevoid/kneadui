@@ -103,7 +103,7 @@ test('a CSS time reads its first entry in milliseconds, or nothing', () => {
 	assert.equal(parseTime('0ms'), 0);
 	assert.equal(parseTime('120ms, 1s'), 120);
 	assert.equal(parseTime(' 1.5S '), 1500);
-	for (const value of ['', 'auto', 'var(--knead-duration-normal)', '-1s', '200', 'ms', null]) {
+	for (const value of ['', 'auto', 'var(--knead-duration-medium)', '-1s', '200', 'ms', null]) {
 		assert.equal(parseTime(value), undefined, String(value));
 	}
 	assert.equal(parseTime(undefined), undefined);

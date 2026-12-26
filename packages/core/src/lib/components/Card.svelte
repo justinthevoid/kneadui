@@ -155,8 +155,7 @@
 			font-size: var(--knead-type-body-size, 1rem);
 			font-weight: var(--knead-type-body-weight, 400);
 		}
-		[data-elevation='resting'],
-		[data-elevation='flat'] {
+		[data-elevation='resting'] {
 			--card-surface: var(--knead-surface-resting, #fcfaf6);
 			--card-sheen: var(--knead-sheen-resting, none);
 			--card-elevation: var(--knead-elevation-resting, none);

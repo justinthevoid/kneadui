@@ -15,7 +15,7 @@
 	/* App styles stay unlayered, so they win over the parts' layers. */
 	.note {
 		margin: 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 		font-size: 0.875rem;
 	}
 </style>

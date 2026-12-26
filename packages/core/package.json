@@ -234,7 +234,6 @@
 			"default": "./dist/host/index.js"
 		},
 		"./structure.css": "./dist/styles/structure.css",
-		"./theme.css": "./dist/styles/structure.css",
 		"./templates": {
 			"types": "./dist/templates/index.d.ts",
 			"svelte": "./dist/templates/index.js",

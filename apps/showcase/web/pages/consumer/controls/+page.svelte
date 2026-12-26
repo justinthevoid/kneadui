@@ -7,7 +7,7 @@
 		Tabs,
 		Meter,
 		Dialog,
-		BottomSheet,
+		Drawer,
 		TextField,
 		Chip,
 		Skeleton,
@@ -234,7 +234,7 @@
 						>
 					{/snippet}
 				</Dialog>
-				<BottomSheet
+				<Drawer
 					bind:open={sheetOpen}
 					title="Device actions"
 					onclose={(reason) => (lastClose = reason)}
@@ -243,7 +243,7 @@
 						<Button onclick={() => (sheetOpen = false)}>Wake</Button>
 						<Button onclick={() => (sheetOpen = false)}>Copy address</Button>
 					</div>
-				</BottomSheet>
+				</Drawer>
 				<Dialog
 					bind:open={lockedOpen}
 					title="Choose before continuing"
@@ -286,7 +286,7 @@
 		margin-top: 1rem;
 		padding: clamp(1rem, 4vw, 2rem);
 		border-radius: 1rem;
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 		color: var(--knead-text);
 	}
 	section {
@@ -301,7 +301,7 @@
 	.readout {
 		margin: 0;
 		font-size: 0.85rem;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 	}
 	.mono,
 	:global(.mono input) {

@@ -161,7 +161,7 @@
 	.frame {
 		padding: 1rem;
 		border-radius: 1.5rem;
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 	}
 	.theme-toggle {
 		min-height: 44px;

@@ -32,7 +32,7 @@
 		<ActionNotice title="A newer draft exists" description="Open it, or keep this one.">
 			{#snippet actions()}
 				<Button size="sm" variant="primary">Open the newer one</Button>
-				<Button size="sm" variant="ghost">Keep this one</Button>
+				<Button size="sm" variant="quiet">Keep this one</Button>
 			{/snippet}
 		</ActionNotice>
 	</State>

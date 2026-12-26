@@ -129,16 +129,6 @@ export const keyboard: Record<string, (example: Example) => Promise<void>> = {
 		await press('Enter');
 		await expect(frame).toContainText('Paper: Gloss');
 	},
-	'parts/bottom-sheet': async ({ page, frame, tabTo, press }) => {
-		await tabTo(button(frame, 'Share'));
-		await press('Enter');
-		const sheet = page.getByRole('dialog', { name: 'Share this album' });
-		await expect(sheet).toBeVisible();
-		await tabTo(sheet.getByRole('button', { name: 'Copy link' }));
-		await press('Enter');
-		await expect(sheet).toBeHidden();
-		await expect(frame).toContainText('Link copied');
-	},
 	'parts/disclosure': async ({ frame, tabTo, press }) => {
 		await tabTo(frame.locator('summary'));
 		await press('Enter');

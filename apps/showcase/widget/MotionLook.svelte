@@ -145,7 +145,7 @@
 	.note {
 		max-inline-size: 60ch;
 		margin: 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 		font-size: 0.875rem;
 	}
 

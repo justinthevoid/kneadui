@@ -43,7 +43,7 @@ Add a changeset with `bun x changeset` when the change reaches one of the packag
 - **Every stylesheet opens with** `@layer knead.structure, knead.theme, knead.host, knead.parts;` and puts its rules in its own layer.
 - **Motion goes through** `packages/core/src/lib/motion`, so the motion policy always applies. A test fails on anything else.
 - **Every part needs** a keyboard path, visible focus, a name for screen readers, and a state that works with no motion at all.
-- **A new public name needs a docs page.** The docs build fails without one. After adding a prop or an export, run `bun run --cwd packages/core surface`.
+- **A new public name needs a docs page.** The docs build fails without one. After adding a prop or an export, run `bun run --cwd packages/core surface` (or `packages/host`, `packages/theme-knead`).
 - **Test what a person would notice**, not how the code is arranged.
 
 [The rules](apps/docs/rules.md) explain the reasons. Comments in the code cite them by number.

@@ -218,7 +218,7 @@
 	:global(html, body) {
 		margin: 0;
 		overflow: hidden;
-		background: var(--knead-bg, Canvas);
+		background: var(--knead-surface-desk, Canvas);
 	}
 
 	.part {
@@ -230,7 +230,7 @@
 		padding: var(--knead-space-3, 0.75rem);
 		/* The host covers this much at the bottom: content ends above it. */
 		padding-block-end: calc(var(--knead-space-3, 0.75rem) + var(--host-bottom-inset, 0px));
-		background: var(--knead-bg, Canvas);
+		background: var(--knead-surface-desk, Canvas);
 		color: var(--knead-text, CanvasText);
 	}
 

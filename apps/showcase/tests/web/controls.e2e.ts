@@ -296,11 +296,11 @@ test('bottom sheet docks to the bottom edge on a narrow screen and keeps the the
 	await page.getByRole('button', { name: 'Open sheet' }).click();
 	const sheet = page.getByRole('dialog', { name: 'Device actions' });
 	await expect(sheet).toBeVisible();
-	await expect(sheet).toHaveAttribute('data-knead', 'bottom-sheet');
+	await expect(sheet).toHaveAttribute('data-knead', 'drawer');
 	const box = await sheet.boundingBox();
 	expect(box && Math.round(box.y + box.height)).toBe(800);
 	expect(box?.width).toBe(375);
-	// The portaled surface still takes its provider's dark tokens: since the sheet became a Drawer,
+	// The portaled surface still takes its provider's dark tokens:
 	// the dark floating surface over the scrim, as DESIGN.md has floating panels.
 	const surface = sheet.locator('[data-part="surface"]');
 	expect(await surface.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(

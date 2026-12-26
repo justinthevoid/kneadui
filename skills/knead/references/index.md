@@ -107,7 +107,6 @@ Import from the part's own entry, its name in kebab case: `TrendCard` from `@kne
 
 Import these from `@kneadui/core` itself:
 
-- **[BottomSheet](https://knead.justinthevoid.com/parts/bottom-sheet/)**: actions, children, class, closeLabel, description, dismissible, initialFocus, onclose, open, size, title
 - **[ContextSources](https://knead.justinthevoid.com/parts/context-sources/)**: disabled, empty, label, onselect, selected, sources
 - **[MediaArtwork](https://knead.justinthevoid.com/parts/media-artwork/)**: alt, class, decorative, fallbackLabel, shape, size, src
 - **[MediaIdentity](https://knead.justinthevoid.com/parts/media-identity/)**: actions, artworkAlt, artworkFallback, artworkSize, artworkSrc, class, current, currentLabel, heading, onopen, pending, selected, selectedLabel, showArtwork, subtitle, supporting, title, titleId
@@ -127,7 +126,7 @@ Import these from `@kneadui/core` itself:
 - `--knead-type-…`: body-leading, body-size, body-weight, date-size, date-weight, eyebrow-size, eyebrow-tracking, eyebrow-weight, headline-size, label-size, label-tracking, label-weight, meta-size, meta-weight, number-l-size, number-l-tracking, number-l-weight, number-m-size, number-m-weight, number-xl-size, number-xl-tracking, number-xl-weight, section-size, section-weight, title-leading, title-size, title-weight
 - `--knead-font-…`: body, mono, numeric
 - `--knead-text` and `--knead-text-…`: secondary, tertiary
-- `--knead-surface` and `--knead-surface-…`: desk, floating, raised, resting, sunk
+- `--knead-surface-…`: desk, floating, muted, raised, resting, sunk
 - `--knead-elevation-…`: floating, raised, resting
 - `--knead-tone-…`: danger-edge, danger-on, danger-surface, danger-text, info-edge, info-surface, info-text, neutral-edge, neutral-surface, neutral-text, stale-edge, stale-surface, stale-text, success-edge, success-surface, success-text, warning-edge, warning-surface, warning-text
 - `--knead-radius-…`: container, element, full, inner, page

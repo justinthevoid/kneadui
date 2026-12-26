@@ -171,7 +171,7 @@
 		padding: 1rem;
 	}
 	.frame {
-		background: var(--knead-bg, Canvas);
+		background: var(--knead-surface-desk, Canvas);
 		color: var(--knead-text, CanvasText);
 		padding: var(--knead-space-4);
 	}

@@ -182,7 +182,7 @@ test('the Button card shows each variant, size and state', async ({ page }) => {
 	await show(page, 'button', 'button');
 	await expect(frame.getByRole('region', { name: 'Button' })).toBeVisible();
 	for (const [group, names] of [
-		['Variants', ['Primary', 'Secondary', 'Ghost']],
+		['Variants', ['Primary', 'Secondary', 'Quiet']],
 		['Sizes', ['Small', 'Medium', 'Large']],
 		['States', ['Disabled', 'Busy']]
 	] as const) {

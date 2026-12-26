@@ -126,7 +126,7 @@
 						><path
 							d="M16 3c2.4 8 5 10.6 13 13-8 2.4-10.6 5-13 13C13.6 21 11 18.4 3 16 11 13.6 13.6 11 16 3Z"
 							fill="currentColor"
-						/><circle cx="16" cy="16" r="3" fill="var(--knead-bg)" /></svg
+						/><circle cx="16" cy="16" r="3" fill="var(--knead-surface-desk)" /></svg
 					>
 					Knead<span> UI</span>
 				</a>
@@ -398,7 +398,7 @@
 										failureArmed = true;
 									}}>{failureArmed ? 'Next command will fail' : 'Make next command fail'}</Button
 								>
-								<Button variant="ghost" onclick={() => player.setCurrentDuration(60)}
+								<Button variant="quiet" onclick={() => player.setCurrentDuration(60)}
 									>Set duration to 1:00</Button
 								>
 								<label class="toggle-row">
@@ -410,17 +410,17 @@
 									/>
 								</label>
 								<Button
-									variant="ghost"
+									variant="quiet"
 									disabled={!playerState.entries.length}
 									onclick={() => {
 										const entryId = playerState.selectedEntryId ?? playerState.currentEntryId;
 										if (entryId) player.removeEntry(entryId);
 									}}>Remove selected entry</Button
 								>
-								<Button variant="ghost" onclick={() => player.refreshQueue()}
+								<Button variant="quiet" onclick={() => player.refreshQueue()}
 									>Publish same queue snapshot</Button
 								>
-								<Button variant="ghost" onclick={resetScene}>Reset this scene</Button>
+								<Button variant="quiet" onclick={resetScene}>Reset this scene</Button>
 							</div>
 							<details class="intent-inspector">
 								<summary>Last intent</summary>
@@ -472,7 +472,7 @@
 	}
 	.lab {
 		min-height: 100svh;
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 		color: var(--knead-text);
 		font-family: var(--knead-font-body);
 		padding: 0 clamp(16px, 4vw, 64px);
@@ -505,7 +505,7 @@
 	.wordmark > span {
 		font-weight: 420;
 		margin-left: -0.4rem;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 	}
 	nav {
 		display: flex;
@@ -520,7 +520,7 @@
 		min-block-size: 44px;
 		font-size: 0.875rem;
 		text-decoration: none;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 	}
 	nav a:hover,
 	footer a:hover {
@@ -532,7 +532,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		font-size: 0.6rem;
 		font-weight: 600;
 		letter-spacing: 0.09em;
@@ -559,7 +559,7 @@
 		font-size: 0.62rem;
 		font-weight: 620;
 		letter-spacing: 0.11em;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 	}
 	.eyebrow {
 		margin: 0 0 1.15rem;
@@ -585,7 +585,7 @@
 	.intro-note > span {
 		font-size: 0.78rem;
 		line-height: 1.65;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 	}
 	.workspace {
 		display: grid;
@@ -598,7 +598,7 @@
 		padding: min(1.65rem, 28px);
 		border: 1px solid var(--knead-border);
 		border-radius: 1.8rem;
-		background: color-mix(in srgb, var(--knead-surface-muted) 56%, var(--knead-bg));
+		background: color-mix(in srgb, var(--knead-surface-muted) 56%, var(--knead-surface-desk));
 	}
 	.stage-heading,
 	.control-heading {
@@ -661,7 +661,7 @@
 	.experiment-caption,
 	.theme-context {
 		margin: 0;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		font-size: 0.875rem;
 		line-height: 1.5;
 		overflow-wrap: anywhere;
@@ -689,7 +689,7 @@
 		flex-wrap: wrap;
 		padding-top: 1.3rem;
 		font-size: 0.66rem;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 	}
 	.state-line > span:first-child {
 		display: flex;
@@ -703,13 +703,13 @@
 		border-radius: 50%;
 	}
 	.status-dot[data-pending='true'] {
-		background: var(--knead-text-muted);
+		background: var(--knead-text-secondary);
 	}
 	.fixture-note,
 	.host-note {
 		font-size: 0.66rem;
 		line-height: 1.5;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		margin: 0.75rem 0 0;
 	}
 	.host-note {
@@ -720,14 +720,14 @@
 		padding: min(1.3rem, 24px);
 		border: 1px solid var(--knead-border);
 		border-radius: 1.6rem;
-		background: var(--knead-surface);
+		background: var(--knead-surface-resting);
 		min-width: 0;
 	}
 	.control-heading {
 		margin-bottom: 1.5rem;
 	}
 	.alpha {
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		font:
 			italic 1.6rem Georgia,
 			serif;
@@ -758,7 +758,7 @@
 	.segmented button {
 		border: 1px solid transparent;
 		background: transparent;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		font: inherit;
 		font-size: 0.875rem;
 		min-height: 44px;
@@ -769,7 +769,7 @@
 	.segmented button[aria-pressed='true'] {
 		background: var(--knead-surface-raised);
 		color: var(--knead-text);
-		box-shadow: var(--knead-shadow-sm);
+		box-shadow: var(--knead-shadow-resting);
 		border-color: var(--knead-border);
 	}
 	.theme-options {
@@ -804,7 +804,7 @@
 		margin-top: 0.2rem;
 		font-size: 0.875rem;
 		line-height: 1.4;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 	}
 	.swatch {
 		flex: 0 0 28px;
@@ -850,7 +850,7 @@
 	.control-hint {
 		font-size: 0.875rem;
 		line-height: 1.55;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		margin: 0.8rem 0 1.2rem;
 	}
 	.toggle-row {
@@ -867,7 +867,7 @@
 		font-size: 0.875rem;
 		font-weight: 400;
 		line-height: 1.4;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		margin-top: 0.3rem;
 	}
 	.toggle-row input {
@@ -944,7 +944,7 @@
 	.principles p {
 		font-size: 0.75rem;
 		line-height: 1.65;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		margin: 0;
 		max-width: 28ch;
 	}
@@ -955,7 +955,7 @@
 		flex-wrap: wrap;
 		border-top: 1px solid var(--knead-border);
 		padding: 1.25rem 0 1.5rem;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		font-size: 0.67rem;
 	}
 	footer a {

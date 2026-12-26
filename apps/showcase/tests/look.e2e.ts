@@ -1,7 +1,7 @@
 // The house look in the stub hosts: the Look tab's cards sit on a lit,
 // grained desk. Checked in the pixels (each layer's patch near its surface token, grain present,
 // higher layers lighter, the desk brighter at the top left), in the tokens (shadows, rims, grain
-// and the desk light equal a no-host root's of the same mode; old names equal the new ones), and
+// and the desk light equal a no-host root's of the same mode), and
 // in time (nothing animates, two captures apart are identical). It also saves the evidence
 // screenshots for review.
 import { expect, test, type Frame, type Page } from '@playwright/test';
@@ -367,43 +367,6 @@ test('forced colours: a raised Card is Canvas, not ButtonFace', async ({ page })
 	expect(shown.background).toBe(shown.canvas);
 	// No sheen under forced colours: the system background only.
 	expect(shown.sheen).toBe('none');
-});
-
-test('each old surface and elevation name equals its new token', async ({ page }) => {
-	const pairs = [
-		['--knead-bg', '--knead-surface-desk'],
-		['--knead-surface', '--knead-surface-resting'],
-		['--knead-elevation-flat', '--knead-elevation-resting'],
-		['--knead-elevation-flat-surface', '--knead-surface-resting'],
-		['--knead-elevation-raised-surface', '--knead-surface-raised'],
-		['--knead-elevation-floating-surface', '--knead-surface-floating']
-	];
-	for (const query of ['host=chatgpt', 'host=bare']) {
-		const widget = await openLook(page, `${query}&theme=light`);
-		for (const mode of ['light', 'dark'] as const) {
-			await setMode(page, widget, mode);
-			const values = await widget.evaluate((pairs) => {
-				const provider = document.querySelector('[data-knead-theme]')!;
-				// A no-host root shows the theme's own aliases; the provider, the host mapping's.
-				const plain = document.createElement('div');
-				plain.setAttribute('data-knead-theme', '');
-				plain.setAttribute('data-mode', provider.getAttribute('data-mode')!);
-				document.body.append(plain);
-				const read = (root: Element) =>
-					pairs.map(([old, now]) => {
-						const style = getComputedStyle(root);
-						return [old, style.getPropertyValue(old).trim(), style.getPropertyValue(now).trim()];
-					});
-				const result = [...read(provider), ...read(plain)];
-				plain.remove();
-				return result;
-			}, pairs);
-			for (const [name, old, now] of values) {
-				expect(old, `${query} ${mode}: ${name}`).not.toBe('');
-				expect(old, `${query} ${mode}: ${name}`).toBe(now);
-			}
-		}
-	}
 });
 
 test("iris changes a card's surface and the desk from linen's", async ({ page }) => {

@@ -7,7 +7,7 @@ interface AppButtonProps extends ButtonProps {
 	trackingId?: string;
 }
 const legacy: AppButtonProps = {
-	variant: 'ghost',
+	variant: 'quiet',
 	busy: true,
 	disabled: false,
 	'aria-label': null,

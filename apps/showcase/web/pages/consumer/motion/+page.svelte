@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { mount, onMount, unmount, untrack } from 'svelte';
 	import {
-		BottomSheet,
 		Button,
 		Chip,
 		Dialog,
+		Drawer,
 		Disclosure,
 		Meter,
 		SegmentedControl,
@@ -167,9 +167,9 @@
 							<Button onclick={() => (dialogOpen = false)}>Close</Button>
 						{/snippet}
 					</Dialog>
-					<BottomSheet bind:open={sheetOpen} title="Fixture sheet">
+					<Drawer bind:open={sheetOpen} title="Fixture sheet">
 						<Button onclick={() => (sheetOpen = false)}>Close</Button>
-					</BottomSheet>
+					</Drawer>
 					{#if enginesMounted}<MotionFixtures scope="provided" />{/if}
 					<section class="borrowed" aria-label="A box a child animates">
 						<div class="row">
@@ -274,12 +274,12 @@
 	/* Long part timings so the tests can interrupt them; a restriction still cancels them. */
 	.parts {
 		--knead-duration-fast: 1500ms;
-		--knead-duration-normal: 1500ms;
+		--knead-duration-medium: 1500ms;
 		display: grid;
 		gap: 1.25rem;
 		padding: 1rem;
 		border-radius: 0.75rem;
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 		color: var(--knead-text);
 	}
 </style>

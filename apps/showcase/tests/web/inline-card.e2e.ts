@@ -106,7 +106,6 @@ const cutOff = (frame: Frame, selector: string) =>
 
 const panels = [
 	['dialog', '[data-knead="dialog"][data-state="open"]'],
-	['sheet', '[data-knead="bottom-sheet"][data-state="open"]'],
 	['drawer', '[data-knead="drawer"][data-state="open"]'],
 	['menu', '[role="menu"]'],
 	['popover', '[data-knead="popover"] [data-part="content"]']

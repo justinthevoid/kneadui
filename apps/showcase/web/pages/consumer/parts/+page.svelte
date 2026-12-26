@@ -98,7 +98,7 @@
 						<Button variant="primary" onclick={() => actionPresses.push('Clean up')}
 							>Clean up</Button
 						>
-						<Button variant="ghost" onclick={() => actionPresses.push('Later')}>Later</Button>
+						<Button variant="quiet" onclick={() => actionPresses.push('Later')}>Later</Button>
 					{/snippet}
 				</Card>
 				<p class="readout" data-testid="action-presses">
@@ -151,7 +151,7 @@
 		margin-top: 1rem;
 		padding: clamp(1rem, 4vw, 2rem);
 		border-radius: 1rem;
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 		color: var(--knead-text);
 	}
 	section {

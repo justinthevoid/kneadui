@@ -2,7 +2,7 @@
 // host: where the host allows floating panels it floats in the Knead root's one portal target
 // over a scrim, clear of the host's bottom inset, and drags toward its edge to dismiss (the
 // release following the motion policy); where it forbids them it opens inline as a labelled
-// region. Inside a modal Dialog it stays in that dialog. BottomSheet is Drawer with side="bottom".
+// region. Inside a modal Dialog it stays in that dialog.
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
 	chatgptInset,
@@ -79,10 +79,9 @@ async function dragBy(page: Page, drawer: Locator, by: { x?: number; y?: number 
 	return start;
 }
 
-test('the sub-path Drawer and BottomSheet are the root entry components', async ({ page }) => {
+test('the sub-path Drawer is the root entry component', async ({ page }) => {
 	await open(page, { host: 'chatgpt' });
 	await expect(page.getByTestId('same-drawer')).toHaveText('Same Drawer: true');
-	await expect(page.getByTestId('same-sheet')).toHaveText('Same BottomSheet: true');
 });
 
 test('chatgpt: Enter opens it in the portal over a scrim, clear of the inset; Escape closes it, focus back', async ({
@@ -442,7 +441,7 @@ test('claude-fullscreen: inline takes focus on opening, and Escape closes it wit
 	await expect(region).toBeHidden();
 	await expect(button).toBeFocused();
 
-	// An app-driven BottomSheet with initialFocus: focus goes where the app asked.
+	// An app-driven Drawer with initialFocus: focus goes where the app asked.
 	const opener = page.getByRole('button', { name: 'Open the sheet' });
 	await opener.click();
 	const sheet = page.getByRole('region', { name: 'Device actions', exact: true });
@@ -509,7 +508,7 @@ test('opened from content in a modal Dialog, it stays inside that dialog and wor
 	await expect(dialog).toBeHidden();
 });
 
-test('BottomSheet is Drawer on the bottom edge, with its hook, actions and reasons', async ({
+test('a Drawer the app opens docks to the bottom, with its actions and reasons', async ({
 	page
 }) => {
 	await open(page, { host: 'chatgpt' });
@@ -517,7 +516,7 @@ test('BottomSheet is Drawer on the bottom edge, with its hook, actions and reaso
 	await opener.click();
 	const sheet = drawerOf(page, 'Device actions');
 	await expect(sheet).toBeVisible();
-	await expect(sheet).toHaveAttribute('data-knead', 'bottom-sheet');
+	await expect(sheet).toHaveAttribute('data-knead', 'drawer');
 	await expect(sheet).toHaveAttribute('data-side', 'bottom');
 	await expect(sheet).toHaveAccessibleDescription('Choose what to do with this device.');
 	await expectClearOfInset(page, sheet, chatgptInset);

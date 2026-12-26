@@ -143,7 +143,7 @@
 		gap: 2rem;
 		padding: 1.5rem;
 		border-radius: 1rem;
-		background: var(--knead-bg, Canvas);
+		background: var(--knead-surface-desk, Canvas);
 		color: var(--knead-text, CanvasText);
 	}
 	section {
@@ -165,7 +165,7 @@
 	.nested {
 		padding: 1rem;
 		border-radius: 0.75rem;
-		background: var(--knead-bg, Canvas);
+		background: var(--knead-surface-desk, Canvas);
 		color: var(--knead-text, CanvasText);
 	}
 	/* The low fixture's trigger sits 250 px above the viewport's bottom: its content fits below
