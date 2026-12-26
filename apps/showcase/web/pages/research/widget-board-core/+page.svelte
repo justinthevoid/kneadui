@@ -233,7 +233,7 @@
 			max-inline-size: 100%;
 			min-block-size: 44px;
 			color: inherit;
-			background: var(--knead-surface, Canvas);
+			background: var(--knead-surface-resting, Canvas);
 		}
 		.allocation {
 			min-inline-size: 0;

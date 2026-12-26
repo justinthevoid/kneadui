@@ -101,7 +101,7 @@
 			</section>
 
 			<section data-testid="selected" aria-label="Selected buttons">
-				{#each ['secondary', 'ghost', 'quiet', 'primary', 'danger'] as const as variant (variant)}
+				{#each ['secondary', 'quiet', 'primary', 'danger'] as const as variant (variant)}
 					<div class="heading">
 						<Button {variant} aria-pressed={false}>{variant} off</Button>
 						<Button {variant} aria-pressed={true}>{variant} on</Button>

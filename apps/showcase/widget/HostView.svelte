@@ -45,7 +45,7 @@
 			{#snippet actions()}
 				<Button variant="primary" onclick={() => onpresses(presses + 1)}>Press me</Button>
 				<Button variant="secondary" onclick={() => onpresses(0)}>Reset</Button>
-				<Button variant="ghost" disabled>Ghost</Button>
+				<Button variant="quiet" disabled>Quiet</Button>
 			{/snippet}
 		</Card>
 
@@ -90,7 +90,7 @@
 
 	.presses {
 		margin: 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 	}
 
 	.draft {
@@ -105,6 +105,6 @@
 	}
 
 	.draft-outcome {
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 	}
 </style>

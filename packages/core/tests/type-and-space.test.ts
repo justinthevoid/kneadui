@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 // Figtree, the type scale, corner roles and spacing come from the theme, at DESIGN.md's
-// values on the desktop and the phone, with the old names kept (AD-15).
+// values on the desktop and the phone.
 const theme = readFileSync(new URL('../../theme-knead/theme.css', import.meta.url), 'utf8');
 const structure = readFileSync(new URL('../src/lib/styles/structure.css', import.meta.url), 'utf8');
 const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -67,17 +67,13 @@ test('Figtree comes first, and the old font name follows it', () => {
 	assert.equal(desktop['--knead-font-body'], 'var(--knead-font-sans)');
 });
 
-test("the corner roles are DESIGN.md's, and the old corner names follow them", () => {
+test("the corner roles are DESIGN.md's", () => {
 	assert.deepEqual(
 		['inner', 'element', 'container', 'page', 'full'].map(
 			(role) => desktop[`--knead-radius-${role}`]
 		),
 		['8px', '12px', '20px', '28px', '9999px']
 	);
-	assert.equal(desktop['--knead-radius-sm'], 'var(--knead-radius-element)');
-	assert.equal(desktop['--knead-radius-md'], 'var(--knead-radius-container)');
-	assert.equal(desktop['--knead-radius-lg'], 'var(--knead-radius-page)');
-	assert.equal(desktop['--knead-radius-pill'], 'var(--knead-radius-full)');
 });
 
 test("the spacing is DESIGN.md's on the desktop and the phone", () => {

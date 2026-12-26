@@ -43,7 +43,6 @@
 	import { Dialog as BitsDialog } from 'bits-ui';
 	import X from '@lucide/svelte/icons/x';
 	import { useKneadHost } from '../host/context.svelte.js';
-	import { takeBottomSheetMark } from '../internal/drawer-hook.js';
 	import {
 		inDialogOf,
 		portalTarget,
@@ -77,8 +76,6 @@
 	const titleId = `${uid}-title`;
 	const descriptionId = `${uid}-description`;
 	const regionId = `${uid}-drawer`;
-	// BottomSheet renders this Drawer under its own hook (AD-15).
-	const sheet = takeBottomSheetMark();
 	// Parts read only the port (AD-6): the drawer floats over a scrim where the host allows floating
 	// panels, and opens inline in place, as a labelled region, where it forbids them.
 	const port = useKneadHost();
@@ -298,7 +295,7 @@
 							{...props}
 							{...scope?.attributes}
 							class={['knead-drawer', 'floating', className]}
-							data-knead={sheet ? 'bottom-sheet' : 'drawer'}
+							data-knead="drawer"
 							data-side={side}
 							data-size={size}
 							data-placement="floating"
@@ -331,7 +328,7 @@
 				tabindex="-1"
 				{@attach escapeInline}
 				class={['knead-drawer', 'inline', className]}
-				data-knead={sheet ? 'bottom-sheet' : 'drawer'}
+				data-knead="drawer"
 				data-side={side}
 				data-size={size}
 				data-placement="inline"

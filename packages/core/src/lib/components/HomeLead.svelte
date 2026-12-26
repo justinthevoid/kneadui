@@ -215,9 +215,7 @@
 		/* Quiet buttons show no edge, so they sit closer and an item's actions keep to one row. */
 		:is(.card, .action)
 			:global(
-				.knead-button:is([data-variant='quiet'], [data-variant='ghost']):not(
-						[data-icon-only='true']
-					)
+				.knead-button[data-variant='quiet']:not([data-icon-only='true'])
 					> [data-knead='press-visual']
 			) {
 			padding-inline: 8px;

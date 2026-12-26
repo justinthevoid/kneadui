@@ -296,7 +296,7 @@
 	.intro {
 		max-inline-size: 60ch;
 		margin: 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 	}
 
 	/* An empty patch of desk, for the eye and for the screenshot test. */
@@ -339,7 +339,7 @@
 	.note {
 		max-inline-size: 60ch;
 		margin: 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 		font-size: 0.875rem;
 	}
 
@@ -363,7 +363,7 @@
 		gap: var(--knead-space-1, 0.25rem);
 		padding: var(--knead-space-2, 0.5rem) var(--knead-space-3, 0.75rem);
 		border: 1px solid var(--knead-border, CanvasText);
-		border-radius: var(--knead-radius-md, 0.5rem);
+		border-radius: var(--knead-radius-container, 0.5rem);
 		background: var(--knead-surface-resting, Canvas);
 		box-shadow: var(--knead-elevation-resting, none);
 		color: inherit;
@@ -381,13 +381,13 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--knead-space-2, 0.5rem);
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 		font-size: 0.8125rem;
 	}
 
 	.reading {
 		margin: var(--knead-space-2, 0.5rem) 0 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 		font-size: 0.8125rem;
 		font-variant-numeric: tabular-nums;
 	}
@@ -420,7 +420,7 @@
 
 	.well {
 		block-size: 2rem;
-		border-radius: var(--knead-radius-sm, 0.375rem);
+		border-radius: var(--knead-radius-element, 0.375rem);
 		background: var(--knead-surface-sunk, Canvas);
 	}
 

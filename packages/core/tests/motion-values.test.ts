@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-// DESIGN.md's motion values are theme tokens, the old names follow them (AD-15), the
+// DESIGN.md's motion values are theme tokens, the
 // character variants set the new names, and structure.css turns reduced into 120ms fades and
 // none into stillness.
 const theme = readFileSync(new URL('../../theme-knead/theme.css', import.meta.url), 'utf8');
@@ -60,7 +60,6 @@ test("the motion tokens are DESIGN.md's", () => {
 			'reflow-dwell': '110ms'
 		}
 	);
-	assert.equal(base['--knead-duration-normal'], 'var(--knead-duration-medium)');
 	assert.ok(base['--knead-press-scale']);
 });
 
@@ -69,18 +68,17 @@ test('the character variants set the new duration names', () => {
 		const values = declarations(theme, `[data-knead-theme][data-character='${character}'] {\n`);
 		for (const name of ['fast', 'medium', 'slow'])
 			assert.ok(values[`--knead-duration-${name}`], `${character} sets ${name}`);
-		assert.ok(!('--knead-duration-normal' in values), `${character} leaves the old name to follow`);
 	}
 });
 
 test('reduced is a 120ms fade everywhere, and none is still', () => {
 	const reduced = declarations(structure, "[data-knead-theme][data-motion='reduced'] {\n");
-	for (const name of ['fast', 'medium', 'slow', 'normal'])
+	for (const name of ['fast', 'medium', 'slow'])
 		assert.equal(reduced[`--knead-duration-${name}`], '120ms', `reduced ${name}`);
 	assert.equal(reduced['--knead-stagger'], '0ms');
 	assert.equal(reduced['--knead-lift-scale'], '1');
 	const none = declarations(structure, "[data-knead-theme][data-motion='none'] {\n");
-	for (const name of ['fast', 'medium', 'slow', 'normal'])
+	for (const name of ['fast', 'medium', 'slow'])
 		assert.equal(none[`--knead-duration-${name}`], '0ms', `none ${name}`);
 	// Reduced keeps only opacity transitions, at 120ms; none cancels every transition.
 	assert.match(

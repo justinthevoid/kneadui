@@ -174,7 +174,7 @@
 						{/snippet}
 					</EmptyState>
 				</div>
-				<Button variant="ghost" onclick={reset}>Reset fictional states</Button>
+				<Button variant="quiet" onclick={reset}>Reset fictional states</Button>
 			</section>
 		</ThemeProvider>
 	</div>
@@ -232,9 +232,9 @@
 	.canvas {
 		container-type: inline-size;
 		min-inline-size: 0;
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 		color: var(--knead-text);
-		border-radius: var(--knead-radius-lg);
+		border-radius: var(--knead-radius-page);
 		padding: clamp(0.8rem, 3cqi, 1.5rem);
 		min-block-size: 100%;
 	}
@@ -244,24 +244,24 @@
 		margin: 0 0 0.4rem;
 	}
 	.subheading {
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		font-size: 0.84rem;
 		line-height: 1.6;
 		margin: 0 0 1rem;
 	}
 	.specimen {
 		min-inline-size: 0;
-		border-radius: var(--knead-radius-md);
-		background: var(--knead-surface);
+		border-radius: var(--knead-radius-container);
+		background: var(--knead-surface-resting);
 		border: 1px solid var(--knead-border);
 		padding: 1.1rem;
 		margin-block-end: 1rem;
 	}
 	.detail {
 		background: var(--knead-surface-muted);
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		padding: 0.7rem;
-		border-radius: var(--knead-radius-sm);
+		border-radius: var(--knead-radius-element);
 		font-size: 0.8rem;
 		line-height: 1.5;
 	}

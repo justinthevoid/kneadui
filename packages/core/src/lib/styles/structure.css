@@ -62,14 +62,14 @@
 	[data-knead-theme][data-knead-desk] {
 		position: relative;
 		isolation: isolate;
-		background-color: var(--knead-surface-desk, var(--knead-bg));
+		background-color: var(--knead-surface-desk);
 		background-image: var(--knead-desk-light, none);
 		/*
 		 * On a scaled screen the page's height can end part-way through a device pixel, where the
 		 * browser's white page showed as a thin line under a dark desk. This covers that last row; a
 		 * shadow adds nothing to what the page scrolls.
 		 */
-		box-shadow: 0 1px 0 var(--knead-surface-desk, var(--knead-bg));
+		box-shadow: 0 1px 0 var(--knead-surface-desk);
 	}
 
 	[data-knead-theme][data-knead-desk]::before {
@@ -96,7 +96,6 @@
 		--knead-duration-fast: 120ms !important;
 		--knead-duration-medium: 120ms !important;
 		--knead-duration-slow: 120ms !important;
-		--knead-duration-normal: 120ms !important;
 		--knead-spring-duration: 120ms !important;
 		--knead-lift-duration: 0ms !important;
 		--knead-stagger: 0ms !important;
@@ -119,7 +118,6 @@
 		--knead-duration-fast: 0ms !important;
 		--knead-duration-medium: 0ms !important;
 		--knead-duration-slow: 0ms !important;
-		--knead-duration-normal: 0ms !important;
 		--knead-spring-duration: 0ms !important;
 		--knead-lift-duration: 0ms !important;
 		--knead-stagger: 0ms !important;
@@ -142,7 +140,6 @@
 			--knead-duration-fast: 120ms !important;
 			--knead-duration-medium: 120ms !important;
 			--knead-duration-slow: 120ms !important;
-			--knead-duration-normal: 120ms !important;
 			--knead-spring-duration: 120ms !important;
 			--knead-lift-duration: 0ms !important;
 			--knead-stagger: 0ms !important;
@@ -182,19 +179,16 @@
 	@media (prefers-contrast: more) {
 		[data-knead-theme] {
 			/* The hairlines firm up to the ink's secondary step. */
-			--knead-border: var(--knead-text-secondary, var(--knead-text-muted)) !important;
-			--knead-rule: var(--knead-text-secondary, var(--knead-text-muted)) !important;
+			--knead-border: var(--knead-text-secondary) !important;
+			--knead-rule: var(--knead-text-secondary) !important;
 		}
 	}
 
 	@media (forced-colors: active) {
 		[data-knead-theme] {
-			--knead-bg: Canvas !important;
-			--knead-surface: Canvas !important;
 			--knead-surface-raised: ButtonFace !important;
 			--knead-surface-muted: Canvas !important;
 			--knead-text: CanvasText !important;
-			--knead-text-muted: CanvasText !important;
 			--knead-text-secondary: CanvasText !important;
 			--knead-text-tertiary: CanvasText !important;
 			--knead-border: ButtonText !important;
@@ -206,16 +200,8 @@
 			/* Chromium paints a Canvas backplate behind text on accent fills, so ink it CanvasText. */
 			--knead-on-accent: CanvasText !important;
 			--knead-focus: Highlight !important;
-			--knead-danger: CanvasText !important;
-			--knead-danger-surface: Canvas !important;
-			--knead-shadow-sm: none !important;
-			--knead-shadow-md: none !important;
-			--knead-elevation-flat: none !important;
 			--knead-elevation-raised: none !important;
 			--knead-elevation-floating: none !important;
-			--knead-elevation-flat-surface: Canvas !important;
-			--knead-elevation-raised-surface: Canvas !important;
-			--knead-elevation-floating-surface: Canvas !important;
 			--knead-elevation-resting: none !important;
 			--knead-surface-desk: Canvas !important;
 			--knead-surface-resting: Canvas !important;
@@ -278,11 +264,8 @@
 			color-mix(in srgb, var(--knead-surface-raised), #000000 2%)
 		);
 		--knead-surface-desk: color-mix(in srgb, var(--knead-surface-raised), #000000 7.5%);
-		--knead-bg: var(--knead-surface-desk);
-		--knead-surface: var(--knead-surface-resting);
 		--knead-surface-muted: var(--knead-host-surface-muted, #f2f2f2);
 		--knead-text: var(--knead-host-text, #1a1a1a);
-		--knead-text-muted: var(--knead-host-text-muted, #5e5e5e);
 		--knead-border: var(--knead-host-border, #d9d9d9);
 		--knead-accent: var(--knead-host-accent, #1a1a1a);
 		--knead-accent-hover: var(
@@ -301,15 +284,12 @@
 		--knead-surface-sunk: color-mix(in srgb, var(--knead-text) 4.3%, transparent);
 		--knead-scrim: color-mix(in srgb, var(--knead-surface-desk) 55%, transparent);
 		--knead-edit-guide: color-mix(in srgb, var(--knead-text) 14%, transparent);
-		--knead-elevation-flat-surface: var(--knead-surface-resting);
-		--knead-elevation-raised-surface: var(--knead-surface-raised);
-		--knead-elevation-floating-surface: var(--knead-surface-floating);
 		/* Neutral and stale tones in a host's greys: nothing on a card is warm. */
-		--knead-tone-neutral-edge: var(--knead-text-muted);
-		--knead-tone-neutral-text: var(--knead-text-muted);
+		--knead-tone-neutral-edge: var(--knead-host-text-muted, #5e5e5e);
+		--knead-tone-neutral-text: var(--knead-host-text-muted, #5e5e5e);
 		--knead-tone-neutral-surface: color-mix(in srgb, var(--knead-surface-raised), #000000 4%);
-		--knead-tone-stale-edge: var(--knead-text-muted);
-		--knead-tone-stale-text: var(--knead-text-muted);
+		--knead-tone-stale-edge: var(--knead-host-text-muted, #5e5e5e);
+		--knead-tone-stale-text: var(--knead-host-text-muted, #5e5e5e);
 		--knead-tone-stale-surface: color-mix(in srgb, var(--knead-surface-raised), #000000 6%);
 	}
 
@@ -323,12 +303,15 @@
 		--knead-surface-desk: color-mix(in srgb, var(--knead-surface-raised), #000000 47%);
 		--knead-surface-muted: var(--knead-host-surface-muted, #2f2f2f);
 		--knead-text: var(--knead-host-text, #ececec);
-		--knead-text-muted: var(--knead-host-text-muted, #b4b4b4);
 		--knead-border: var(--knead-host-border, #4a4a4a);
 		--knead-accent: var(--knead-host-accent, #ececec);
 		--knead-on-accent: var(--knead-host-on-accent, #1a1a1a);
 		--knead-focus: var(--knead-host-focus, #6d9cfe);
+		--knead-tone-neutral-edge: var(--knead-host-text-muted, #b4b4b4);
+		--knead-tone-neutral-text: var(--knead-host-text-muted, #b4b4b4);
 		--knead-tone-neutral-surface: color-mix(in srgb, var(--knead-surface-raised), #ffffff 6%);
+		--knead-tone-stale-edge: var(--knead-host-text-muted, #b4b4b4);
+		--knead-tone-stale-text: var(--knead-host-text-muted, #b4b4b4);
 		--knead-tone-stale-surface: color-mix(in srgb, var(--knead-surface-raised), #ffffff 4%);
 	}
 }

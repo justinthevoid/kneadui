@@ -170,11 +170,11 @@ test('a shadow, elevation, radius, sizing or colour-named token in the host laye
 	const leaky = structure.replace(
 		selector,
 		selector +
-			'\n\t\t--knead-radius-lg: 1.25rem;\n\t\t--knead-shadow-sm: none;\n\t\t--knead-elevation-raised: none;\n\t\t--knead-player-padding: 1rem;\n\t\t--knead-text-size: 2rem;\n\t\t--knead-surface-padding: 0;'
+			'\n\t\t--knead-radius-page: 1.25rem;\n\t\t--knead-shadow-resting: none;\n\t\t--knead-elevation-raised: none;\n\t\t--knead-player-padding: 1rem;\n\t\t--knead-text-size: 2rem;\n\t\t--knead-surface-padding: 0;'
 	);
 	assert.deepEqual(hostLeaks(leaky), [
-		'--knead-radius-lg',
-		'--knead-shadow-sm',
+		'--knead-radius-page',
+		'--knead-shadow-resting',
 		'--knead-elevation-raised',
 		'--knead-player-padding',
 		'--knead-text-size',
@@ -189,8 +189,8 @@ test('every token override and motion cancel in the structure layer is !importan
 
 test('a structure token override without !important is named', () => {
 	const weak = structure.replace(
-		'--knead-border: var(--knead-text-secondary, var(--knead-text-muted)) !important;',
-		'--knead-border: var(--knead-text-secondary, var(--knead-text-muted));'
+		'--knead-border: var(--knead-text-secondary) !important;',
+		'--knead-border: var(--knead-text-secondary);'
 	);
 	assert.notEqual(weak, structure, 'the fixture changed structure.css');
 	assert.deepEqual(weakOverrides(weak), ['--knead-border']);
@@ -214,7 +214,7 @@ test('a motion cancel without !important is named, under the attribute and the s
 
 test('core carries no house values and no Tailwind', () => {
 	const tokens = new Set(declaredProperties(blocks(structure, '@layer knead.structure')[0]));
-	for (const token of ['--knead-radius-lg', '--knead-space-4', '--knead-font-body']) {
+	for (const token of ['--knead-radius-page', '--knead-space-4', '--knead-font-body']) {
 		assert.ok(!tokens.has(token), `${token} belongs to the theme`);
 	}
 	const files = (dir: string): string[] =>

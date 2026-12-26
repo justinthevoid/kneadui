@@ -37,7 +37,7 @@
 		['violet', 'Violet'],
 		['moss', 'Moss']
 	];
-	const elevations: KneadElevation[] = ['flat', 'raised', 'floating'];
+	const elevations: KneadElevation[] = ['resting', 'raised', 'floating'];
 	const tints: { tint: KneadCardTint; tone: KneadTone; label: string; body: string }[] = [
 		{
 			tint: 'header',
@@ -287,7 +287,7 @@
 	.panel {
 		padding: 1rem;
 		border-radius: 1.25rem;
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 		color: var(--knead-text);
 	}
 	.panel h2 {
@@ -298,7 +298,7 @@
 		margin: 1rem 0 0.5rem;
 		font-size: 0.8rem;
 		font-weight: 650;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 	}
 	.inherited {
 		margin-block-start: 2rem;

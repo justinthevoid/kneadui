@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { Button, Dialog } from '@kneadui/core';
+	import { Button, Dialog, Drawer } from '@kneadui/core';
 	import { useKneadHost } from '@kneadui/core/host';
 	import { fitBoard, scrollTile, type BoardFit } from './board.ts';
 	import { catalog, partById, type CatalogPart } from './catalog.ts';
@@ -184,17 +184,29 @@
 </div>
 
 {#if floats}
-	<Dialog
-		bind:open={dialogOpen}
-		title={current?.name ?? 'Part'}
-		description={current?.summary}
-		size="lg"
-		variant={fit.mode === 'scroll' ? 'sheet' : 'dialog'}
-		class="gallery-panel"
-		onclose={close}
-	>
-		{#if current}{@render states(current)}{/if}
-	</Dialog>
+	{#if fit.mode === 'scroll'}
+		<Drawer
+			bind:open={dialogOpen}
+			title={current?.name ?? 'Part'}
+			description={current?.summary}
+			size="lg"
+			class="gallery-panel"
+			onclose={close}
+		>
+			{#if current}{@render states(current)}{/if}
+		</Drawer>
+	{:else}
+		<Dialog
+			bind:open={dialogOpen}
+			title={current?.name ?? 'Part'}
+			description={current?.summary}
+			size="lg"
+			class="gallery-panel"
+			onclose={close}
+		>
+			{#if current}{@render states(current)}{/if}
+		</Dialog>
+	{/if}
 {/if}
 
 <style>
@@ -236,11 +248,11 @@
 		overflow: hidden;
 		isolation: isolate;
 		border: 1px solid var(--knead-border, GrayText);
-		border-radius: var(--knead-radius-md, 1rem);
+		border-radius: var(--knead-radius-container, 1rem);
 		/* Tiles rest on the desk: the resting surface, its sheen, its rim and shadow, and its grain. */
-		background-color: var(--knead-surface-resting, var(--knead-surface, Canvas));
+		background-color: var(--knead-surface-resting, Canvas);
 		background-image: var(--knead-sheen-resting, none);
-		box-shadow: var(--knead-elevation-resting, var(--knead-shadow-sm, none));
+		box-shadow: var(--knead-elevation-resting, var(--knead-shadow-resting, none));
 	}
 
 	.tile::before {
@@ -301,13 +313,13 @@
 	}
 
 	.tile:hover {
-		border-color: var(--knead-text-muted, GrayText);
+		border-color: var(--knead-text-secondary, GrayText);
 	}
 
 	.count,
 	.summary {
 		margin: 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 		font-size: 0.8125rem;
 	}
 

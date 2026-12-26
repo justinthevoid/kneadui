@@ -128,7 +128,7 @@
 	}
 </script>
 
-<Card title="What the host reports" headingLevel={2} elevation="flat">
+<Card title="What the host reports" headingLevel={2} elevation="resting">
 	<dl class="readout">
 		<dt>Core version</dt>
 		<dd data-field="core-version">{__KNEAD_BUILD_ID__.coreVersion}</dd>
@@ -228,7 +228,7 @@
 	}
 
 	dt {
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 	}
 
 	dd {

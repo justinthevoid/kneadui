@@ -190,7 +190,7 @@
 		block-size: 100%;
 		margin: 0;
 		overflow: hidden;
-		background: var(--knead-bg, Canvas);
+		background: var(--knead-surface-desk, Canvas);
 	}
 
 	.showcase {
@@ -231,7 +231,7 @@
 
 	.title p {
 		margin: 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 		font-size: 0.875rem;
 	}
 

@@ -336,7 +336,9 @@ test('with no adapter, mode="host" is unchanged: the system mode and the house c
 	await expect(provider).not.toHaveAttribute('data-host-colors');
 	expect(
 		(
-			await provider.evaluate((node) => getComputedStyle(node).getPropertyValue('--knead-bg'))
+			await provider.evaluate((node) =>
+				getComputedStyle(node).getPropertyValue('--knead-surface-desk')
+			)
 		).trim()
 	).toBe('#eceae6');
 });

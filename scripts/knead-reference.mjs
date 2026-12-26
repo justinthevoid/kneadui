@@ -27,7 +27,7 @@ export function readSurfaces() {
 	};
 }
 
-/** Names kept only until 1.0, each with what to use instead. */
+/** Renamed names that still work until the next major version, each with what to use instead. */
 export const readOldNames = () => json(at('core/old-names.json'));
 
 /** The script part of a built component, which svelte-package leaves in TypeScript. */
@@ -314,11 +314,7 @@ export function readReference(surfaces = readSurfaces()) {
 			...surfaces.core.subpaths.map((subpath) => `@kneadui/core${subpath.slice(1)}`),
 			...surfaces.host.subpaths.map((subpath) => `@kneadui/host${subpath.slice(1)}`),
 			...surfaces.theme.subpaths.map((subpath) => `@kneadui/theme-knead${subpath.slice(1)}`)
-		].map((specifier) => ({
-			specifier,
-			replacement:
-				specifier === '@kneadui/core/theme.css' ? '@kneadui/core/structure.css' : undefined
-		}))
+		].map((specifier) => ({ specifier }))
 	};
 	const missing = missingFrom(reference, surfaces, old);
 	if (missing.length)

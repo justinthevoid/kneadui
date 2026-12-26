@@ -37,7 +37,6 @@
 
 	let ready = $state(false);
 	let dialog = $state(false);
-	let sheet = $state(false);
 	let fruit = $state('fig');
 	const fruits = Array.from({ length: 16 }, (_, index) => ({
 		value: index ? `fruit-${index}` : 'fig',
@@ -79,7 +78,6 @@
 		/>
 		<div class="row">
 			<Button onclick={() => (dialog = true)}>Open the dialog</Button>
-			<Button onclick={() => (sheet = true)}>Open the sheet</Button>
 			<Menu label="Open the menu">
 				{#each ['Rename', 'Move', 'Share', 'Archive', 'Copy the link', 'Delete'] as item (item)}
 					<MenuItem>{item}</MenuItem>
@@ -98,7 +96,6 @@
 			<label>Note <input /></label>
 			{@render long()}
 		</Dialog>
-		<Dialog title="The sheet" variant="sheet" bind:open={sheet}>{@render long()}</Dialog>
 	</main>
 </ThemeProvider>
 

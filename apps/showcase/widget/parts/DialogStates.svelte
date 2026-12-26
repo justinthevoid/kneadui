@@ -39,7 +39,7 @@
 		<Dialog bind:open={withActions} title="Keep the draft?">
 			<p>The draft stays here until it is sent. Nothing is sent from this gallery.</p>
 			{#snippet actions()}
-				<Button variant="ghost" onclick={() => (withActions = false)}>Cancel</Button>
+				<Button variant="quiet" onclick={() => (withActions = false)}>Cancel</Button>
 				<Button variant="primary" onclick={() => (withActions = false)}>Keep it</Button>
 			{/snippet}
 		</Dialog>

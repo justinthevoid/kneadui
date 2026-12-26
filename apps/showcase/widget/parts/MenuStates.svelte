@@ -39,7 +39,7 @@
 		</Menu>
 	</State>
 	<State name="small trigger">
-		<Menu label="Sort" size="sm" variant="ghost">
+		<Menu label="Sort" size="sm" variant="quiet">
 			<MenuItem onSelect={choose('Newest first')}>Newest first</MenuItem>
 			<MenuItem onSelect={choose('Oldest first')}>Oldest first</MenuItem>
 		</Menu>

@@ -59,7 +59,6 @@
 			<section aria-label="Actions">
 				<Button variant="primary">Primary</Button>
 				<Button variant="secondary">Secondary</Button>
-				<Button variant="ghost" {busy} {disabled}>Ghost</Button>
 				<Button variant="quiet" {busy} {disabled}>Quiet</Button>
 				<Button variant="danger" icon={Trash2} {busy} {disabled} onclick={() => presses++}
 					>Remove item</Button
@@ -144,7 +143,7 @@
 			gap: var(--knead-space-4);
 			padding: var(--knead-space-4);
 			color: var(--knead-text);
-			background: var(--knead-bg);
+			background: var(--knead-surface-desk);
 			min-inline-size: 0;
 		}
 		section,

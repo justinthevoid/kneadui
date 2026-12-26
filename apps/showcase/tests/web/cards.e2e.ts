@@ -65,16 +65,16 @@ test('cards show every tone, hue and elevation in light and dark without relying
 		await expect(composed).not.toContainText('Problem');
 		await expect(composed.getByRole('button', { name: 'Snooze', exact: true })).toBeVisible();
 
-		// Elevation steps differ visibly: each layer, flat (resting) included, has its own shadow.
+		// Elevation steps differ visibly: each layer, resting included, has its own shadow.
 		const shadow = (level: string) =>
 			card(panel, `Elevation: ${level} (${mode})`).evaluate(
 				(node) => getComputedStyle(node).boxShadow
 			);
-		const flat = await shadow('flat');
+		const resting = await shadow('resting');
 		const raised = await shadow('raised');
-		expect(flat).not.toBe('none');
+		expect(resting).not.toBe('none');
 		expect(raised).not.toBe('none');
-		expect(raised).not.toBe(flat);
+		expect(raised).not.toBe(resting);
 		expect(await shadow('floating')).not.toBe(raised);
 	}
 	// Light and dark tints actually differ.
@@ -134,7 +134,7 @@ test('tint puts the tone in the header by default, on the whole card, or nowhere
 		await expect(none).toHaveCSS('border-inline-start-width', '5px');
 		// The project name and meta are muted rather than in the tone's colour.
 		const muted = await panel.evaluate((node) =>
-			getComputedStyle(node).getPropertyValue('--knead-text-muted').trim()
+			getComputedStyle(node).getPropertyValue('--knead-text-secondary').trim()
 		);
 		const mutedRgb = await page.evaluate((value) => {
 			const probe = document.createElement('span');

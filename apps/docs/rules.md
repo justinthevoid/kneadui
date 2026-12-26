@@ -79,11 +79,11 @@ Comments in the code cite these by number (AD-5, AD-16). The docs site's rules p
 - **Prevents:** popovers, menus and toasts (portaled outside the themed element) and Astro islands losing the theme and reduced motion.
 - **Rule:** Theme and motion state are attributes on one document-level Knead root. Core provides one portal target inside it, and every portaled part uses that target. A part with no Svelte provider above it, such as an Astro island, reads the root's attributes.
 
-### AD-15 — A defined public surface, with aliases until 1.0
+### AD-15 — A defined public surface, with aliases between majors
 
 - **Prevents:** renames and rebuilds breaking apps that already run on Knead.
 - **Rule:** The public surface is exports, props, events, `--knead-*` tokens, and the `data-knead` and `data-part` attributes. Class names are private.
-  - A renamed public name keeps a working alias until 1.0.
+  - A renamed public name keeps a working alias until the next major version.
 
 ### AD-16 — One cascade order
 

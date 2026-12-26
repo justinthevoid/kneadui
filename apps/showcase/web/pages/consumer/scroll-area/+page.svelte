@@ -99,7 +99,7 @@
 		padding: var(--knead-space-3);
 		max-inline-size: 32rem;
 		min-inline-size: 0;
-		background: var(--knead-surface);
+		background: var(--knead-surface-resting);
 		color: var(--knead-text);
 	}
 	ul {
@@ -130,7 +130,7 @@
 		position: sticky;
 		z-index: 1;
 		top: 0;
-		background: var(--knead-surface);
+		background: var(--knead-surface-resting);
 		text-align: start;
 	}
 </style>

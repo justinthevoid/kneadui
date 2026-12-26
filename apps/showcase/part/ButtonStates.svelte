@@ -9,7 +9,7 @@
 			<div class="row">
 				<Button variant="primary">Primary</Button>
 				<Button variant="secondary">Secondary</Button>
-				<Button variant="ghost">Ghost</Button>
+				<Button variant="quiet">Quiet</Button>
 			</div>
 		</div>
 		<div class="group" role="group" aria-label="Sizes">
@@ -46,7 +46,7 @@
 
 	.label {
 		margin: 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 		font-size: 0.85rem;
 	}
 

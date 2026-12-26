@@ -141,14 +141,11 @@ function contrast(a: string, b: string) {
 	return (hi + 0.05) / (lo + 0.05);
 }
 
-// The surfaces a card can sit on, by their new names and the old ones (AD-15).
+// The surfaces a card can sit on.
 const cardSurfaces = [
 	'--knead-surface-resting',
 	'--knead-surface-raised',
-	'--knead-surface-floating',
-	'--knead-elevation-flat-surface',
-	'--knead-elevation-raised-surface',
-	'--knead-elevation-floating-surface'
+	'--knead-surface-floating'
 ];
 
 for (const [name, theme] of Object.entries(themes)) {
@@ -165,7 +162,7 @@ for (const [name, theme] of Object.entries(themes)) {
 	test(`${name}: on a tint="card" card, muted text and the tone edge read on the tint`, () => {
 		for (const tone of tones) {
 			const wash = tint(theme, tone);
-			const muted = on(theme, '--knead-text-muted', wash);
+			const muted = on(theme, '--knead-text-secondary', wash);
 			assert.ok(contrast(muted, wash) >= 4.5, `muted project name on ${tone} tint`);
 			// A stale edge is dashed and its words say "Out of date", so its colour is only a hint.
 			if (tone === 'stale') continue;
@@ -224,13 +221,12 @@ for (const name of ['host light', 'host dark'] as const) {
 		assert.ok(lum('--knead-surface-resting') <= lum('--knead-surface-raised'), 'raised on resting');
 		assert.ok(lum('--knead-surface-floating') >= lum('--knead-surface-raised'), 'floating');
 		if (name === 'host dark') assert.ok(lum('--knead-surface-raised') > desk, 'dark raised');
-		// The old names follow the new ones.
-		assert.equal(resolve(theme, '--knead-bg'), resolve(theme, '--knead-surface-desk'));
-		assert.equal(resolve(theme, '--knead-surface'), resolve(theme, '--knead-surface-resting'));
 		const accent = resolve(theme, '--knead-accent');
 		assert.notEqual(resolve(theme, '--knead-accent-hover'), accent);
 		assert.ok(contrast(resolve(theme, '--knead-on-accent'), accent) >= 4.5, 'button label');
-		assert.ok(contrast(resolve(theme, '--knead-text'), resolve(theme, '--knead-bg')) >= 4.5);
+		assert.ok(
+			contrast(resolve(theme, '--knead-text'), resolve(theme, '--knead-surface-desk')) >= 4.5
+		);
 	});
 }
 
@@ -255,19 +251,6 @@ test("the house layers are DESIGN.md's, in light and dark", () => {
 		raised: '#222226',
 		floating: '#29292e'
 	});
-});
-
-test('old surface names equal their new tokens in every theme (AD-15)', () => {
-	const pairs = [
-		['--knead-bg', '--knead-surface-desk'],
-		['--knead-surface', '--knead-surface-resting'],
-		['--knead-elevation-flat-surface', '--knead-surface-resting'],
-		['--knead-elevation-raised-surface', '--knead-surface-raised'],
-		['--knead-elevation-floating-surface', '--knead-surface-floating']
-	];
-	for (const [name, theme] of Object.entries(themes))
-		for (const [old, now] of pairs)
-			assert.equal(resolve(theme, old), resolve(theme, now), `${name}: ${old}`);
 });
 
 test("iris changes the desk and the card surfaces from linen's", () => {
@@ -373,7 +356,7 @@ for (const [name, theme] of Object.entries(themes)) {
 	test(`${name}: text, muted text and tone text read at 4.5:1 on both corners of every layer`, () => {
 		const inks = [
 			'--knead-text',
-			'--knead-text-muted',
+			'--knead-text-secondary',
 			...tones.map((tone) => `--knead-tone-${tone}-text`)
 		];
 		for (const layer of elevated)
@@ -583,17 +566,10 @@ test("DESIGN.md's contrast list holds, in light and dark", () => {
 	}
 });
 
-test('old colour names follow their new tokens in every theme (AD-15)', () => {
-	for (const [name, theme] of Object.entries(themes)) {
-		if (name.startsWith('host')) continue;
-		const value = (token: string) => evaluate(theme, theme[token]);
-		assert.equal(value('--knead-text-muted'), value('--knead-text-secondary'), name);
-	}
+test("the primary action is ink with the desk's colour on it", () => {
 	for (const mode of ['light', 'dark'] as const) {
 		const theme = linen[mode];
 		const value = (token: string) => evaluate(theme, theme[token]);
-		assert.equal(value('--knead-danger'), value('--knead-tone-danger-text'), mode);
-		assert.equal(value('--knead-danger-surface'), value('--knead-tone-danger-surface'), mode);
 		assert.equal(value('--knead-accent'), value('--knead-text'), mode);
 		assert.equal(value('--knead-on-accent'), value('--knead-surface-desk'), mode);
 	}

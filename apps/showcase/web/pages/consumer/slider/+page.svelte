@@ -103,7 +103,7 @@
 			padding: 1rem;
 		}
 		.fixture {
-			background: var(--knead-surface, Canvas);
+			background: var(--knead-surface-resting, Canvas);
 			color: var(--knead-text, CanvasText);
 			padding: 1rem;
 		}

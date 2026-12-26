@@ -1,19 +1,18 @@
 <script lang="ts">
-	// Drawer and BottomSheet against each stub host, from the built packages only.
+	// Drawer against each stub host, from the built packages only.
 	// `?host=<stub>|none` sets that stub's port (none: core's plain-web default); `?floating=off`
 	// takes floating panels away from the stub; `?motion=system|reduced|none` and
 	// `?mode=light|dark` set the root provider. Not linked from the other lab pages, so their
 	// screenshots stay as they are.
 	import { onMount, untrack } from 'svelte';
 	import {
-		BottomSheet as RootBottomSheet,
 		Button,
 		Dialog,
 		Drawer as RootDrawer,
 		ThemeProvider,
 		type MotionPreference
 	} from '@kneadui/core';
-	import { BottomSheet, Drawer, type DrawerCloseReason } from '@kneadui/core/drawer';
+	import { Drawer, type DrawerCloseReason } from '@kneadui/core/drawer';
 	import { setKneadHost } from '@kneadui/core/host';
 	import {
 		createHostStub,
@@ -71,7 +70,6 @@
 	</p>
 	<ul class="facts">
 		<li data-testid="same-drawer">Same Drawer: {Drawer === RootDrawer}</li>
-		<li data-testid="same-sheet">Same BottomSheet: {BottomSheet === RootBottomSheet}</li>
 	</ul>
 	<ThemeProvider {mode} {motion}>
 		<div class="example" data-example="drawer">
@@ -119,7 +117,7 @@
 			<section aria-labelledby="sheet-heading">
 				<h2 id="sheet-heading">A bottom sheet the app opens</h2>
 				<Button onclick={() => (sheetOpen = true)}>Open the sheet</Button>
-				<BottomSheet
+				<Drawer
 					bind:open={sheetOpen}
 					title="Device actions"
 					description="Choose what to do with this device."
@@ -128,12 +126,12 @@
 				>
 					<p>Wake it, or copy its address.</p>
 					{#snippet actions()}
-						<Button variant="ghost" onclick={() => (sheetOpen = false)}>Cancel</Button>
+						<Button variant="quiet" onclick={() => (sheetOpen = false)}>Cancel</Button>
 						<Button variant="primary" bind:ref={wake} onclick={() => (sheetOpen = false)}
 							>Wake</Button
 						>
 					{/snippet}
-				</BottomSheet>
+				</Drawer>
 			</section>
 
 			<section aria-labelledby="dialog-heading">
@@ -177,7 +175,7 @@
 		gap: 2rem;
 		padding: 1.5rem;
 		border-radius: 1rem;
-		background: var(--knead-bg, Canvas);
+		background: var(--knead-surface-desk, Canvas);
 		color: var(--knead-text, CanvasText);
 	}
 	section {

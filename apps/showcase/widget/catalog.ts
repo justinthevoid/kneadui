@@ -35,7 +35,6 @@ const parts: readonly CatalogPart[] = [
 		states: [
 			'primary',
 			'secondary',
-			'ghost',
 			'small',
 			'large',
 			'disabled',
@@ -86,14 +85,7 @@ const parts: readonly CatalogPart[] = [
 		name: 'Drawer',
 		group: 'Actions and overlays',
 		summary: 'A panel that slides in from an edge, and drags back to it to close.',
-		states: ['bottom', 'right', 'left']
-	},
-	{
-		id: 'bottom-sheet',
-		name: 'BottomSheet',
-		group: 'Actions and overlays',
-		summary: 'A modal panel docked to the bottom edge.',
-		states: ['dismissible', 'with actions']
+		states: ['bottom', 'with actions', 'right', 'left']
 	},
 	{
 		id: 'disclosure',
@@ -268,7 +260,7 @@ const parts: readonly CatalogPart[] = [
 		name: 'Card',
 		group: 'Content and data',
 		summary: 'Groups one thing’s content with its actions.',
-		states: ['plain', 'tone', 'tinted', 'flat', 'floating']
+		states: ['plain', 'tone', 'tinted', 'resting', 'floating']
 	},
 	{
 		id: 'widget-board',

@@ -21,13 +21,11 @@ const kebab = (name) => name.replace(/(?<=[a-z])(?=[A-Z])/g, '-').toLowerCase();
 const code = (text) => `\`${text}\``;
 const list = (names) => (names.length ? names.map(code).join(' ') : 'none');
 
-// The tokens an app's own layout uses, by family. Tokens that belong to one part stay out, and so
-// do the old aliases that go at 1.0.
+// The tokens an app's own layout uses, by family. Tokens that belong to one part stay out.
 const families = ['space', 'type', 'font', 'text', 'surface', 'elevation', 'tone', 'radius'];
 const single = ['--knead-border', '--knead-rule', '--knead-focus'];
-// `text-area` is a part's family, not a text colour.
-const old =
-	/-text-area-|-(muted|flat|flat-surface|raised-surface|floating-surface|sm|md|lg|pill|border)$/;
+// `text-area` is a part's family, not a text colour, and a part's own border isn't a surface.
+const partOnly = /-text-area-|-border$/;
 
 /** @param {string} name A template's name; its recipe, when someone has written one. */
 const recipeOf = (name) =>
@@ -84,7 +82,7 @@ export function skillIndex(
 	const tokens = families.map((family) => {
 		const prefix = `--knead-${family}`;
 		const names = surface.tokens.filter(
-			(name) => (name === prefix || name.startsWith(`${prefix}-`)) && !old.test(name)
+			(name) => (name === prefix || name.startsWith(`${prefix}-`)) && !partOnly.test(name)
 		);
 		const rest = names
 			.filter((name) => name !== prefix)

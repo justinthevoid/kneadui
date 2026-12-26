@@ -141,7 +141,7 @@ test('/consumer/no-theme links no theme CSS, and a themed page does', async ({ p
 	const bg = await page
 		.locator('[data-knead-theme]')
 		.first()
-		.evaluate((node) => getComputedStyle(node).getPropertyValue('--knead-bg'));
+		.evaluate((node) => getComputedStyle(node).getPropertyValue('--knead-surface-desk'));
 	expect(bg).toBe('');
 });
 

@@ -35,7 +35,6 @@ export { default as Meter } from './components/Meter.svelte';
 export type { MeterLevel, MeterRegion } from './internal/meter.js';
 export { default as Dialog } from './components/Dialog.svelte';
 export type { DialogProps, DialogCloseReason } from './components/Dialog.svelte';
-export { default as BottomSheet } from './components/BottomSheet.svelte';
 export { default as Drawer } from './components/Drawer.svelte';
 export type { DrawerProps, DrawerCloseReason, DrawerSide } from './components/Drawer.svelte';
 export { default as TextField } from './components/TextField.svelte';

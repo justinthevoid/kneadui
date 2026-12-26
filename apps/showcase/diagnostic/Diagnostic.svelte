@@ -58,7 +58,7 @@
 	@layer knead.structure, knead.theme, knead.host, knead.parts;
 	:global(html, body) {
 		margin: 0;
-		background: var(--knead-bg, Canvas);
+		background: var(--knead-surface-desk, Canvas);
 	}
 	.diagnostic {
 		box-sizing: border-box;
@@ -73,7 +73,7 @@
 	}
 	.intro {
 		margin: 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 		font-size: var(--knead-text-sm, 0.875rem);
 	}
 </style>

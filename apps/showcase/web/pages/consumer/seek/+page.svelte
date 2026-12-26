@@ -246,9 +246,9 @@
 		padding: clamp(1rem, 3vw, 1.75rem);
 		border: 1px solid var(--knead-border);
 		border-radius: 1.5rem;
-		background: var(--knead-surface);
+		background: var(--knead-surface-resting);
 		color: var(--knead-text);
-		box-shadow: var(--knead-shadow-sm);
+		box-shadow: var(--knead-shadow-resting);
 	}
 	.identity {
 		display: flex;
@@ -260,7 +260,7 @@
 		min-inline-size: 0;
 	}
 	.identity .eyebrow {
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 	}
 	h2 {
 		margin: 0;
@@ -271,7 +271,7 @@
 		overflow-wrap: anywhere;
 	}
 	.artist {
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		margin: 0.25rem 0 0;
 		font-size: 0.875rem;
 	}
@@ -292,12 +292,12 @@
 		min-block-size: 3em;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		margin-block: 1rem;
 	}
 	.receipt {
 		margin: 0.75rem 0 0;
-		color: var(--knead-text-muted);
+		color: var(--knead-text-secondary);
 		font-size: 0.75rem;
 	}
 	.observations {

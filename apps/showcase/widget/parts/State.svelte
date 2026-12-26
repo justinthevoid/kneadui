@@ -31,11 +31,11 @@
 		margin: 0;
 		padding: var(--knead-space-3, 0.75rem);
 		border: 1px solid var(--knead-border, GrayText);
-		border-radius: var(--knead-radius-md, 1rem);
+		border-radius: var(--knead-radius-container, 1rem);
 	}
 
 	figcaption {
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 		font-size: 0.8125rem;
 	}
 

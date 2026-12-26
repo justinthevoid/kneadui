@@ -116,11 +116,11 @@ async function open(page: Page, reducedMotion: 'reduce' | 'no-preference' = 'no-
 	await expect(page.locator('main')).toHaveAttribute('data-ready', 'true');
 }
 
-/** An open Bits Dialog or BottomSheet (a Drawer), and its surface. */
+/** An open Dialog or Drawer, and its surface. */
 const openOverlay =
-	'[data-knead="dialog"][data-state="open"], [data-knead="bottom-sheet"][data-state="open"]';
+	'[data-knead="dialog"][data-state="open"], [data-knead="drawer"][data-state="open"]';
 const overlaySurface =
-	'[data-knead="dialog"][data-state="open"] > [data-part="surface"], [data-knead="bottom-sheet"] [data-part="surface"]';
+	'[data-knead="dialog"][data-state="open"] > [data-part="surface"], [data-knead="drawer"] [data-part="surface"]';
 
 const provider = (page: Page) => page.getByTestId('provided').locator('[data-knead-theme]').first();
 

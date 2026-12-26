@@ -9,6 +9,7 @@
 	const port = useKneadHost();
 	// The gallery's app: it only shows why the last drawer closed.
 	let reason = $state<string>('not closed yet');
+	let withActions = $state(false);
 	const closed = (next: DrawerCloseReason) => (reason = next);
 </script>
 
@@ -29,6 +30,20 @@
 			onclose={closed}
 		>
 			<p>A drawer docks to an edge, above whatever the host covers at the bottom.</p>
+		</Drawer>
+	</State>
+	<State name="with actions">
+		<Drawer
+			bind:open={withActions}
+			label="Open a drawer with actions"
+			title="Choose a size"
+			onclose={closed}
+		>
+			<p>A drawer can end with actions, as a dialog does.</p>
+			{#snippet actions()}
+				<Button variant="quiet" onclick={() => (withActions = false)}>Cancel</Button>
+				<Button variant="primary" onclick={() => (withActions = false)}>Done</Button>
+			{/snippet}
 		</Drawer>
 	</State>
 	<State name="right">

@@ -11,7 +11,7 @@
 		<p>A card groups one thing's content with its actions.</p>
 		{#snippet actions()}
 			<Button variant="primary">Open</Button>
-			<Button variant="ghost">Dismiss</Button>
+			<Button variant="quiet">Dismiss</Button>
 		{/snippet}
 	</Card>
 	<Card title="A card with a tone" tone="success" headingLevel={3}>
@@ -47,6 +47,6 @@
 	}
 
 	.meta {
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 	}
 </style>

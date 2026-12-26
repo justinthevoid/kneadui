@@ -2,7 +2,6 @@
 // instance; the full view shows every catalog state as a captioned figure, in catalog order.
 import type { Component } from 'svelte';
 import ActionNoticeStates from './ActionNoticeStates.svelte';
-import BottomSheetStates from './BottomSheetStates.svelte';
 import ButtonStates from './ButtonStates.svelte';
 import CardStates from './CardStates.svelte';
 import ChipStates from './ChipStates.svelte';
@@ -62,7 +61,6 @@ export const statesOf: Readonly<Record<string, StatesComponent>> = {
 	menu: MenuStates,
 	dialog: DialogStates,
 	drawer: DrawerStates,
-	'bottom-sheet': BottomSheetStates,
 	disclosure: DisclosureStates,
 	'segmented-control': SegmentedControlStates,
 	'radio-group': RadioGroupStates,

@@ -44,7 +44,7 @@ const own = types.find((one) => one.name === `${of}Props`);
 const Group = named ? 'h4' : 'h3';
 const slug = (name: string) => `${of}-${name}`.toLowerCase();
 const tokens = part.tokens.map((name) => reference.tokens.find((token) => token.name === name)!);
-const oldNote = (from: string, to: string) => `\`${from}\` is an old name, kept until 1.0. Use \`${to}\`.`;
+const oldNote = (from: string, to: string) => `\`${from}\` is an old name, kept until the next major version. Use \`${to}\`.`;
 ---
 
 <div class="knead-reference" data-public={`export ${of}`}>
@@ -52,7 +52,7 @@ const oldNote = (from: string, to: string) => `\`${from}\` is an old name, kept 
 	{
 		part.replacement && (
 			<p class="old">
-				<strong>Old name.</strong> <code>{of}</code> is kept until 1.0. Use{' '}
+				<strong>Old name.</strong> <code>{of}</code> is kept until the next major version. Use{' '}
 				<code>{part.replacement}</code>.
 			</p>
 		)

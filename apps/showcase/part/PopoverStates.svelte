@@ -40,6 +40,6 @@
 
 	.placement {
 		margin: 0;
-		color: var(--knead-text-muted, GrayText);
+		color: var(--knead-text-secondary, GrayText);
 	}
 </style>

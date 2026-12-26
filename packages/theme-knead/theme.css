@@ -41,13 +41,6 @@
 		--knead-sheen-floating: linear-gradient(to bottom right, #ffffff59, transparent 50%, #00000006);
 		/* The light on the desk, falling from the top left. */
 		--knead-desk-light: radial-gradient(1700px 1000px at 16% -10%, #ffffffc7, transparent 62%);
-		/* Old names, kept until 1.0 (AD-15): each follows its new token. */
-		--knead-bg: var(--knead-surface-desk);
-		--knead-surface: var(--knead-surface-resting);
-		--knead-elevation-flat: var(--knead-elevation-resting);
-		--knead-elevation-flat-surface: var(--knead-surface-resting);
-		--knead-elevation-raised-surface: var(--knead-surface-raised);
-		--knead-elevation-floating-surface: var(--knead-surface-floating);
 		/*
 		 * Colour (DESIGN.md): three steps of one ink, hairlines and wells in the warm ink at low
 		 * strength, Astryx Neutral's focus blue, the weather sky, the Live Activity island (dark in
@@ -79,23 +72,12 @@
 		--knead-accent: var(--knead-text);
 		--knead-accent-hover: color-mix(in srgb, var(--knead-text), var(--knead-surface-desk) 16%);
 		--knead-on-accent: var(--knead-surface-desk);
-		/* Old colour names, kept until 1.0 (AD-15): each follows its new token. */
-		--knead-text-muted: var(--knead-text-secondary);
-		--knead-danger: var(--knead-tone-danger-text);
-		--knead-danger-surface: var(--knead-tone-danger-surface);
 		/* Corner roles (DESIGN.md): inner things, elements, containers, pages, pills. */
 		--knead-radius-inner: 8px;
 		--knead-radius-element: 12px;
 		--knead-radius-container: 20px;
 		--knead-radius-page: 28px;
 		--knead-radius-full: 9999px;
-		/* Old corner names, kept until 1.0 (AD-15): each follows its role. */
-		--knead-radius-sm: var(--knead-radius-element);
-		--knead-radius-md: var(--knead-radius-container);
-		--knead-radius-lg: var(--knead-radius-page);
-		--knead-radius-pill: var(--knead-radius-full);
-		--knead-shadow-sm: 0 1px 2px #30241a0b, 0 3px 7px #30241a08;
-		--knead-shadow-md: 0 2px 3px #30241a05, 0 14px 36px -20px #30241a32;
 		--knead-control-size: 2.75rem;
 		--knead-space-1: 0.25rem;
 		--knead-space-2: 0.5rem;
@@ -189,8 +171,6 @@
 		--knead-long-press: 500ms;
 		--knead-drag-threshold: 6px;
 		--knead-reflow-dwell: 110ms;
-		/* Old motion names, kept until 1.0 (AD-15). */
-		--knead-duration-normal: var(--knead-duration-medium);
 		--knead-press-scale: 0.96;
 		/*
 		 * Status tones keep Paper's levels: the tone colour is the card's edge and its text, and the
@@ -260,8 +240,6 @@
 		--knead-island-surface: #050506;
 		--knead-edit-guide: #f2f2f324;
 		--knead-surface-muted: color-mix(in srgb, var(--knead-surface-resting), #ffffff 4%);
-		--knead-shadow-sm: 0 1px 3px #00000024;
-		--knead-shadow-md: 0 12px 36px -18px #00000070;
 		--knead-tone-neutral-edge: #9a9aa2;
 		--knead-tone-neutral-surface: #9a9aa21c;
 		--knead-tone-neutral-text: #9a9aa2;

@@ -179,7 +179,7 @@
 			align-items: flex-start;
 			gap: var(--knead-space-3);
 			padding: var(--knead-space-4);
-			background: var(--knead-bg);
+			background: var(--knead-surface-desk);
 			color: var(--knead-text);
 			min-inline-size: 0;
 		}

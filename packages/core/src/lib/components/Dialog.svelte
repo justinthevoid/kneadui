@@ -13,7 +13,7 @@
 		onclose?: (reason: DialogCloseReason) => void;
 		/** `page` is a steady 70rem by 47.5rem panel, smaller where the space above the bottom inset is. */
 		size?: 'sm' | 'md' | 'lg' | 'page';
-		variant?: 'dialog' | 'sheet' | 'confirm';
+		variant?: 'dialog' | 'confirm';
 		initialFocus?: () => HTMLElement | null | undefined;
 		/**
 		 * The element that opens the dialog, such as a tile. A floating dialog grows from it, returns
@@ -412,9 +412,7 @@
 				const from = entering ? (origin?.() ?? openedFrom) : null;
 				entering = false;
 				if (elementCeiling(anchor) === 'none') return;
-				const entrance =
-					variant === 'sheet' ? 'translateY(100%)' : 'translateY(0.5rem) scale(0.98)';
-				move.enter(parts, from, entrance);
+				move.enter(parts, from, 'translateY(0.5rem) scale(0.98)');
 			} else if (openedFrom) {
 				move.leave(parts, openedFrom, () => {
 					leaving = false;
@@ -437,7 +435,6 @@
 
 {#snippet body()}
 	<div class="surface" data-part="surface" bind:this={surfaceElement}>
-		{#if variant === 'sheet'}<span class="handle" aria-hidden="true"></span>{/if}
 		<header>
 			<div class="heading">
 				<h2 id={titleId}>{title}</h2>
@@ -556,7 +553,7 @@
 							data-knead-theme={scope?.attributes['data-knead-theme'] ?? ''}
 							data-motion={policy}
 							class={['knead-dialog', floating ? 'floating' : 'inline', className]}
-							data-knead={variant === 'sheet' ? 'bottom-sheet' : 'dialog'}
+							data-knead="dialog"
 							data-variant={variant}
 							data-size={size}
 							data-placement={floating ? 'floating' : 'inline'}
@@ -617,7 +614,7 @@
 			inline-size: min(100% - 2rem, 44rem);
 		}
 		/* Page size is steady: its content scrolls inside it rather than changing its height. */
-		.floating[data-size='page']:not([data-variant='sheet']) {
+		.floating[data-size='page'] {
 			inline-size: min(100% - 2rem, 70rem);
 			block-size: min(100% - var(--inset, 0px) - 2rem, 47.5rem);
 		}
@@ -756,33 +753,6 @@
 			padding: var(--knead-space-3, 0.75rem) var(--knead-space-5, 1.25rem)
 				var(--knead-space-5, 1.25rem);
 			border-block-start: 1px solid var(--knead-border, #d2cbc0);
-		}
-		.floating[data-variant='sheet'] {
-			inline-size: min(100%, 36rem);
-			margin-block-end: 0;
-		}
-		.floating[data-variant='sheet'] .surface {
-			border-block-end-width: 0;
-			border-end-start-radius: 0;
-			border-end-end-radius: 0;
-			padding-block-end: env(safe-area-inset-bottom, 0px);
-		}
-		.handle {
-			align-self: center;
-			inline-size: 2.5rem;
-			block-size: 0.3rem;
-			margin-block-start: var(--knead-space-2, 0.5rem);
-			border-radius: var(--knead-radius-full, 999px);
-			background: var(--knead-border, #d2cbc0);
-		}
-		@media (min-width: 40rem) {
-			.floating[data-variant='sheet'] {
-				margin-block-end: var(--knead-space-4, 1rem);
-			}
-			.floating[data-variant='sheet'] .surface {
-				border-block-end-width: 1px;
-				border-radius: var(--knead-radius-page, 1.75rem);
-			}
 		}
 		@media (forced-colors: active) {
 			.surface {

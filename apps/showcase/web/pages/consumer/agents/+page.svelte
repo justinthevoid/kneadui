@@ -155,7 +155,7 @@
 	}
 	.example {
 		padding: clamp(1rem, 4vw, 2rem);
-		background: var(--knead-bg);
+		background: var(--knead-surface-desk);
 		display: grid;
 		gap: 1.5rem;
 		border-radius: 1rem;

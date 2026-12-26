@@ -142,7 +142,7 @@ test('a shorter wide frame goes compact, still without scrolling', async ({ page
 	await expectFits(widget, 760, 112, ['compact']);
 	// Compact tiles show the name and the state count only.
 	await expect(frame.locator('li[data-part] .preview')).toHaveCount(0);
-	await expect(frame.locator('li[data-part="button"] .count')).toHaveText('11 states');
+	await expect(frame.locator('li[data-part="button"] .count')).toHaveText('10 states');
 	await expect(frame.locator('li[data-part="button"] .summary')).toBeHidden();
 });
 
@@ -383,7 +383,7 @@ test('the Menu panel works by keyboard alone in every stub host, inline in Claud
 	}
 });
 
-test('Dialog has inline fallback and BottomSheet keeps its existing gallery gate in Claude; both float in ChatGPT', async ({
+test('Dialog opens inline in Claude and floats in ChatGPT, and a drawer clears the composer', async ({
 	page
 }) => {
 	await page.setViewportSize({ width: 800, height: 920 });
@@ -404,17 +404,6 @@ test('Dialog has inline fallback and BottomSheet keeps its existing gallery gate
 	await inlineDialog.getByRole('button', { name: 'Close' }).click();
 	await expect(inlineDialog).toHaveCount(0);
 	await inlineDialogPanel.getByRole('button', { name: 'Back to all parts' }).click();
-	for (const [id, name, gate] of [['bottom-sheet', 'BottomSheet', 'sheet-gate']]) {
-		await tileButton(claude.frame, id).click();
-		const region = claude.frame.getByRole('region', { name, exact: true });
-		await expect(region.locator(`[data-field="${gate}"]`)).toContainText(
-			"can't hold floating panels"
-		);
-		const triggers = region.locator('figure[data-state] button');
-		await expect(triggers).not.toHaveCount(0);
-		for (const trigger of await triggers.all()) await expect(trigger).toBeDisabled();
-		await region.getByRole('button', { name: 'Back to all parts' }).click();
-	}
 
 	await page.setViewportSize({ width: 2000, height: 1010 });
 	const chatgpt = await openGallery(page, 'host=chatgpt');
@@ -430,13 +419,13 @@ test('Dialog has inline fallback and BottomSheet keeps its existing gallery gate
 	await page.keyboard.press('Escape');
 	await expect(panel).toBeHidden();
 
-	// A sheet a part opens docks above ChatGPT's composer (the port's 112 px inset), not under it.
-	await tileButton(chatgpt.frame, 'bottom-sheet').click();
-	const sheets = chatgpt.frame.getByRole('dialog', { name: 'BottomSheet', exact: true });
-	await sheets.getByRole('button', { name: 'Open a sheet', exact: true }).click();
-	const sheet = chatgpt.frame.getByRole('dialog', { name: 'A bottom sheet' });
-	await expect(sheet).toBeVisible();
-	const bottom = await sheet.evaluate((element) => element.getBoundingClientRect().bottom);
+	// A drawer a part opens docks above ChatGPT's composer (the port's 112 px inset), not under it.
+	await tileButton(chatgpt.frame, 'drawer').click();
+	const drawers = chatgpt.frame.getByRole('dialog', { name: 'Drawer', exact: true });
+	await drawers.getByRole('button', { name: 'Open the bottom drawer' }).click();
+	const drawer = chatgpt.frame.getByRole('dialog', { name: 'A bottom drawer' });
+	await expect(drawer).toBeVisible();
+	const bottom = await drawer.evaluate((element) => element.getBoundingClientRect().bottom);
 	expect(bottom).toBeLessThanOrEqual(996 - 112);
 });
 

@@ -94,7 +94,6 @@ function luminance(hex: string) {
 const houseBrowns = ['#684936', '#e9b89a', '#f1eee8', '#22211f', '#eceae6', '#faf9f7', '#111113'];
 
 const depthTokens = [
-	'--knead-elevation-flat',
 	'--knead-elevation-resting',
 	'--knead-elevation-raised',
 	'--knead-elevation-floating',
@@ -111,11 +110,9 @@ const depthTokens = [
 	'--knead-grain-blend',
 	'--knead-desk-light',
 	'--knead-grain-tile',
-	'--knead-shadow-sm',
-	'--knead-shadow-md',
-	'--knead-radius-lg',
+	'--knead-radius-page',
 	'--knead-duration-fast',
-	'--knead-duration-normal',
+	'--knead-duration-medium',
 	'--knead-ease',
 	'--knead-press-scale'
 ];
