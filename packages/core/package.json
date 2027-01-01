@@ -298,7 +298,7 @@
 		"publint": "^0.3.21",
 		"svelte": "^5.57.1",
 		"svelte-check": "^4.6.0",
-		"typescript": "^6.0.3"
+		"typescript": "^7.1.2"
 	},
 	"keywords": [
 		"svelte",
