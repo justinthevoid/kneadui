@@ -280,7 +280,7 @@
 		"@lucide/svelte": "^1.73.0",
 		"@number-flow/svelte": "^0.4.2",
 		"esm-env": "^1.2.2",
-		"motion": "^14.14.0"
+		"motion": "^15.0.3"
 	},
 	"peerDependencies": {
 		"bits-ui": "^2.21.0",
