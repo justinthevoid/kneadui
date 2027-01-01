@@ -277,13 +277,13 @@
 	},
 	"dependencies": {
 		"@jis3r/icons": "^2.9.0",
-		"@lucide/svelte": "^1.73.0",
+		"@lucide/svelte": "^1.96.0",
 		"@number-flow/svelte": "^0.4.2",
 		"esm-env": "^1.2.2",
 		"motion": "^14.14.0"
 	},
 	"peerDependencies": {
-		"bits-ui": "^2.21.0",
+		"bits-ui": "^2.24.4",
 		"svelte": "^5.40.0"
 	},
 	"devDependencies": {
@@ -291,13 +291,13 @@
 		"@meteocons/svg": "0.1.0",
 		"@meteocons/svg-static": "0.1.0",
 		"@sveltejs/package": "^2.5.8",
-		"@types/node": "^26.6.5",
-		"bits-ui": "^2.21.0",
-		"prettier": "^3.8.3",
-		"prettier-plugin-svelte": "^4.1.0",
+		"@types/node": "^26.6.12",
+		"bits-ui": "^2.24.4",
+		"prettier": "^3.10.3",
+		"prettier-plugin-svelte": "^4.2.0",
 		"publint": "^0.3.21",
-		"svelte": "^5.57.1",
-		"svelte-check": "^4.6.0",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
 		"typescript": "^6.0.3"
 	},
 	"keywords": [
